@@ -13,9 +13,9 @@ using namespace std;
 class Ecra {
 public:
     Ecra();
-    bool desenhaRectangulo(int x1, int y1, int x2, int y2);
-    bool desenhaRegua(int x, int y, int num_caracteres, bool dirHorizontal);
-    bool escreveTexto(int x, int y, string texto, bool dirHorizontal = true);
+    bool desenhaRectangulo(int x_insercao, int y_insercao, int largura, int altura);
+    bool desenhaRegua(int x_insercao, int y_insercao, int num_caracteres, bool dirHorizontal);
+    bool escreveTexto(int x_insercao, int y_insercao, string texto, bool dirHorizontal = true);
     string lerBuffer();
     bool limparBuffer();
 
@@ -24,8 +24,6 @@ private:
     const static int TAMVERT = 40;
     char buffer[TAMHORIZ][TAMVERT];
 };
-
-#include <sstream>
 
 
 #endif //PROJCLION_ECRA_H

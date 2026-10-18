@@ -7,12 +7,17 @@
 Ecra::Ecra() {
     for (int i=0; i<Ecra::TAMHORIZ; ++i)
         for (int j=0; j<Ecra::TAMVERT; ++j)
-            buffer[i][j] = '~';
+            buffer[i][j] = ' ';
 };
 
-bool Ecra::desenhaRectangulo(int x1, int y1, int x2, int y2) {
+bool Ecra::desenhaRectangulo(int x_insercao, int y_insercao, int largura, int altura) {
 
     int i;
+
+    int x1 = x_insercao;
+    int x2 = x_insercao + largura;
+    int y1 = y_insercao;
+    int y2 = y_insercao + altura;
 
     buffer[x1][y1] = '+';
     buffer[x2][y1] = '+';
@@ -20,10 +25,8 @@ bool Ecra::desenhaRectangulo(int x1, int y1, int x2, int y2) {
     buffer[x2][y2] = '+';
 
     for (i=x1+1; i<x2; ++i) {
-        //buffer[i][y1] = '-';
-        //buffer[i][y2] = '-';
-        buffer[i][y1] = '=';
-        buffer[i][y2] = '=';
+        buffer[i][y1] = '-';
+        buffer[i][y2] = '-';
     }
 
     for (i=y1+1; i<y2; ++i) {
@@ -34,12 +37,21 @@ bool Ecra::desenhaRectangulo(int x1, int y1, int x2, int y2) {
     return true;
 }
 
-bool Ecra::desenhaRegua(int x, int y, int num_caracteres, bool dirHorizontal) {
+bool Ecra::desenhaRegua(int x_insercao, int y_insercao, int num_caracteres, bool dirHorizontal) {
+
+    char letra = 'A';
+
+    if (dirHorizontal)
+        for (int i=0; i<num_caracteres; ++i)
+            buffer[x_insercao+i][y_insercao] = letra + i;
+    else
+        for (int i=0; i<num_caracteres; ++i)
+            buffer[x_insercao][y_insercao+i] = letra + i;
 
     return true;
 }
 
-bool Ecra::escreveTexto(int x, int y, string texto, bool dirHorizontal) {
+bool Ecra::escreveTexto(int x_insercao, int y_insercao, string texto, bool dirHorizontal) {
 
     return true;
 }
