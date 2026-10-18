@@ -7,9 +7,11 @@ using namespace std;
 int main() {
 
 
-    Ecra ecra();
+    Ecra ecra;
 
-    ecra.desenhaRectangulo();
+    ecra.desenhaRectangulo(5,5,20,10);
+
+    cout << ecra.lerBuffer();
 
     return 0;
 

@@ -16,7 +16,8 @@ public:
     bool desenhaRectangulo(int x1, int y1, int x2, int y2);
     bool desenhaRegua(int x, int y, int num_caracteres, bool dirHorizontal);
     bool escreveTexto(int x, int y, string texto, bool dirHorizontal = true);
-    bool limpar();
+    string lerBuffer();
+    bool limparBuffer();
 
 private:
     const static int TAMHORIZ = 80;
