@@ -12,25 +12,24 @@ using namespace std;
 
 class Ecra {
 public:
-    Ecra(int n_linhas, int n_colunas);
-    void desenhaRectangulo(int x_canto_sup_esq, int y_canto_sup_esq, int largura, int altura);
-    void desenhaRegua(int x_letra_A, int y_letra_A, int num_caracteres, bool regua_horizontal);
-    void escreveTexto(int x_primeiro_char, int y_primeiro_char, string texto, bool texto_horizontal = true);
+    Ecra(int numero_linhas, int numero_colunas);
+    Ecra();
+    void desenhaRectangulo(int largura, int altura);
+    void desenhaRegua(int num_caracteres, bool regua_horizontal);
+    void escreveTexto(string texto, bool texto_horizontal = true);
     string bufferParaString() const;
     void limpaBuffer();
-    void definePosicaoCursor(int x, int y);
+    void definePosicaoCursor(int linha, int coluna);
 
 private:
-    void corrigeCoordenadas();
+    void verificaCoordenadas(int &x, int &y);
 
 private:
-    const static int TAMMAXHORIZ = Settings::ecra_max_colunas;
-    const static int TAMMAXVERT = Settings::ecra_max_linhas;
     int tam_vert;
     int tam_horiz;
-    int pos_x;
-    int pos_y; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
-    char buffer[TAMMAXHORIZ][TAMMAXVERT];
+    int posicao_cursor_x;
+    int posicao_cursor_y; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
+    char buffer[Settings::ecra_max_colunas][Settings::ecra_max_colunas];
 
 };
 
