@@ -14,15 +14,17 @@ class Ecra {
 public:
     Ecra(int numero_linhas, int numero_colunas);
     Ecra();
+    bool definePosicaoCursor(int linha, int coluna);
     void desenhaRectangulo(int largura, int altura);
-    void desenhaRegua(int num_caracteres, bool regua_horizontal);
+    void desenhaRegua(int numero_unidades, bool regua_horizontal);
     void escreveTexto(string texto, bool texto_horizontal = true);
     string bufferParaString() const;
     void limpaBuffer();
-    void definePosicaoCursor(int linha, int coluna);
+
 
 private:
-    void verificaCoordenadas(int &x, int &y);
+    void trataCoordenadas(int &x, int &y);
+    bool validaCoordenadas(int x, int y) const;
 
 private:
     int tam_vert;

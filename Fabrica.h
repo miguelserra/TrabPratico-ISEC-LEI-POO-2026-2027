@@ -6,6 +6,8 @@
 #define PROJCLION_FABRICA_H
 
 #include <string>
+#include "Settings.h"
+#include "PosicaoAreaFabrica.h"
 
 using namespace std;
 
@@ -23,12 +25,9 @@ public:
     string resumoUltimoInstante() const;
 
 private:
-    const static int TAMHORIZMAX = 26;
-    const static int TAMVERTMAX = 26;
-
     int instante;
     int creditos;
-    int posicoes[];
+    PosicaoAreaFabrica posicoes[Settings::ecra_max_linhas][Settings::fabrica_max_colunas];
 
 };
 

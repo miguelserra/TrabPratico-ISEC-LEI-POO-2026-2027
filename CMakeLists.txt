@@ -9,8 +9,8 @@ add_executable(ProjCLion main.cpp
         Settings.h
         Fabrica.cpp
         Fabrica.h
-        ProgramaFabricaEmMarte.cpp
-        ProgramaFabricaEmMarte.h
+        SimuladorFabricaEmMarte.cpp
+        SimuladorFabricaEmMarte.h
         PainelEstado.cpp
         PainelEstado.h
         ItemFabrica.cpp
@@ -21,6 +21,4 @@ add_executable(ProjCLion main.cpp
         Engenheiro.h
         PosicaoAreaFabrica.cpp
         PosicaoAreaFabrica.h
-        AreaFabrica.cpp
-        AreaFabrica.h
 )

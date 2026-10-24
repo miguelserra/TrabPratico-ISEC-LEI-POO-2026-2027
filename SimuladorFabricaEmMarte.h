@@ -8,11 +8,12 @@
 #include "Ecra.h"
 #include "Fabrica.h"
 
-class ProgramaFabricaEmMarte {
+class SimuladorFabricaEmMarte {
 
 public:
-    ProgramaFabricaEmMarte();
+    SimuladorFabricaEmMarte();
     void obtemInputGestor(string input_utilizador);
+
 
     
 
