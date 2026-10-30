@@ -23,15 +23,14 @@ public:
 
 
 private:
-    void trataCoordenadas(int &x, int &y);
-    bool validaCoordenadas(int x, int y) const;
+    bool validaCoordenadas(int linha, int coluna) const;
 
 private:
     int tam_vert;
     int tam_horiz;
-    int posicao_cursor_x;
-    int posicao_cursor_y; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
-    char buffer[Settings::ecra_max_colunas][Settings::ecra_max_colunas];
+    int posicao_cursor_coluna;
+    int posicao_cursor_linha; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
+    char buffer[Settings::ecra_max_linhas][Settings::ecra_max_colunas];
 
 };
 

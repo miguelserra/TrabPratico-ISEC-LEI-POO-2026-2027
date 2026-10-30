@@ -15,8 +15,6 @@ public:
     void obtemInputGestor(string input_utilizador);
 
 
-    
-
 private:
     Ecra ecra;
     Fabrica fabrica;

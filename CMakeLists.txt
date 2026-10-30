@@ -3,6 +3,7 @@ project(ProjCLion)
 
 set(CMAKE_CXX_STANDARD 20)
 
+
 add_executable(ProjCLion main.cpp
         Ecra.cpp
         Ecra.h
@@ -19,6 +20,6 @@ add_executable(ProjCLion main.cpp
         Maquina.h
         Engenheiro.cpp
         Engenheiro.h
-        PosicaoAreaFabrica.cpp
-        PosicaoAreaFabrica.h
+        Terreno.cpp
+        Terreno.h
 )
