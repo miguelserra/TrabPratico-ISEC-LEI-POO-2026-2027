@@ -7,17 +7,23 @@
 
 #include "Ecra.h"
 #include "Fabrica.h"
+#include "RepresentaFabrica.h"
 
 class SimuladorFabricaEmMarte {
 
 public:
     SimuladorFabricaEmMarte();
-    void obtemInputGestor(string input_utilizador);
-
+    bool criaFabrica(int numero_linhas, int numero_colunas);
+    bool carregaFabrica(string nome_ficheiro_txt_DUMMY);
+    string lposicao (string posicao, int n = 0) const;
+    ~SimuladorFabricaEmMarte();
 
 private:
-    Ecra ecra;
-    Fabrica fabrica;
+    void subrotinaAuxCriacaoFabrica(Fabrica &fabrica);
+
+private:
+    Fabrica* fabrica_ptr;
+    RepresentaFabrica* representa_fabrica_ptr;
 };
 
 

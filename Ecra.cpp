@@ -10,16 +10,27 @@
 Ecra::Ecra(int numero_linhas, int numero_colunas)
         : tam_vert(numero_linhas), tam_horiz(numero_colunas), posicao_cursor_coluna(0), posicao_cursor_linha(0){
 
-    if (numero_linhas < 1 || numero_linhas > Settings::ecra_max_linhas)
-        throw std::invalid_argument("Construtor da classe Ecra --> Número de linhas fora do intervalo de valores válidos.");
-    if (numero_colunas < 1 || numero_colunas > Settings::ecra_max_colunas)
-        throw std::invalid_argument("Construtor da classe Ecra --> Número de colunas fora do intervalo de valores válidos.");
-
+    validaDimensoes(numero_linhas, numero_colunas);
     limpaBuffer();
 }
 
 
 Ecra::Ecra() : Ecra(Settings::ecra_max_linhas, Settings::ecra_max_colunas){}
+
+void Ecra::resize(int numero_linhas, int numero_colunas) {
+
+    validaDimensoes(numero_linhas, numero_colunas);
+    tam_vert = numero_linhas;
+    tam_horiz = numero_colunas;
+    limpaBuffer();
+}
+
+void Ecra::validaDimensoes(int numero_linhas, int numero_colunas) {
+    if (numero_linhas < 1 || numero_linhas > Settings::ecra_max_linhas)
+        throw std::invalid_argument("Ecra.resize --> Número de linhas fora do intervalo de valores válidos.");
+    if (numero_colunas < 1 || numero_colunas > Settings::ecra_max_colunas)
+        throw std::invalid_argument("Ecra.resize --> Número de colunas fora do intervalo de valores válidos.");
+}
 
 
 bool Ecra::definePosicaoCursor(int linha, int coluna) {
@@ -38,7 +49,7 @@ bool Ecra::validaCoordenadas(int linha, int coluna)  const{
     return true;
 }
 
-void Ecra::desenhaRectangulo(int largura, int altura) {
+void Ecra::desenhaRectangulo(int altura, int largura) {
 
 
     int l1 = posicao_cursor_linha;
@@ -123,8 +134,8 @@ string Ecra::bufferParaString() const{
     return output.str();
 }
 
-void Ecra::limpaBuffer() {
-    for (int c=0; c<Settings::ecra_max_colunas; ++c)
-        for (int l=0; l<Settings::ecra_max_linhas; ++l)
+void Ecra::limpaBuffer(int l0 , int c0, int l1, int c1) {
+    for (int c=l0; c<=c1; ++c)
+        for (int l=c0; l<=l1; ++l)
             buffer[l][c] = ' ';
 }

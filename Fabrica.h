@@ -18,9 +18,9 @@ public:
     Fabrica(int numero_linhas, int numero_colunas);
     Fabrica(string nome_ficheiro_txt);
 
-    string obtemAreaFabrica();
-    int obtemTAMlinhas();
-    int obtemTAMcolunas();
+    string obtemAreaFabrica() const;
+    int obtemNumLinhas() const;
+    int obtemNumColunas() const;
     int obtemQtdCreditos() const;
     //int obtemQtdMaquinas() const;
     //int obtemQtdEngenheiros() const;
@@ -32,7 +32,9 @@ private:
 private:
     int tam_vert;
     int tam_horiz;
-    int creditos;
+    int num_creditos;
+    //int num_maquinas;
+    //int num_engenheiros;
     Terreno area[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas];
 
 };

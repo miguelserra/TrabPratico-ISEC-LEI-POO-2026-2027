@@ -12,8 +12,8 @@ add_executable(ProjCLion main.cpp
         Fabrica.h
         SimuladorFabricaEmMarte.cpp
         SimuladorFabricaEmMarte.h
-        PainelEstado.cpp
-        PainelEstado.h
+        RepresentaFabrica.cpp
+        RepresentaFabrica.h
         ItemFabrica.cpp
         ItemFabrica.h
         Maquina.cpp

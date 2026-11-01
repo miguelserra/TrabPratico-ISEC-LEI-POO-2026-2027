@@ -13,7 +13,7 @@
 
 
 Fabrica::Fabrica(int numero_linhas, int numero_colunas)
-        : tam_vert(numero_linhas), tam_horiz(numero_colunas), creditos(Settings::fabrica_creditos_iniciais) {
+        : tam_vert(numero_linhas), tam_horiz(numero_colunas), num_creditos(Settings::fabrica_creditos_iniciais) {
 
     validaInputAreaFabrica(numero_linhas, numero_colunas);
 
@@ -70,7 +70,7 @@ Fabrica::Fabrica(string nome_ficheiro_txt) {
 }
 
 
-string Fabrica::obtemAreaFabrica() {
+string Fabrica::obtemAreaFabrica() const{
 
     ostringstream output;
 
@@ -83,11 +83,11 @@ string Fabrica::obtemAreaFabrica() {
     return output.str();
 }
 
-int Fabrica::obtemTAMlinhas() {
+int Fabrica::obtemNumLinhas() const {
     return tam_vert;
 }
 
-int Fabrica::obtemTAMcolunas() {
+int Fabrica::obtemNumColunas() const {
     return tam_horiz;
 }
 
