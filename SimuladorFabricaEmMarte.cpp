@@ -40,6 +40,8 @@ void SimuladorFabricaEmMarte::subrotinaAuxCriacaoFabrica(Fabrica &fabrica) {
     cout << representa_fabrica.printInformacaoFabrica();
 }
 
-
+/*
 string SimuladorFabricaEmMarte::lposicao(string posicao, int n) const {
+    return "";
 }
+*/
