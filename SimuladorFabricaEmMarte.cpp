@@ -4,14 +4,14 @@
 
 #include "SimuladorFabricaEmMarte.h"
 
+#include <iostream>
 #include <stdexcept>
 
 
 SimuladorFabricaEmMarte::SimuladorFabricaEmMarte() : fabrica_ptr(nullptr), representa_fabrica_ptr(nullptr){}
 
 SimuladorFabricaEmMarte::~SimuladorFabricaEmMarte() {
-    delete(fabrica_ptr);
-    delete(representa_fabrica_ptr);
+
 }
 
 bool SimuladorFabricaEmMarte::criaFabrica(int numero_linhas, int numero_colunas) {
@@ -28,7 +28,7 @@ bool SimuladorFabricaEmMarte::carregaFabrica(string nome_ficheiro_txt_DUMMY) {
         return false;//throw logic_error("SimuladorFabricaEmMarte.carregaFabrica --> Uma fabrica já existe ou foi carregada");
 
     Fabrica fabrica(nome_ficheiro_txt_DUMMY);
-    fabrica_ptr = &fabrica;
+    subrotinaAuxCriacaoFabrica(fabrica);
     return true;
 }
 
@@ -36,6 +36,7 @@ void SimuladorFabricaEmMarte::subrotinaAuxCriacaoFabrica(Fabrica &fabrica) {
     fabrica_ptr = &fabrica;
     RepresentaFabrica representa_fabrica(fabrica);
     representa_fabrica_ptr = &representa_fabrica;
+    cout << representa_fabrica.printInformacaoFabrica();
 }
 
 
