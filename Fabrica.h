@@ -7,27 +7,35 @@
 
 #include <string>
 #include "Settings.h"
-#include "PosicaoAreaFabrica.h"
+#include "Terreno.h"
 
 using namespace std;
 
 class Fabrica {
 
 public:
-    Fabrica(int numero_de_linhas, int numero_de_colunas);
 
-    void incrementaTicks(int ticks);
+    Fabrica(int numero_linhas, int numero_colunas);
+    Fabrica(string nome_ficheiro_txt);
 
-    int obtemInstanteAtual() const;
+    string obtemAreaFabrica() const;
+    int obtemNumLinhas() const;
+    int obtemNumColunas() const;
     int obtemQtdCreditos() const;
-    int obtemQtdMaquinas() const;
-    int obtemQtdEngenheiros() const;
-    string resumoUltimoInstante() const;
+    //int obtemQtdMaquinas() const;
+    //int obtemQtdEngenheiros() const;
+    string resumo() const;
 
 private:
-    int instante;
-    int creditos;
-    PosicaoAreaFabrica posicoes[Settings::ecra_max_linhas][Settings::fabrica_max_colunas];
+    void validaInputAreaFabrica(int numero_linhas, int numero_colunas);
+
+private:
+    int tam_vert;
+    int tam_horiz;
+    int num_creditos;
+    //int num_maquinas;
+    //int num_engenheiros;
+    Terreno area[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas];
 
 };
 

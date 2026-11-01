@@ -1,59 +1,36 @@
 #include <iostream>
+#include <sstream>
 
 #include "Settings.h"
-#include "Ecra.h"
-
+#include "RepresentaFabrica.h"
+#include "Fabrica.h"
+#include "SimuladorFabricaEmMarte.h"
 
 
 using namespace std;
 
-int main(int argc, char* argv[]) {
+
+int main() {
 
     //#################################################################################################################
     //VARS temporarias de teste
-    int TAMfabricaX = 20;
-    int TAMfabricaY = 9;
-    int TAMretanguloFabX = TAMfabricaX + 4;
-    int TAMretanguloFabY = TAMfabricaY + 3;
-    int X1retanguloFab = 0;
-    int Y1retanguloFab = 0;
-
-    int TAMpainelEstadoX = 40, TAMpainelEstadoY = 12;
-    int X1retanguloDash = X1retanguloFab + TAMretanguloFabX + 2; //verificar se nao fica maior que 80
-    int Y1retanguloDash = Y1retanguloFab;
+    int fabrica_num_linhas = 10;
+    int fabrica_num_colunas = 26;
+    string mapa = "6 10\n..%%......\n..%%...##.\n.......##.\n~~........\n~~....$$..\n......$$..";
     //#################################################################################################################
 
+    SimuladorFabricaEmMarte simulador;
+
     try {
-        Ecra ecra(TAMretanguloFabY, 80);
 
-        ecra.definePosicaoCursor(Y1retanguloFab, X1retanguloFab);
-        ecra.desenhaRectangulo(TAMretanguloFabX,TAMretanguloFabY);
+        simulador.criaFabrica(fabrica_num_linhas, fabrica_num_colunas);
+        //simulador.carregaFabrica(mapa);
 
-        ecra.definePosicaoCursor( Y1retanguloFab+1,X1retanguloFab+2);
-        ecra.desenhaRegua(TAMfabricaX, true);
-        ecra.definePosicaoCursor( Y1retanguloFab+1, X1retanguloFab+2);
-        ecra.desenhaRegua(TAMfabricaY, false);
-
-        ecra.definePosicaoCursor(Y1retanguloDash,X1retanguloDash);
-        ecra.desenhaRectangulo(TAMpainelEstadoX,TAMpainelEstadoY);
-
-        ecra.definePosicaoCursor(Y1retanguloDash+1, X1retanguloDash+2);
-        ecra.escreveTexto("Instante:");
-        ecra.definePosicaoCursor(Y1retanguloDash+2, X1retanguloDash+2);
-        ecra.escreveTexto("Creditos:");
-        ecra.definePosicaoCursor(Y1retanguloDash+3, X1retanguloDash+2);
-        ecra.escreveTexto("Maquinas:");
-        ecra.definePosicaoCursor(Y1retanguloDash+4, X1retanguloDash+2);
-        ecra.escreveTexto("Engenheiros:");
-        ecra.definePosicaoCursor(Y1retanguloDash+6, X1retanguloDash+2);
-        ecra.escreveTexto("No ultimo instante:");
-
-        cout << ecra.bufferParaString();
     }catch (std::invalid_argument const& ex) {
         cout << "[ERRO: ARG. INVÁLIDOS] em " << ex.what();
         return -1;
     }
-    //Fabrica fabrica(26,26);
+
 
 
 

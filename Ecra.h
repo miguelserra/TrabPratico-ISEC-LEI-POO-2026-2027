@@ -14,25 +14,25 @@ class Ecra {
 public:
     Ecra(int numero_linhas, int numero_colunas);
     Ecra();
+    void resize(int numero_linhas, int numero_colunas);
+    void validaDimensoes(int numero_linhas, int numero_colunas);
     bool definePosicaoCursor(int linha, int coluna);
-    void desenhaRectangulo(int largura, int altura);
+    void desenhaRectangulo(int altura, int largura);
     void desenhaRegua(int numero_unidades, bool regua_horizontal);
     void escreveTexto(string texto, bool texto_horizontal = true);
     string bufferParaString() const;
-    void limpaBuffer();
+    void limpaBuffer(int l0 = 0, int c0 = 0, int l1 = Settings::ecra_max_linhas-1, int c1=Settings::ecra_max_colunas-1);
 
 
 private:
-    void trataCoordenadas(int &x, int &y);
-    bool validaCoordenadas(int x, int y) const;
+    bool validaCoordenadas(int linha, int coluna) const;
 
 private:
     int tam_vert;
     int tam_horiz;
-    int posicao_cursor_x;
-    int posicao_cursor_y; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
-    char buffer[Settings::ecra_max_colunas][Settings::ecra_max_colunas];
-
+    int posicao_cursor_coluna;
+    int posicao_cursor_linha; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
+    char buffer[Settings::ecra_max_linhas][Settings::ecra_max_colunas];
 };
 
 
