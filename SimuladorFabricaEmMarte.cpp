@@ -11,7 +11,8 @@
 SimuladorFabricaEmMarte::SimuladorFabricaEmMarte() : fabrica_ptr(nullptr), representa_fabrica_ptr(nullptr){}
 
 SimuladorFabricaEmMarte::~SimuladorFabricaEmMarte() {
-
+    //delete(representa_fabrica_ptr);
+    //delete(fabrica_ptr);
 }
 
 bool SimuladorFabricaEmMarte::criaFabrica(int numero_linhas, int numero_colunas) {

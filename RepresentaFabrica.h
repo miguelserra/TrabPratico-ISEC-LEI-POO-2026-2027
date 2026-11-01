@@ -15,7 +15,7 @@ using namespace std;
 class RepresentaFabrica {
 
 public:
-    RepresentaFabrica(const Fabrica &fabrica, bool layout_horizontal = true);
+    RepresentaFabrica(const Fabrica& fabrica, bool layout_horizontal = true);
     void adicionaFabrica(const Fabrica& fabrica);
     string printInformacaoFabrica();
 
