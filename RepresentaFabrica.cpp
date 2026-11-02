@@ -15,36 +15,43 @@ RepresentaFabrica::RepresentaFabrica(const Fabrica &fabrica, bool layout_horizon
     int fabrica_area_num_colunas = fabrica_ref.obtemNumColunas();
 
     //largura do rectangulo fabrica incluindo bordos, padding e reguas
-    int fabrica_rectang_num_linhas = fabrica_area_num_linhas + PADDING + 3;
-    int fabrica_rectang_num_colunas = fabrica_area_num_colunas + PADDING + 5;
+    int fabrica_rectang_num_linhas = fabrica_area_num_linhas + (PADDING + 1) * 2;
+    int fabrica_rectang_num_colunas = fabrica_area_num_colunas + (PADDING + 2) * 2;
+    int painel_rectang_num_linhas = PAINEL_NUM_LINHAS + PADDING*2 ;
+    int painel_rectang_num_colunas = PAINEL_NUM_COLUNAS + PADDING*2;
     fabrica_area_l0 = FABRICA_RECTANG_L0 + PADDING + 1;
     fabrica_area_c0 = FABRICA_RECTANG_C0 + PADDING + 2;
     fabrica_area_l1 = fabrica_area_l0 + fabrica_area_num_linhas;
     fabrica_area_c1 = fabrica_area_c0 + fabrica_area_num_colunas;
 
     //calculo da posiçao do painel e define tamnho do painel com espaço livre
-    int min_linhas = fabrica_rectang_num_linhas > PAINEL_NUM_LINHAS ? fabrica_rectang_num_linhas : PAINEL_NUM_LINHAS;
-    int min_cols = fabrica_rectang_num_colunas > PAINEL_NUM_COLUNAS ? fabrica_rectang_num_colunas : PAINEL_NUM_COLUNAS;
+    int min_linhas = fabrica_rectang_num_linhas > painel_rectang_num_linhas ?
+                            fabrica_rectang_num_linhas : painel_rectang_num_linhas;
+    int min_cols = fabrica_rectang_num_colunas > painel_rectang_num_colunas ?
+                            fabrica_rectang_num_colunas : painel_rectang_num_colunas;
+
     int ecra_num_linhas = min_linhas + PADDING;
     int ecra_num_colunas = min_cols + PADDING;
     int painel_rectangulo_l0 = FABRICA_RECTANG_L0;
     int painel_rectangulo_c0 = FABRICA_RECTANG_C0;
+
     if (layout_horizontal) {
         painel_rectangulo_c0 += fabrica_rectang_num_colunas + GRELHA_ESPACAMENTO;
-        ecra_num_colunas += GRELHA_ESPACAMENTO + PAINEL_NUM_COLUNAS ;
+        ecra_num_colunas += GRELHA_ESPACAMENTO + PAINEL_NUM_COLUNAS + PADDING*2 ;
     }else {
         painel_rectangulo_l0 += fabrica_rectang_num_linhas + GRELHA_ESPACAMENTO;
-        ecra_num_linhas += GRELHA_ESPACAMENTO + PAINEL_NUM_LINHAS;
+        ecra_num_linhas += GRELHA_ESPACAMENTO + PAINEL_NUM_LINHAS + PADDING*2;
     }
 
     //verifica limites
     if (ecra_num_linhas > Settings::ecra_max_linhas)    ecra_num_linhas = Settings::ecra_max_linhas;
     if (ecra_num_colunas > Settings::ecra_max_colunas)  ecra_num_colunas = Settings::ecra_max_colunas;
 
+    //pontos extremos do painel para escrita
     painel_area_l0 = painel_rectangulo_l0 + PADDING;
     painel_area_c0 = painel_rectangulo_c0 + PADDING + 1;
-    painel_area_l1 = (ecra_num_linhas - 1) - (PADDING + 1);
-    painel_area_c1 = (ecra_num_colunas - 1) - (PADDING + 1);
+    painel_area_l1 = painel_rectang_num_linhas - PADDING;
+    painel_area_c1 = painel_rectang_num_colunas - PADDING;
 
     //prepara ecra
     ecra.resize(ecra_num_linhas, ecra_num_colunas);
@@ -63,7 +70,7 @@ RepresentaFabrica::RepresentaFabrica(const Fabrica &fabrica, bool layout_horizon
 
     //rcetangulo da painel
     if (ecra.definePosicaoCursor(painel_rectangulo_l0,painel_rectangulo_c0))
-        ecra.desenhaRectangulo(PAINEL_NUM_LINHAS,PAINEL_NUM_COLUNAS);
+        ecra.desenhaRectangulo(painel_rectang_num_linhas,painel_rectang_num_colunas);
 
 }
 
@@ -82,15 +89,25 @@ string RepresentaFabrica::printInformacaoFabrica() {
     ecra.limpaBuffer(painel_area_l0,painel_area_c0,painel_area_l1,painel_area_c1);
 
     if (ecra.definePosicaoCursor(painel_area_l0, painel_area_c0))
-        ecra.escreveTexto("Instante:");
+        ecra.escreveTexto("Instante: " + to_string(fabrica_ref.obtemInstante()));
     if (ecra.definePosicaoCursor(painel_area_l0+1, painel_area_c0))
-        ecra.escreveTexto("Creditos:");
+        ecra.escreveTexto("Creditos: " + to_string(fabrica_ref.obtemNumCreditos()));
     if (ecra.definePosicaoCursor(painel_area_l0+2, painel_area_c0))
-        ecra.escreveTexto("Maquinas:");
+        ecra.escreveTexto("Maquinas: " + to_string(fabrica_ref.obtemNumMaquinas()));
     if (ecra.definePosicaoCursor(painel_area_l0+3, painel_area_c0))
-        ecra.escreveTexto("Engenheiros:");
+        ecra.escreveTexto("Engenheiros: " + to_string(fabrica_ref.obtemNumEngenheiros()));
     if (ecra.definePosicaoCursor(painel_area_l0+5, painel_area_c0))
-        ecra.escreveTexto("No ultimo instante:");
+        ecra.escreveTexto("No ultimo instante: ");
+
+    //DUMMY
+    istringstream iss(fabrica_ref.resumoUltimoInstante());
+    string texto;
+    int i = 6;
+    while (getline(iss, texto)){
+        if (ecra.definePosicaoCursor(painel_area_l0+(i++), painel_area_c0+1))
+            ecra.escreveTexto("* " + texto);
+    }
+
 
     return ecra.bufferParaString();
 }

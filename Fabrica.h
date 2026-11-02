@@ -21,22 +21,20 @@ public:
     string obtemAreaFabrica() const;
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
-    int obtemQtdCreditos() const;
-    //int obtemQtdMaquinas() const;
-    //int obtemQtdEngenheiros() const;
-    string resumo() const;
+    int obtemNumCreditos() const;
+    int obtemInstante() const;
+    int obtemNumMaquinas() const;
+    int obtemNumEngenheiros() const;
+    string resumoUltimoInstante() const;
 
 private:
-    void validaInputAreaFabrica(int numero_linhas, int numero_colunas);
-
-private:
-    int tam_vert;
-    int tam_horiz;
+    int num_linhas;
+    int num_colunas;
     int num_creditos;
-    //int num_maquinas;
-    //int num_engenheiros;
+    int instante;
+    int num_maquinas;
+    int num_engenheiros;
     Terreno area[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas];
-
 };
 
 

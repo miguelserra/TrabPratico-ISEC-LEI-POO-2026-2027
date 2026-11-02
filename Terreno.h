@@ -16,12 +16,9 @@ public:
     char obtemTipoTerreno() const;
     bool redefineTipoTerreno(char char_tipo_terreno);
     // defineQtdMateriaPrima(int quantidade);
-    //bool obtemDisponibilidadeMaquina();
-    //bool defineMaquina();
 private:
     char tipo;
     int qtd_materia_prima;
-    //Maquina maquina;
 };
 
 

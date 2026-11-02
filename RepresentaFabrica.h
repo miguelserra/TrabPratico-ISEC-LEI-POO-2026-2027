@@ -16,12 +16,11 @@ class RepresentaFabrica {
 
 public:
     RepresentaFabrica(const Fabrica& fabrica, bool layout_horizontal = true);
-    void adicionaFabrica(const Fabrica& fabrica);
     string printInformacaoFabrica();
 
 
 private:
-    const static int GRELHA_ESPACAMENTO = 2;
+    const static int GRELHA_ESPACAMENTO = 1;
     const static int PADDING = 1;
     const static int FABRICA_RECTANG_L0 = 1; //linha canto sup+esq do rectangulo da fabrica
     const static int FABRICA_RECTANG_C0 = 1; //coluna canto sup+esq do rectangulo da fabrica

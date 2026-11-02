@@ -6,16 +6,30 @@
 
 #include <ctime>
 #include <cstdlib>
-#include <stdexcept>
+#include <fstream>
 #include <sstream>
+#include <stdexcept>
 #include <string>
+
+#include "Random.h"
 #include "Settings.h"
 
 
 Fabrica::Fabrica(int numero_linhas, int numero_colunas)
-        : tam_vert(numero_linhas), tam_horiz(numero_colunas), num_creditos(Settings::fabrica_creditos_iniciais) {
+        : num_linhas(numero_linhas), num_colunas(numero_colunas), num_creditos(Settings::fabrica_creditos_iniciais)
+        , instante(0), num_maquinas(0), num_engenheiros(0) {
 
-    validaInputAreaFabrica(numero_linhas, numero_colunas);
+    if (numero_linhas < 1 || numero_linhas > Settings::fabrica_max_linhas)
+        throw std::invalid_argument("Construtor da classe Fabrica --> Número de linhas fora do intervalo de valores válidos.");
+
+    if (numero_colunas < 1 || numero_colunas > Settings::fabrica_max_colunas)
+        throw std::invalid_argument("Construtor da classe Fabrica --> Número de colunas fora do intervalo de valores válidos.");
+
+    int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
+                            + Settings::fabrica_num_depositos_gelo + Settings::fabrica_num_depositos_silicio;
+
+    if (numero_linhas*numero_colunas < num_min_posicoes)
+        throw std::invalid_argument("Construtor da classe Fabrica --> Número de posições geradas inferior à quantidade de depositos + crateras.");
 
     char tipo_terreno[] = {'#', '%','$','~'};
     int num_terrenos[] = {
@@ -26,13 +40,12 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
     };
 
     int nl, nc;
-    std::srand(std::time({}));
 
     for (int tt=0; tt<4; tt++) {
         for (int i=0; i < num_terrenos[tt]; ++i) {
             while (true) {
-                nl = std::rand() % tam_vert;
-                nc = std::rand() % tam_horiz;
+                nl = Random::getRandom(num_linhas);
+                nc = Random::getRandom(num_colunas);
                 if (area[nl][nc].obtemTipoTerreno() == ' ') {
                     area[nl][nc].redefineTipoTerreno(tipo_terreno[tt]);
                     break;
@@ -43,30 +56,57 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
 
 }
 
-Fabrica::Fabrica(string nome_ficheiro_txt) {
+Fabrica::Fabrica(string nome_ficheiro_txt)
+        : num_linhas(0), num_colunas(0), num_creditos(Settings::fabrica_creditos_iniciais)
+        , instante(0), num_maquinas(0), num_engenheiros(0) {
 
-    //para ja usa nome do ficheiro como string com o mapa
+    ifstream fs;
 
-    istringstream iss_ficheiro(nome_ficheiro_txt);
+    int numero_linhas_declaradas;
+    int numero_colunas_declaradas;
 
-    int numero_linhas, numero_colunas;
-    string string_primeira_linha;
-    getline(iss_ficheiro, string_primeira_linha);
-    istringstream iss_primeira_linha(string_primeira_linha);
-    iss_primeira_linha >> numero_linhas;
-    iss_primeira_linha >> numero_colunas;
+    fs.open(nome_ficheiro_txt);
 
-    validaInputAreaFabrica(numero_linhas, numero_colunas);
-    tam_vert = numero_linhas;
-    tam_horiz = numero_colunas;
+    if (!fs.good())
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao tentar abrir o ficheiro da fabrica.");
 
-    string string_linha_mapa_fabrica;
-    for (int nl=0; nl<numero_linhas; ++nl) {
-        getline(iss_ficheiro, string_linha_mapa_fabrica);
-        for (int nc=0; nc<numero_colunas; ++nc) {
-            area[nl][nc].redefineTipoTerreno(string_linha_mapa_fabrica[nc]);
+    fs >> numero_linhas_declaradas;
+    if (!fs || numero_linhas_declaradas < 1 || numero_linhas_declaradas > Settings::fabrica_max_linhas)
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de linhas declaradas é inválido.");
+
+    fs >> numero_colunas_declaradas;
+    if (!fs || numero_colunas_declaradas < 1 || numero_colunas_declaradas > Settings::fabrica_max_colunas)
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas declaradas é inválido.");
+
+
+    string linha_de_texto;
+    for (int nl=0; nl<numero_linhas_declaradas; ++nl) {
+
+        fs >> linha_de_texto;
+
+        if (!fs)
+            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem menos linhas que as declaradas");
+
+        if (linha_de_texto.length() != numero_colunas_declaradas)
+            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas lidas diferente das declaradas");
+
+        for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
+            if (!area[nl][nc].redefineTipoTerreno(linha_de_texto.at(nc)))
+                throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater inválido no mapa");
         }
+
     }
+
+    fs >> linha_de_texto;
+    if (fs)
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem mais linhas que as declaradas");
+
+
+    fs.close();
+
+    num_linhas = numero_linhas_declaradas;
+    num_colunas = numero_colunas_declaradas;
+
 }
 
 
@@ -74,8 +114,8 @@ string Fabrica::obtemAreaFabrica() const{
 
     ostringstream output;
 
-    for (int nl=0; nl<tam_vert; ++nl) {
-        for (int nc=0; nc<tam_horiz; ++nc)
+    for (int nl=0; nl<num_linhas; ++nl) {
+        for (int nc=0; nc<num_colunas; ++nc)
             output << area[nl][nc].obtemTipoTerreno();
         output << endl;
     }
@@ -84,18 +124,39 @@ string Fabrica::obtemAreaFabrica() const{
 }
 
 int Fabrica::obtemNumLinhas() const {
-    return tam_vert;
+    return num_linhas;
 }
 
 int Fabrica::obtemNumColunas() const {
-    return tam_horiz;
+    return num_colunas;
+}
+
+int Fabrica::obtemNumCreditos() const {
+    return num_colunas;
+}
+
+int Fabrica::obtemInstante() const {
+    return instante;
+}
+
+int Fabrica::obtemNumMaquinas() const {
+    return num_maquinas;
+}
+
+int Fabrica::obtemNumEngenheiros() const {
+    return num_engenheiros;
+}
+
+string Fabrica::resumoUltimoInstante() const {
+
+    ostringstream output;
+
+    output<<"Sou texto hardcoded na Fabrica"<<endl;
+    output<<"Aconteceram acontecimentos"<<endl;
+    output<<"Ocorreu uma ocorrencia"<<endl;
+
+    return output.str();
 }
 
 
-void Fabrica::validaInputAreaFabrica(int numero_linhas, int numero_colunas) {
-    if (numero_linhas < 1 || numero_linhas > Settings::fabrica_max_linhas)
-        throw std::invalid_argument("Construtor da classe Fabrica --> Número de linhas fora do intervalo de valores válidos.");
 
-    if (numero_colunas < 1 || numero_colunas > Settings::fabrica_max_colunas)
-        throw std::invalid_argument("Construtor da classe Fabrica --> Número de colunas fora do intervalo de valores válidos.");
-}

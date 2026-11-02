@@ -2,12 +2,14 @@
 // Created by miguel on 18/10/2026.
 //
 
-#include "Terreno.h"
-#include "Settings.h"
-
 #include <cstdlib>
 #include <ctime>
 #include <stdexcept>
+
+#include "Terreno.h"
+#include "Settings.h"
+#include "Random.h"
+
 
 //CONSTRUTORES
 Terreno::Terreno(char char_tipo_terreno) : tipo(char_tipo_terreno), qtd_materia_prima(0){
@@ -33,13 +35,9 @@ bool Terreno::redefineTipoTerreno(char char_tipo_terreno) {
         return false;
     }
 
-    if (char_tipo_terreno == '%' || char_tipo_terreno == '$' || char_tipo_terreno == '~') {         // é um deposito
-
-        int max = Settings::deposito_quantidade_max;
-        int min = Settings::deposito_quantidade_min;
-
-        std::srand(std::time({}));
-        qtd_materia_prima = std::rand() % (max - min + 1) + min;
+    if (char_tipo_terreno == '%' || char_tipo_terreno == '$' || char_tipo_terreno == '~') {
+        // é um deposito
+        qtd_materia_prima = Random::getRandom(Settings::deposito_quantidade_min, Settings::deposito_quantidade_max);
     }
 
     tipo = char_tipo_terreno;

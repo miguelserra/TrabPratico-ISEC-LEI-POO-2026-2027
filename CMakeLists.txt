@@ -10,16 +10,10 @@ add_executable(ProjCLion main.cpp
         Settings.h
         Fabrica.cpp
         Fabrica.h
-        SimuladorFabricaEmMarte.cpp
-        SimuladorFabricaEmMarte.h
         RepresentaFabrica.cpp
         RepresentaFabrica.h
-        ItemFabrica.cpp
-        ItemFabrica.h
-        Maquina.cpp
-        Maquina.h
-        Engenheiro.cpp
-        Engenheiro.h
         Terreno.cpp
         Terreno.h
+        Random.cpp
+        Random.h
 )

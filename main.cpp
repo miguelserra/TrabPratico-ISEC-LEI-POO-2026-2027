@@ -4,7 +4,6 @@
 #include "Settings.h"
 #include "RepresentaFabrica.h"
 #include "Fabrica.h"
-#include "SimuladorFabricaEmMarte.h"
 
 
 using namespace std;
@@ -14,20 +13,19 @@ int main() {
 
     //#################################################################################################################
     //VARS temporarias de teste
-    int fabrica_num_linhas = 3;
-    int fabrica_num_colunas = 3;
-    string mapa = "6 10\n..%%......\n..%%...##.\n.......##.\n~~........\n~~....$$..\n......$$..";
+    int fabrica_num_linhas = 10;
+    int fabrica_num_colunas = 26;
     //#################################################################################################################
 
-    SimuladorFabricaEmMarte simulador;
 
     try {
-
-        simulador.criaFabrica(fabrica_num_linhas, fabrica_num_colunas);
-        //simulador.carregaFabrica(mapa);
+        //Fabrica fabrica("mapa_fabrica.txt");
+        Fabrica fabrica(fabrica_num_linhas, fabrica_num_colunas);
+        RepresentaFabrica representa_fabrica(fabrica);
+        cout << representa_fabrica.printInformacaoFabrica();
 
     }catch (std::invalid_argument const& ex) {
-        cout << "[ERRO: ARG. INVÁLIDOS] em " << ex.what();
+        cout << "[ERRO: ARG. INVÁLIDOS] " << ex.what();
         return -1;
     }
 
