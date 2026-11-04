@@ -87,7 +87,7 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
         if (!fs)
             throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem menos linhas que as declaradas");
 
-        if (linha_de_texto.length() != numero_colunas_declaradas)
+        if ((int)linha_de_texto.length() != numero_colunas_declaradas)
             throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas lidas diferente das declaradas");
 
         for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
@@ -125,41 +125,41 @@ string Fabrica::obtemTerrenosString() const{
 
 string Fabrica::obtemInfoPosicao(int linha, int coluna) {
 
+    //if (linha < 0 || linha > num_linhas - 1 || coluna < 0 || linha > num_colunas - 1 )
+      //  throw invalid_argument("")
+
     ostringstream output;
 
     //tipo de terreno
     switch(posicoes[linha][coluna].obtemTipoTerreno()) {
         case ' ':
-            output << "Solo Desocupado" << endl;
+            output << "[ ] Solo Desocupado" << endl;
             break;
         case '#':
-            output << "Cratera      [#]" << endl;
+            output << "[#] Cratera" << endl;
             break;
         case '%':
-            output << "Deposito Fe  [%]" << endl;
+            output << "[%] Deposito Fe" << endl;
             break;
         case '$':
-            output << "Deposito Si  [$]" << endl;
+            output << "[$] Deposito Si" << endl;
             break;
         case '~':
-            output << "Deposito H2O [~]" << endl;
+            output << "[~] Deposito H2O" << endl;
             break;
-        default:
-            output << "*PosInexistente*" << endl;
     }
 
     //quandidade mat prima
     switch(posicoes[linha][coluna].obtemTipoTerreno()) {
-
+        case ' ':
+        case '#':
+            output << "N/A" << endl;
+            break;
         case '%':
         case '$':
         case '~':
             output << posicoes[linha][coluna].obtemQtdMateriaPrima() << endl;
             break;
-        case ' ':
-        case '#':
-        default:
-            output << "N/A" << endl;
     }
 
     return output.str();

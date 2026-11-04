@@ -30,6 +30,7 @@ string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
     output << "| Posicao da Fabrica | Tipo de Terreno    | Qtd. Matéria Prima |" << endl;
     output << "|--------------------+--------------------+--------------------|" << endl;
 
+    bool tem_posicoes_validas = false;
     for (int i=-n; i<=n; ++i) {
 
         if (linha + i < 0 || linha + i > fabrica_ref.obtemNumLinhas() - 1)
@@ -48,11 +49,23 @@ string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
                 getline(iss_info_posicao, linha_info_posicao);
                 output << "| " << setw(19) << left << linha_info_posicao;
             }
+
             output << "|" << endl;
+            tem_posicoes_validas = true;
         }
     }
 
-    output << "|--------------------+--------------------+--------------------|" << endl;
+
+    if (!tem_posicoes_validas){
+        output << "|" << setw(63) << right << "|" << endl;
+        output << "|" << setw(62) <<"*** PESQUISA NAO DEVOLVEU POSICOES VALIDAS ***         " << "|" << endl;
+        output << "|" << setw(63) << right << "|" << endl;
+    }
+
+    output << "+--------------------+--------------------+--------------------+" << endl;
+
+
+
     return output.str();
 
 }
@@ -73,7 +86,7 @@ int main() {
         RepresentaFabrica representa_fabrica(fabrica);
         cout << representa_fabrica.printInformacaoFabrica();
 
-        cout << lposicao(fabrica, "ap", 1);
+        cout << lposicao(fabrica, "dz", 1);
 
     }catch (std::invalid_argument const& ex) {
         cout << "[ERRO: ARG. INVÁLIDOS] " << ex.what();
