@@ -78,7 +78,7 @@ string RepresentaFabrica::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_area_l0,fabrica_area_c0,fabrica_area_l1,fabrica_area_c1);
 
-    istringstream iss_mapa_fabrica(fabrica_ref.obtemAreaFabrica());
+    istringstream iss_mapa_fabrica(fabrica_ref.obtemTerrenosString());
     string linha_mapa_fabrica;
     for (int nl=fabrica_area_l0; nl<=fabrica_area_l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);

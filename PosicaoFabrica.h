@@ -9,10 +9,10 @@
 
 using namespace std;
 
-class Terreno {
+class PosicaoFabrica {
 public:
-    Terreno(char char_tipo_terreno);
-    Terreno();
+    PosicaoFabrica(char char_tipo_terreno);
+    PosicaoFabrica();
     char obtemTipoTerreno() const;
     bool redefineTipoTerreno(char char_tipo_terreno);
     // defineQtdMateriaPrima(int quantidade);

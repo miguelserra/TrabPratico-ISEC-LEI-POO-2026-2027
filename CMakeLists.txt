@@ -12,8 +12,8 @@ add_executable(ProjCLion main.cpp
         Fabrica.h
         RepresentaFabrica.cpp
         RepresentaFabrica.h
-        Terreno.cpp
-        Terreno.h
+        PosicaoFabrica.cpp
+        PosicaoFabrica.h
         Random.cpp
         Random.h
 )

@@ -46,8 +46,8 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
             while (true) {
                 nl = Random::getRandom(num_linhas);
                 nc = Random::getRandom(num_colunas);
-                if (area[nl][nc].obtemTipoTerreno() == ' ') {
-                    area[nl][nc].redefineTipoTerreno(tipo_terreno[tt]);
+                if (posicoes[nl][nc].obtemTipoTerreno() == ' ') {
+                    posicoes[nl][nc].redefineTipoTerreno(tipo_terreno[tt]);
                     break;
                 }
             }
@@ -91,7 +91,7 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
             throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas lidas diferente das declaradas");
 
         for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
-            if (!area[nl][nc].redefineTipoTerreno(linha_de_texto.at(nc)))
+            if (!posicoes[nl][nc].redefineTipoTerreno(linha_de_texto.at(nc)))
                 throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater inválido no mapa");
         }
 
@@ -110,18 +110,23 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
 }
 
 
-string Fabrica::obtemAreaFabrica() const{
+string Fabrica::obtemTerrenosString() const{
 
     ostringstream output;
 
     for (int nl=0; nl<num_linhas; ++nl) {
         for (int nc=0; nc<num_colunas; ++nc)
-            output << area[nl][nc].obtemTipoTerreno();
+            output << posicoes[nl][nc].obtemTipoTerreno();
         output << endl;
     }
 
     return output.str();
 }
+
+string Fabrica::obtemInfoPosicao(int linha, int coluna) {
+    
+}
+
 
 int Fabrica::obtemNumLinhas() const {
     return num_linhas;

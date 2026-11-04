@@ -6,27 +6,27 @@
 #include <ctime>
 #include <stdexcept>
 
-#include "Terreno.h"
+#include "PosicaoFabrica.h"
 #include "Settings.h"
 #include "Random.h"
 
 
 //CONSTRUTORES
-Terreno::Terreno(char char_tipo_terreno) : tipo(char_tipo_terreno), qtd_materia_prima(0){
+PosicaoFabrica::PosicaoFabrica(char char_tipo_terreno) : tipo(char_tipo_terreno), qtd_materia_prima(0){
 
     if (!redefineTipoTerreno(tipo))
         throw std::invalid_argument("Construtor da classe Terreno --> Tipo de terreno não é válido.");
 
 }
 
-Terreno::Terreno() : Terreno(' ') {}
+PosicaoFabrica::PosicaoFabrica() : PosicaoFabrica(' ') {}
 
 //METODOS
-char Terreno::obtemTipoTerreno() const {
+char PosicaoFabrica::obtemTipoTerreno() const {
     return tipo;
 }
 
-bool Terreno::redefineTipoTerreno(char char_tipo_terreno) {
+bool PosicaoFabrica::redefineTipoTerreno(char char_tipo_terreno) {
 
     if (char_tipo_terreno == '.') char_tipo_terreno = ' ';
 
