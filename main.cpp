@@ -26,9 +26,9 @@ string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
 
     ostringstream output;
 
-    output << endl << "|--------------------+--------------------+--------------------|" << endl;
-    output << "| Posicao da Fabrica | Tipo de Terreno    | Qtd. Matéria Prima |" << endl;
-    output << "|--------------------+--------------------+--------------------|" << endl;
+    output << endl << "+---------+------------------+------------------+" << endl;
+    output << "| Posicao | Tipo de Terreno  | Matéria Prima    |" << endl;
+    output << "+---------+------------------+------------------+" << endl;
 
     bool tem_posicoes_validas = false;
     for (int i=-n; i<=n; ++i) {
@@ -41,13 +41,23 @@ string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
             if (coluna + j < 0 || coluna + j > fabrica_ref.obtemNumColunas() - 1)
                 continue;
 
+
+            if (i==0 && j == 0) {
+                output << "|   " << (char)('a'+linha+i) << (char)('a'+coluna+j) << setw(4) << left << " *";
+            }else {
+                output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
+            }
+
+
+
+
+
             istringstream iss_info_posicao(fabrica_ref.obtemInfoPosicao(linha+i, coluna+j));
             string linha_info_posicao;
-            output << "| " << (char)('a'+linha+i) << setw(18) << left << (char)('a'+coluna+j);
 
             for (int k=0; k<2; ++k) {
                 getline(iss_info_posicao, linha_info_posicao);
-                output << "| " << setw(19) << left << linha_info_posicao;
+                output << "| " << setw(17) << left << linha_info_posicao;
             }
 
             output << "|" << endl;
@@ -62,7 +72,7 @@ string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
         output << "|" << setw(63) << right << "|" << endl;
     }
 
-    output << "+--------------------+--------------------+--------------------+" << endl;
+    output << "+---------+------------------+------------------+" << endl;
 
 
 
@@ -81,12 +91,12 @@ int main() {
 
 
     try {
-        //Fabrica fabrica("mapa_fabrica.txt");
-        Fabrica fabrica(fabrica_num_linhas, fabrica_num_colunas);
+        Fabrica fabrica("mapa_fabrica.txt");
+        //Fabrica fabrica(fabrica_num_linhas, fabrica_num_colunas);
         RepresentaFabrica representa_fabrica(fabrica);
         cout << representa_fabrica.printInformacaoFabrica();
 
-        cout << lposicao(fabrica, "dz", 1);
+        cout << lposicao(fabrica, "dc", 2);
 
     }catch (std::invalid_argument const& ex) {
         cout << "[ERRO: ARG. INVÁLIDOS] " << ex.what();

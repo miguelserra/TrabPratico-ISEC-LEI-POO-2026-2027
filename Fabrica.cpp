@@ -133,7 +133,7 @@ string Fabrica::obtemInfoPosicao(int linha, int coluna) {
     //tipo de terreno
     switch(posicoes[linha][coluna].obtemTipoTerreno()) {
         case ' ':
-            output << "[ ] Solo Desocupado" << endl;
+            output << "[ ] Solo" << endl;
             break;
         case '#':
             output << "[#] Cratera" << endl;
