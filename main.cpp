@@ -1,3 +1,4 @@
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 
@@ -8,7 +9,7 @@
 using namespace std;
 
 
-string lposicao(Fabrica& fabrica, const string posicao, int n=0) {
+string lposicao(Fabrica& fabrica_ref, const string posicao, int n=0) {
     /*
     lposicao <lc> [n] (exemplo: lposicao df 2)
     Mostra a informação da posição indicada: tipo de terreno (e a quantidade de matéria-prima, se for um
@@ -22,25 +23,37 @@ string lposicao(Fabrica& fabrica, const string posicao, int n=0) {
     int linha = posicao.at(0) - 'a';
     int coluna = posicao.at(1) - 'a';
 
-    ostringstream output;
-    PosicaoFabrica terreno;
-    /*
-    for (int i=n; i<=n; ++i) {
 
-        if (linha + i < 0 || linha + i > fabrica.obtemNumLinhas() - 1)
+    ostringstream output;
+
+    output << endl << "|--------------------+--------------------+--------------------|" << endl;
+    output << "| Posicao da Fabrica | Tipo de Terreno    | Qtd. Matéria Prima |" << endl;
+    output << "|--------------------+--------------------+--------------------|" << endl;
+
+    for (int i=-n; i<=n; ++i) {
+
+        if (linha + i < 0 || linha + i > fabrica_ref.obtemNumLinhas() - 1)
             continue;
 
         for (int j=-n; j<=n; ++j) {
 
-            if (coluna + j < 0 || coluna + j > fabrica.obtemNumColunas() - 1)
+            if (coluna + j < 0 || coluna + j > fabrica_ref.obtemNumColunas() - 1)
                 continue;
 
-            terreno = fabrica.obtemTerrenosString()[linha + i][coluna + j];
-            output << "" << endl;
+            istringstream iss_info_posicao(fabrica_ref.obtemInfoPosicao(linha+i, coluna+j));
+            string linha_info_posicao;
+            output << "| " << (char)('a'+linha+i) << setw(18) << left << (char)('a'+coluna+j);
+
+            for (int k=0; k<2; ++k) {
+                getline(iss_info_posicao, linha_info_posicao);
+                output << "| " << setw(19) << left << linha_info_posicao;
+            }
+            output << "|" << endl;
         }
     }
-*/
-    return "";
+
+    output << "|--------------------+--------------------+--------------------|" << endl;
+    return output.str();
 
 }
 
@@ -60,15 +73,12 @@ int main() {
         RepresentaFabrica representa_fabrica(fabrica);
         cout << representa_fabrica.printInformacaoFabrica();
 
-
-        lposicao(fabrica, "dd", 1);
+        cout << lposicao(fabrica, "ap", 1);
 
     }catch (std::invalid_argument const& ex) {
         cout << "[ERRO: ARG. INVÁLIDOS] " << ex.what();
         return -1;
     }
-
-
 
 
     return 0;

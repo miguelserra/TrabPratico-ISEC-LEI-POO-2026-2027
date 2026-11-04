@@ -15,7 +15,7 @@ public:
     PosicaoFabrica();
     char obtemTipoTerreno() const;
     bool redefineTipoTerreno(char char_tipo_terreno);
-    // defineQtdMateriaPrima(int quantidade);
+    int obtemQtdMateriaPrima() const;
 private:
     char tipo;
     int qtd_materia_prima;

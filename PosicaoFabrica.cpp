@@ -44,3 +44,7 @@ bool PosicaoFabrica::redefineTipoTerreno(char char_tipo_terreno) {
 
     return true;
 }
+
+int PosicaoFabrica::obtemQtdMateriaPrima() const{
+    return qtd_materia_prima;
+}

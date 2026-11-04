@@ -124,7 +124,45 @@ string Fabrica::obtemTerrenosString() const{
 }
 
 string Fabrica::obtemInfoPosicao(int linha, int coluna) {
-    
+
+    ostringstream output;
+
+    //tipo de terreno
+    switch(posicoes[linha][coluna].obtemTipoTerreno()) {
+        case ' ':
+            output << "Solo Desocupado" << endl;
+            break;
+        case '#':
+            output << "Cratera      [#]" << endl;
+            break;
+        case '%':
+            output << "Deposito Fe  [%]" << endl;
+            break;
+        case '$':
+            output << "Deposito Si  [$]" << endl;
+            break;
+        case '~':
+            output << "Deposito H2O [~]" << endl;
+            break;
+        default:
+            output << "*PosInexistente*" << endl;
+    }
+
+    //quandidade mat prima
+    switch(posicoes[linha][coluna].obtemTipoTerreno()) {
+
+        case '%':
+        case '$':
+        case '~':
+            output << posicoes[linha][coluna].obtemQtdMateriaPrima() << endl;
+            break;
+        case ' ':
+        case '#':
+        default:
+            output << "N/A" << endl;
+    }
+
+    return output.str();
 }
 
 
