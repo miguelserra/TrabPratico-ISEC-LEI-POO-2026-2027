@@ -2,21 +2,26 @@
 // Created by miguel on 18/10/2026.
 //
 
-#ifndef PROJCLION_PAINELESTADO_H
-#define PROJCLION_PAINELESTADO_H
+#ifndef PROJCLION_INTERFACEGRAFICA_H
+#define PROJCLION_INTERFACEGRAFICA_H
 
 
 #include <string>
-#include "Fabrica.h"
+#include "Simulador.h"
 #include "Ecra.h"
 
 using namespace std;
 
-class RepresentaFabrica {
+class InterfaceGrafica {
 
 public:
-    RepresentaFabrica(const Fabrica& fabrica, bool layout_horizontal = true);
+    InterfaceGrafica(const Simulador& simulador, bool layout_horizontal = true);
+    bool correSimulacao();
+
+private:
+    void preparaInterfaceGrafica();
     string printInformacaoFabrica();
+    string obtemLPosicao(const string posicao, int n=0);
 
 
 private:
@@ -27,7 +32,8 @@ private:
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
     Ecra ecra;
-    Fabrica fabrica_ref;
+    Simulador simulador_ref;
+    bool layout_horizontal;
     int fabrica_area_l0;
     int fabrica_area_c0;
     int fabrica_area_l1;
@@ -40,4 +46,4 @@ private:
 
 
 
-#endif //PROJCLION_PAINELESTADO_H
+#endif //PROJCLION_INTERFACEGRAFICA_H

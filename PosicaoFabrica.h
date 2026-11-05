@@ -6,6 +6,7 @@
 #define PROJCLION_POSICAOAREAFABRICA_H
 
 //#include "Maquina.h"
+#include <string>
 
 using namespace std;
 
@@ -16,6 +17,7 @@ public:
     char obtemTipoTerreno() const;
     bool redefineTipoTerreno(char char_tipo_terreno);
     int obtemQtdMateriaPrima() const;
+    string obtemInfoCompleta();
 private:
     char tipo;
     int qtd_materia_prima;

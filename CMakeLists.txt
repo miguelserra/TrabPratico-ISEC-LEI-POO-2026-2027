@@ -8,10 +8,10 @@ add_executable(ProjCLion main.cpp
         Ecra.cpp
         Ecra.h
         Settings.h
-        Fabrica.cpp
-        Fabrica.h
-        RepresentaFabrica.cpp
-        RepresentaFabrica.h
+        Simulador.cpp
+        Simulador.h
+        InterfaceGrafica.cpp
+        InterfaceGrafica.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
         Random.cpp

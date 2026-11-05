@@ -2,8 +2,8 @@
 // Created by miguel on 18/10/2026.
 //
 
-#ifndef PROJCLION_FABRICA_H
-#define PROJCLION_FABRICA_H
+#ifndef PROJCLION_SIMULADOR_H
+#define PROJCLION_SIMULADOR_H
 
 #include <string>
 #include "Settings.h"
@@ -11,15 +11,17 @@
 
 using namespace std;
 
-class Fabrica {
+class Simulador {
 
 public:
 
-    Fabrica(int numero_linhas, int numero_colunas);
-    Fabrica(string nome_ficheiro_txt);
+    Simulador();
+
+    int criaFabrica(int numero_linhas, int numero_colunas);
+    int carregaFabrica(string nome_ficheiro_txt);
 
     string obtemTerrenosString() const;
-    string obtemInfoPosicao(int linha, int coluna);
+    string obtemInfoCompletaPosicao(int linha, int coluna);
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
     int obtemNumCreditos() const;
@@ -39,4 +41,4 @@ private:
 };
 
 
-#endif //PROJCLION_FABRICA_H
+#endif //PROJCLION_SIMULADOR_H

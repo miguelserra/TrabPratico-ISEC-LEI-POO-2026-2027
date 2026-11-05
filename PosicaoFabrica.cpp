@@ -7,6 +7,10 @@
 #include <stdexcept>
 
 #include "PosicaoFabrica.h"
+
+#include <ostream>
+#include <sstream>
+
 #include "Settings.h"
 #include "Random.h"
 
@@ -25,6 +29,8 @@ PosicaoFabrica::PosicaoFabrica() : PosicaoFabrica(' ') {}
 char PosicaoFabrica::obtemTipoTerreno() const {
     return tipo;
 }
+
+
 
 bool PosicaoFabrica::redefineTipoTerreno(char char_tipo_terreno) {
 
@@ -47,4 +53,43 @@ bool PosicaoFabrica::redefineTipoTerreno(char char_tipo_terreno) {
 
 int PosicaoFabrica::obtemQtdMateriaPrima() const{
     return qtd_materia_prima;
+}
+
+string PosicaoFabrica::obtemInfoCompleta() {
+
+    ostringstream output;
+
+    //tipo de terreno
+    switch(tipo) {
+        case ' ':
+            output << "[ ] Solo" << endl;
+            break;
+        case '#':
+            output << "[#] Cratera" << endl;
+            break;
+        case '%':
+            output << "[%] Deposito Fe" << endl;
+            break;
+        case '$':
+            output << "[$] Deposito Si" << endl;
+            break;
+        case '~':
+            output << "[~] Deposito H2O" << endl;
+            break;
+    }
+
+    //quandidade mat prima
+    switch(tipo) {
+        case ' ':
+        case '#':
+            output << "N/A" << endl;
+            break;
+        case '%':
+        case '$':
+        case '~':
+            output << qtd_materia_prima << endl;
+            break;
+    }
+
+    return output.str();
 }
