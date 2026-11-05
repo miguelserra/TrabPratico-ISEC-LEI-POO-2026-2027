@@ -15,7 +15,7 @@ using namespace std;
 class InterfaceGrafica {
 
 public:
-    InterfaceGrafica(const Simulador& simulador, bool layout_horizontal = true);
+    InterfaceGrafica(Simulador& simulador, bool layout_horizontal = true);
     bool correSimulacao();
 
 private:
@@ -32,7 +32,7 @@ private:
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
     Ecra ecra;
-    Simulador simulador_ref;
+    Simulador& simulador_ref;
     bool layout_horizontal;
     int fabrica_area_l0;
     int fabrica_area_c0;

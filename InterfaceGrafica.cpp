@@ -11,8 +11,10 @@
 #include "Ecra.h"
 #include "Simulador.h"
 
-InterfaceGrafica::InterfaceGrafica(const Simulador &simulador, bool layout_horizontal)
-        : simulador_ref(simulador), layout_horizontal(layout_horizontal){}
+InterfaceGrafica::InterfaceGrafica(Simulador &simulador, bool layout_horizontal)
+        : simulador_ref(simulador), layout_horizontal(layout_horizontal)
+        , fabrica_area_l0(0), fabrica_area_c0(0), fabrica_area_l1(0), fabrica_area_c1(0)
+        , painel_area_l0(0), painel_area_c0(0), painel_area_l1(0), painel_area_c1(0) {}
 
 
 bool InterfaceGrafica::correSimulacao() {
@@ -43,8 +45,12 @@ bool InterfaceGrafica::correSimulacao() {
                 }else{
                     int linhas;
                     int colunas;
-                    iss_input >> linhas;
-                    iss_input >> colunas;
+
+                    if (!(iss_input >> linhas) || !(iss_input >> colunas)) {
+                        cout << "[FALHOU] linhas e colunas devem ser valores inteiros entre 1 e 26" << endl;
+                        continue;
+                    }
+
                     int res = simulador_ref.criaFabrica(linhas, colunas);
                     switch(res) {
                         case 1:
@@ -60,13 +66,13 @@ bool InterfaceGrafica::correSimulacao() {
                             existe_fabrica = true;
                             preparaInterfaceGrafica();
                             cout << printInformacaoFabrica();
-                            cout << "[SUCESSO] Fabrica criada!" << endl;
+                            cout << endl << "[SUCESSO] Fabrica criada!" << endl;
                             break;
                     }
                 }
             }
 
-            if( command == "carrega") {
+            else if( command == "carrega") {
                 if (existe_fabrica) {
                     cout << "FALHOU: Já existe uma fabrica associada ao simulador" << endl;
                 }else{
@@ -96,15 +102,13 @@ bool InterfaceGrafica::correSimulacao() {
                             existe_fabrica = true;
                             preparaInterfaceGrafica();
                             cout << printInformacaoFabrica();
-                            cout << "[SUCESSO] Fabrica criada!" << endl;
+                            cout << endl << "[SUCESSO] Fabrica criada!" << endl;
                             break;
                     }
-
-
                 }
             }
 
-            if(command == "lposicao"){
+            else if(command == "lposicao"){
                 if (!existe_fabrica){
                     cout << "FALHOU: Crie ou Carregue um fabrica antes de invocar este comando" << endl;
                 }else {
@@ -118,15 +122,15 @@ bool InterfaceGrafica::correSimulacao() {
                     else
                         cout << "[FALHOU] ERRO - formato de comando invalido:  lposicao <l><c>" << endl;
                 }
+            }
 
-
+            else {
+                cout << "[FALHOU] Comando desconhecido" << endl;
             }
 
         }catch (std::invalid_argument const& ex) {
             cout << "[ERRO: ARG. INVÁLIDOS] " << ex.what();
-            return false;
         }
-
 
     }
 
@@ -239,13 +243,6 @@ string InterfaceGrafica::printInformacaoFabrica() {
 }
 
 string InterfaceGrafica::obtemLPosicao(const string posicao, int n) {
-
-    /*
-    lposicao <lc> [n] (exemplo: lposicao df 2)
-    Mostra a informação da posição indicada: tipo de terreno (e a quantidade de matéria-prima, se for um
-    depósito). Se for indicado o valor n,
-    mostra a informação de todas as posições dentro do quadrado de raio n centrado em lc.
-    */
 
     if (posicao.length() != 2) throw invalid_argument("LPosicao --> Posicao inserida é invalida");
     if (n<0) throw invalid_argument("LPosicao --> Parametro [n] deve ter um valor positivo ou zero (default)");
