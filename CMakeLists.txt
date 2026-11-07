@@ -10,8 +10,8 @@ add_executable(ProjCLion main.cpp
         Settings.h
         Simulador.cpp
         Simulador.h
-        InterfaceGrafica.cpp
-        InterfaceGrafica.h
+        RepresentaFabrica.cpp
+        RepresentaFabrica.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
         Random.cpp

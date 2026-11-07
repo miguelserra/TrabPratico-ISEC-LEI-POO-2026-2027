@@ -23,14 +23,15 @@ void Ecra::resize(int numero_linhas, int numero_colunas) {
     tam_vert = numero_linhas;
     tam_horiz = numero_colunas;
     limpaBuffer();
+
 }
 
 void Ecra::validaDimensoes(int numero_linhas, int numero_colunas) {
 
     if (numero_linhas < 1 || numero_linhas > Settings::ecra_max_linhas)
-        throw std::invalid_argument("Ecra.resize --> Número de linhas fora do intervalo de valores válidos.");
+        throw std::invalid_argument("Ecra --> Número de linhas fora do intervalo de valores válidos.");
     if (numero_colunas < 1 || numero_colunas > Settings::ecra_max_colunas)
-        throw std::invalid_argument("Ecra.resize --> Número de colunas fora do intervalo de valores válidos.");
+        throw std::invalid_argument("Ecra --> Número de colunas fora do intervalo de valores válidos.");
 
 }
 

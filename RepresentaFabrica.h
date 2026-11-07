@@ -12,10 +12,10 @@
 
 using namespace std;
 
-class InterfaceGrafica {
+class RepresentaFabrica {
 
 public:
-    InterfaceGrafica(Simulador& simulador, bool layout_horizontal = true);
+    RepresentaFabrica(Simulador& simulador, bool layout_horizontal = true);
     bool correSimulacao();
 
 private:
