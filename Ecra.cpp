@@ -8,7 +8,7 @@
 
 
 Ecra::Ecra(int numero_linhas, int numero_colunas)
-        : tam_vert(numero_linhas), tam_horiz(numero_colunas), posicao_cursor_coluna(0), posicao_cursor_linha(0){
+        : tam_vert(numero_linhas), tam_horiz(numero_colunas), posicao_cursor_linha(0), posicao_cursor_coluna(0){
 
     validaDimensoes(numero_linhas, numero_colunas);
     limpaBuffer();
