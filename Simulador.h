@@ -19,6 +19,8 @@ public:
 
     int criaFabrica(int numero_linhas, int numero_colunas);
     int carregaFabrica(string nome_ficheiro_txt);
+    void limpaPosicoes();
+
 
     string obtemTerrenosString() const;
     string obtemInfoCompletaPosicao(int linha, int coluna);

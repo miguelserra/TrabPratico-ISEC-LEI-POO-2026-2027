@@ -22,7 +22,7 @@ bool RepresentaFabrica::correSimulacao() {
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
     cout << "#####################################################################" << endl;
-    cout << endl << "> Insira comando 'fabrica <linhas> <colunas>' ou 'carregar <caminho_ficheiro_mapa>' para começar" << endl;
+    cout << endl << "> Insira comando 'fabrica <linhas> <colunas>' ou 'carrega <caminho_ficheiro_mapa>' para começar" << endl;
     cout << "> Escreva 'ajuda' para ver a lista de comandos" << endl;
     cout << "> Escreva 'fim' para terminar a qualquer momento" << endl;
 
@@ -31,7 +31,7 @@ bool RepresentaFabrica::correSimulacao() {
     string command;
     bool existe_fabrica = false;
 
-    while (command != "fim") {
+    while (true) {
         cout << endl << ">>> ";
         getline(cin, input);
         istringstream iss_input(input);
@@ -124,6 +124,10 @@ bool RepresentaFabrica::correSimulacao() {
                 }
             }
 
+            else if (command == "fim") {
+                break;
+            }
+
             else {
                 cout << "[FALHOU] Comando desconhecido" << endl;
             }
@@ -142,8 +146,8 @@ bool RepresentaFabrica::correSimulacao() {
 
 void RepresentaFabrica::preparaInterfaceGrafica() {
 
-    int fabrica_area_num_linhas = simulador_ref.obtemNumLinhas();
-    int fabrica_area_num_colunas = simulador_ref.obtemNumColunas();
+    int fabrica_area_num_linhas = simulador_ref.obtemNumLinhas() - 1;
+    int fabrica_area_num_colunas = simulador_ref.obtemNumColunas() - 1;
 
     //largura do rectangulo fabrica incluindo bordos, padding e reguas
     int fabrica_rectang_num_linhas = fabrica_area_num_linhas + (PADDING + 1) * 2;
@@ -211,7 +215,7 @@ string RepresentaFabrica::printInformacaoFabrica() {
 
     istringstream iss_mapa_fabrica(simulador_ref.obtemTerrenosString());
     string linha_mapa_fabrica;
-    for (int nl=fabrica_area_l0; nl<=fabrica_area_l1; ++nl) {
+    for (int nl=fabrica_area_l0; nl<fabrica_area_l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);
         ecra.definePosicaoCursor(nl, fabrica_area_c0);
         ecra.escreveTexto(linha_mapa_fabrica);

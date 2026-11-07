@@ -32,6 +32,7 @@ int Simulador::criaFabrica(int numero_linhas, int numero_colunas){
     if (numero_linhas*numero_colunas < num_min_posicoes)
         return 3;
 
+    limpaPosicoes();
     num_linhas = numero_linhas;
     num_colunas = numero_colunas;
 
@@ -64,6 +65,7 @@ int Simulador::criaFabrica(int numero_linhas, int numero_colunas){
 int Simulador::carregaFabrica(string nome_ficheiro_txt){
 
     ifstream fs;
+    limpaPosicoes();
 
     int numero_linhas_declaradas;
     int numero_colunas_declaradas;
@@ -111,6 +113,12 @@ int Simulador::carregaFabrica(string nome_ficheiro_txt){
 
 
     return 0;
+}
+
+void Simulador::limpaPosicoes() {
+    for (int l = 0; l < Settings::fabrica_max_linhas; ++l)
+        for (int c = 0; c < Settings::fabrica_max_colunas; ++c)
+            posicoes[l][c].redefineTipoTerreno(' ');
 }
 
 
