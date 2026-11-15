@@ -2,7 +2,7 @@
 // Created by miguel on 18/10/2026.
 //
 
-#include "RepresentaFabrica.h"
+#include "InterfaceUtilizador.h"
 
 #include <iomanip>
 #include <iostream>
@@ -11,13 +11,13 @@
 #include "Ecra.h"
 #include "Simulador.h"
 
-RepresentaFabrica::RepresentaFabrica(Simulador &simulador, bool layout_horizontal)
+InterfaceUtilizador::InterfaceUtilizador(Simulador &simulador, bool layout_horizontal)
         : simulador_ref(simulador), layout_horizontal(layout_horizontal)
         , fabrica_area_l0(0), fabrica_area_c0(0), fabrica_area_l1(0), fabrica_area_c1(0)
         , painel_area_l0(0), painel_area_c0(0), painel_area_l1(0), painel_area_c1(0) {}
 
 
-bool RepresentaFabrica::correSimulacao() {
+bool InterfaceUtilizador::correSimulacao() {
     
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
@@ -144,7 +144,7 @@ bool RepresentaFabrica::correSimulacao() {
 
 }
 
-void RepresentaFabrica::preparaInterfaceGrafica() {
+void InterfaceUtilizador::preparaInterfaceGrafica() {
 
     int fabrica_area_num_linhas = simulador_ref.obtemNumLinhas() - 1;
     int fabrica_area_num_colunas = simulador_ref.obtemNumColunas() - 1;
@@ -209,7 +209,7 @@ void RepresentaFabrica::preparaInterfaceGrafica() {
 }
 
 
-string RepresentaFabrica::printInformacaoFabrica() {
+string InterfaceUtilizador::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_area_l0,fabrica_area_c0,fabrica_area_l1,fabrica_area_c1);
 
@@ -246,7 +246,7 @@ string RepresentaFabrica::printInformacaoFabrica() {
     return ecra.bufferParaString();
 }
 
-string RepresentaFabrica::obtemLPosicao(const string posicao, int n) {
+string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
 
     if (posicao.length() != 2) throw invalid_argument("LPosicao --> Posicao inserida é invalida");
     if (n<0) throw invalid_argument("LPosicao --> Parametro [n] deve ter um valor positivo ou zero (default)");
