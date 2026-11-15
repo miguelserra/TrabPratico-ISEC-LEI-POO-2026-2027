@@ -8,8 +8,7 @@
 
 
 Ecra::Ecra(int numero_linhas, int numero_colunas)
-        : tam_vert(numero_linhas), tam_horiz(numero_colunas), posicao_cursor_coluna(0), posicao_cursor_linha(0){
-
+        : tam_vert(numero_linhas), tam_horiz(numero_colunas), posicao_cursor_linha(0), posicao_cursor_coluna(0){
     validaDimensoes(numero_linhas, numero_colunas);
     limpaBuffer();
 }
@@ -23,34 +22,41 @@ void Ecra::resize(int numero_linhas, int numero_colunas) {
     tam_vert = numero_linhas;
     tam_horiz = numero_colunas;
     limpaBuffer();
+
 }
 
 void Ecra::validaDimensoes(int numero_linhas, int numero_colunas) {
+
     if (numero_linhas < 1 || numero_linhas > Settings::ecra_max_linhas)
-        throw std::invalid_argument("Ecra.resize --> Número de linhas fora do intervalo de valores válidos.");
+        throw std::invalid_argument("Ecra --> Número de linhas fora do intervalo de valores válidos.");
     if (numero_colunas < 1 || numero_colunas > Settings::ecra_max_colunas)
-        throw std::invalid_argument("Ecra.resize --> Número de colunas fora do intervalo de valores válidos.");
+        throw std::invalid_argument("Ecra --> Número de colunas fora do intervalo de valores válidos.");
+
 }
 
 
 bool Ecra::definePosicaoCursor(int linha, int coluna) {
+
     if (!validaCoordenadas(linha, coluna))
         return false;
 
     posicao_cursor_coluna = coluna;
     posicao_cursor_linha = linha;
+
     return true;
+
 }
 
 bool Ecra::validaCoordenadas(int linha, int coluna)  const{
+
     if (linha < 0 || linha >= tam_vert || coluna < 0 || coluna >= tam_horiz)
         return false;
 
     return true;
+
 }
 
 void Ecra::desenhaRectangulo(int altura, int largura) {
-
 
     int l1 = posicao_cursor_linha;
     int c1 = posicao_cursor_coluna;
@@ -88,7 +94,6 @@ void Ecra::desenhaRectangulo(int altura, int largura) {
 }
 
 void Ecra::desenhaRegua(int numero_unidades, bool regua_horizontal) {
-
 
     if (numero_unidades < 0) numero_unidades *= -1;
 
@@ -135,7 +140,7 @@ string Ecra::bufferParaString() const{
 }
 
 void Ecra::limpaBuffer(int l0 , int c0, int l1, int c1) {
-    for (int c=l0; c<=c1; ++c)
-        for (int l=c0; l<=l1; ++l)
+    for (int c=c0; c<=c1; ++c)
+        for (int l=l0; l<=l1; ++l)
             buffer[l][c] = ' ';
 }

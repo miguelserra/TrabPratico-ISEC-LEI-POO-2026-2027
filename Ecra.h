@@ -23,15 +23,14 @@ public:
     string bufferParaString() const;
     void limpaBuffer(int l0 = 0, int c0 = 0, int l1 = Settings::ecra_max_linhas-1, int c1=Settings::ecra_max_colunas-1);
 
-
 private:
     bool validaCoordenadas(int linha, int coluna) const;
 
 private:
     int tam_vert;
     int tam_horiz;
-    int posicao_cursor_coluna;
     int posicao_cursor_linha; // remover o coordenada do canto sup e insercao e chamar teste metodo antes
+    int posicao_cursor_coluna;
     char buffer[Settings::ecra_max_linhas][Settings::ecra_max_colunas];
 };
 

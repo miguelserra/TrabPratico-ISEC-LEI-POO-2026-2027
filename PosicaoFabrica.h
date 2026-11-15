@@ -6,22 +6,21 @@
 #define PROJCLION_POSICAOAREAFABRICA_H
 
 //#include "Maquina.h"
+#include <string>
 
 using namespace std;
 
-class Terreno {
+class PosicaoFabrica {
 public:
-    Terreno(char char_tipo_terreno);
-    Terreno();
+    PosicaoFabrica(char char_tipo_terreno);
+    PosicaoFabrica();
     char obtemTipoTerreno() const;
     bool redefineTipoTerreno(char char_tipo_terreno);
-    // defineQtdMateriaPrima(int quantidade);
-    //bool obtemDisponibilidadeMaquina();
-    //bool defineMaquina();
+    int obtemQtdMateriaPrima() const;
+    string obtemInfoCompleta();
 private:
     char tipo;
     int qtd_materia_prima;
-    //Maquina maquina;
 };
 
 
