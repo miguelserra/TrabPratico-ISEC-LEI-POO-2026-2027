@@ -12,12 +12,12 @@
 #include "Simulador.h"
 
 InterfaceUtilizador::InterfaceUtilizador(Simulador &simulador, bool layout_horizontal)
-        : simulador_ref(simulador), layout_horizontal(layout_horizontal)
+        : psimulador(simulador), layout_horizontal(layout_horizontal)
         , fabrica_area_l0(0), fabrica_area_c0(0), fabrica_area_l1(0), fabrica_area_c1(0)
         , painel_area_l0(0), painel_area_c0(0), painel_area_l1(0), painel_area_c1(0) {}
 
 
-bool InterfaceUtilizador::correSimulacao() {
+bool InterfaceUtilizador::inicia() {
     
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
@@ -51,7 +51,7 @@ bool InterfaceUtilizador::correSimulacao() {
                         continue;
                     }
 
-                    int res = simulador_ref.criaFabrica(linhas, colunas);
+                    int res = psimulador.criaFabrica(linhas, colunas);
                     switch(res) {
                         case 1:
                             cout << "[FALHOU] Número de linhas fora do intervalo de valores válidos " << endl;
@@ -78,7 +78,7 @@ bool InterfaceUtilizador::correSimulacao() {
                 }else{
                     string nome_ficheiro;
                     iss_input >> nome_ficheiro;
-                    int res = simulador_ref.carregaFabrica(nome_ficheiro);
+                    int res = psimulador.carregaFabrica(nome_ficheiro);
                     switch(res) {
                         case 1:
                             cout << "[FALHOU] Erro ao tentar abrir o ficheiro da fabrica" << endl;
@@ -146,8 +146,8 @@ bool InterfaceUtilizador::correSimulacao() {
 
 void InterfaceUtilizador::preparaInterfaceGrafica() {
 
-    int fabrica_area_num_linhas = simulador_ref.obtemNumLinhas() - 1;
-    int fabrica_area_num_colunas = simulador_ref.obtemNumColunas() - 1;
+    int fabrica_area_num_linhas = psimulador.obtemNumLinhas() - 1;
+    int fabrica_area_num_colunas = psimulador.obtemNumColunas() - 1;
 
     //largura do rectangulo fabrica incluindo bordos, padding e reguas
     int fabrica_rectang_num_linhas = fabrica_area_num_linhas + (PADDING + 1) * 2;
@@ -197,11 +197,11 @@ void InterfaceUtilizador::preparaInterfaceGrafica() {
 
     //regua horizontal
     if (ecra.definePosicaoCursor( fabrica_area_l0-1,fabrica_area_c0))
-        ecra.desenhaRegua(simulador_ref.obtemNumColunas(), true);
+        ecra.desenhaRegua(psimulador.obtemNumColunas(), true);
 
     //regua vertical
     if (ecra.definePosicaoCursor( fabrica_area_l0, fabrica_area_c0-2))
-        ecra.desenhaRegua(simulador_ref.obtemNumLinhas(), false);
+        ecra.desenhaRegua(psimulador.obtemNumLinhas(), false);
 
     //rcetangulo da painel
     if (ecra.definePosicaoCursor(painel_rectangulo_l0,painel_rectangulo_c0))
@@ -213,7 +213,7 @@ string InterfaceUtilizador::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_area_l0,fabrica_area_c0,fabrica_area_l1,fabrica_area_c1);
 
-    istringstream iss_mapa_fabrica(simulador_ref.obtemTerrenosString());
+    istringstream iss_mapa_fabrica(psimulador.obtemTerrenosString());
     string linha_mapa_fabrica;
     for (int nl=fabrica_area_l0; nl<fabrica_area_l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);
@@ -224,18 +224,18 @@ string InterfaceUtilizador::printInformacaoFabrica() {
     ecra.limpaBuffer(painel_area_l0,painel_area_c0,painel_area_l1,painel_area_c1);
 
     if (ecra.definePosicaoCursor(painel_area_l0, painel_area_c0))
-        ecra.escreveTexto("Instante: " + to_string(simulador_ref.obtemInstante()));
+        ecra.escreveTexto("Instante: " + to_string(psimulador.obtemInstante()));
     if (ecra.definePosicaoCursor(painel_area_l0+1, painel_area_c0))
-        ecra.escreveTexto("Creditos: " + to_string(simulador_ref.obtemNumCreditos()));
+        ecra.escreveTexto("Creditos: " + to_string(psimulador.obtemNumCreditos()));
     if (ecra.definePosicaoCursor(painel_area_l0+2, painel_area_c0))
-        ecra.escreveTexto("Maquinas: " + to_string(simulador_ref.obtemNumMaquinas()));
+        ecra.escreveTexto("Maquinas: " + to_string(psimulador.obtemNumMaquinas()));
     if (ecra.definePosicaoCursor(painel_area_l0+3, painel_area_c0))
-        ecra.escreveTexto("Engenheiros: " + to_string(simulador_ref.obtemNumEngenheiros()));
+        ecra.escreveTexto("Engenheiros: " + to_string(psimulador.obtemNumEngenheiros()));
     if (ecra.definePosicaoCursor(painel_area_l0+5, painel_area_c0))
         ecra.escreveTexto("No ultimo instante: ");
 
     //DUMMY
-    istringstream iss(simulador_ref.resumoUltimoInstante());
+    istringstream iss(psimulador.resumoUltimoInstante());
     string texto;
     int i = 6;
     while (getline(iss, texto)){
@@ -264,12 +264,12 @@ string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
     bool existem_posicoes_validas = false;
     for (int i=-n; i<=n; ++i) {
 
-        if (linha + i < 0 || linha + i > simulador_ref.obtemNumLinhas() - 1)
+        if (linha + i < 0 || linha + i > psimulador.obtemNumLinhas() - 1)
             continue;
 
         for (int j=-n; j<=n; ++j) {
 
-            if (coluna + j < 0 || coluna + j > simulador_ref.obtemNumColunas() - 1)
+            if (coluna + j < 0 || coluna + j > psimulador.obtemNumColunas() - 1)
                 continue;
 
             if (i==0 && j == 0) {
@@ -278,7 +278,7 @@ string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
                 output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
             }
 
-            istringstream iss_info_posicao(simulador_ref.obtemInfoCompletaPosicao(linha+i, coluna+j));
+            istringstream iss_info_posicao(psimulador.obtemInfoCompletaPosicao(linha+i, coluna+j));
             string linha_info_posicao;
 
             for (int k=0; k<2; ++k) {

@@ -21,9 +21,9 @@ public:
     int carregaFabrica(string nome_ficheiro_txt);
     void limpaPosicoes();
 
-
     string obtemTerrenosString() const;
     string obtemInfoCompletaPosicao(int linha, int coluna);
+    bool existeFabrica() const;
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
     int obtemNumCreditos() const;
@@ -33,6 +33,7 @@ public:
     string resumoUltimoInstante() const;
 
 private:
+    bool fabrica_criada;
     int num_linhas;
     int num_colunas;
     int num_creditos;

@@ -10,10 +10,17 @@ add_executable(ProjCLion main.cpp
         Settings.h
         Simulador.cpp
         Simulador.h
-        InterfaceUtilizador.cpp
-        InterfaceUtilizador.h
+        InterfaceUtilizador2.cpp
+        InterfaceUtilizador2.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
-        Random.cpp
-        Random.h
+        func_auxiliares/Random.cpp
+        func_auxiliares/Random.h
+        comandos/Comando.cpp
+        comandos/Comando.h
+        comandos/InterfaceControlo.cpp
+        comandos/InterfaceControlo.h
+        comandos/CmdAvanca.cpp
+        comandos/CmdAvanca.h
+        comandos/CmdFabrica.cpp
 )

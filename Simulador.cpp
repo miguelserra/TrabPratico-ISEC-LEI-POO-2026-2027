@@ -9,12 +9,12 @@
 #include <stdexcept>
 #include <string>
 
-#include "Random.h"
+#include "func_auxiliares/Random.h"
 #include "Settings.h"
 
 
 Simulador::Simulador()
-        : num_linhas(Settings::fabrica_max_linhas), num_colunas(Settings::fabrica_max_colunas)
+        : fabrica_criada(false), num_linhas(Settings::fabrica_max_linhas), num_colunas(Settings::fabrica_max_colunas)
         , num_creditos(Settings::fabrica_creditos_iniciais), instante(0), num_maquinas(0), num_engenheiros(0) {
 }
 
@@ -59,6 +59,7 @@ int Simulador::criaFabrica(int numero_linhas, int numero_colunas){
         }
     }
 
+    fabrica_criada = true;
     return 0;
 }
 
@@ -110,7 +111,7 @@ int Simulador::carregaFabrica(string nome_ficheiro_txt){
 
     num_linhas = numero_linhas_declaradas;
     num_colunas = numero_colunas_declaradas;
-
+    fabrica_criada = true;
 
     return 0;
 }
@@ -139,39 +140,25 @@ string Simulador::obtemInfoCompletaPosicao(int linha, int coluna) {
     return posicoes[linha][coluna].obtemInfoCompleta();
 }
 
+bool Simulador::existeFabrica() const { return fabrica_criada; }
 
-int Simulador::obtemNumLinhas() const {
-    return num_linhas;
-}
+int Simulador::obtemNumLinhas() const { return num_linhas; }
 
-int Simulador::obtemNumColunas() const {
-    return num_colunas;
-}
+int Simulador::obtemNumColunas() const { return num_colunas; }
 
-int Simulador::obtemNumCreditos() const {
-    return num_creditos;
-}
+int Simulador::obtemNumCreditos() const { return num_creditos; }
 
-int Simulador::obtemInstante() const {
-    return instante;
-}
+int Simulador::obtemInstante() const { return instante; }
 
-int Simulador::obtemNumMaquinas() const {
-    return num_maquinas;
-}
+int Simulador::obtemNumMaquinas() const { return num_maquinas; }
 
-int Simulador::obtemNumEngenheiros() const {
-    return num_engenheiros;
-}
+int Simulador::obtemNumEngenheiros() const { return num_engenheiros; }
 
 string Simulador::resumoUltimoInstante() const {
-
     ostringstream output;
-
     output<<"Sou texto hardcoded na Fabrica"<<endl;
     output<<"Aconteceram acontecimentos"<<endl;
     output<<"Ocorreu uma ocorrencia"<<endl;
-
     return output.str();
 }
 

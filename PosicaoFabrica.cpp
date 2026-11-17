@@ -12,7 +12,7 @@
 #include <sstream>
 
 #include "Settings.h"
-#include "Random.h"
+#include "func_auxiliares/Random.h"
 
 
 //CONSTRUTORES
