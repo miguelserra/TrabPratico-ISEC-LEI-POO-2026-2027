@@ -2,24 +2,24 @@
 // Created by miguel on 18/10/2026.
 //
 
-#include "InterfaceUtilizador2.h"
+#include "Simulador_novo.h"
 
 #include <iomanip>
 #include <iostream>
 #include <sstream>
 #include "Settings.h"
 #include "Ecra.h"
-#include "Simulador.h"
+#include "Fabrica.h"
 #include "comandos/Comando.h"
 #include "comandos/InterfaceControlo.h"
 
-InterfaceUtilizador::InterfaceUtilizador(Simulador& simulador, bool layout_horizontal)
-        : simulador_ref(simulador), layout_horizontal(layout_horizontal)
+Simulador_novo::Simulador_novo(bool layout_horizontal)
+        : pfabrica(nullptr), layout_horizontal(layout_horizontal)
         , fabrica_area_l0(0), fabrica_area_c0(0), fabrica_area_l1(0), fabrica_area_c1(0)
         , painel_area_l0(0), painel_area_c0(0), painel_area_l1(0), painel_area_c1(0) {}
 
 
-bool InterfaceUtilizador::inicia() {
+bool Simulador_novo::inicia() {
     
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
@@ -44,7 +44,6 @@ bool InterfaceUtilizador::inicia() {
             break;
         }
 
-
         getline(iss_input, comando_args);
         Comando* comando = InterfaceControlo::obtemComando(comando_nome);
         if (comando == nullptr) {
@@ -52,7 +51,7 @@ bool InterfaceUtilizador::inicia() {
             continue;
         }
 
-        Comando::OutputComando resposta = comando->executa(simulador_ref, comando_args);
+        Comando::OutputComando resposta = comando->executa(pfabrica, comando_args);
 
         if (resposta.teveSucesso()) {
             preparaInterfaceGrafica();
@@ -67,10 +66,10 @@ bool InterfaceUtilizador::inicia() {
 
 }
 
-void InterfaceUtilizador::preparaInterfaceGrafica() {
+void Simulador_novo::preparaInterfaceGrafica() {
 
-    int fabrica_area_num_linhas = simulador_ref.obtemNumLinhas() - 1;
-    int fabrica_area_num_colunas = simulador_ref.obtemNumColunas() - 1;
+    int fabrica_area_num_linhas = pfabrica->obtemNumLinhas() - 1;
+    int fabrica_area_num_colunas = pfabrica->obtemNumColunas() - 1;
 
     //largura do rectangulo fabrica incluindo bordos, padding e reguas
     int fabrica_rectang_num_linhas = fabrica_area_num_linhas + (PADDING + 1) * 2;
@@ -120,11 +119,11 @@ void InterfaceUtilizador::preparaInterfaceGrafica() {
 
     //regua horizontal
     if (ecra.definePosicaoCursor( fabrica_area_l0-1,fabrica_area_c0))
-        ecra.desenhaRegua(simulador_ref.obtemNumColunas(), true);
+        ecra.desenhaRegua(pfabrica->obtemNumColunas(), true);
 
     //regua vertical
     if (ecra.definePosicaoCursor( fabrica_area_l0, fabrica_area_c0-2))
-        ecra.desenhaRegua(simulador_ref.obtemNumLinhas(), false);
+        ecra.desenhaRegua(pfabrica->obtemNumLinhas(), false);
 
     //rcetangulo da painel
     if (ecra.definePosicaoCursor(painel_rectangulo_l0,painel_rectangulo_c0))
@@ -132,11 +131,11 @@ void InterfaceUtilizador::preparaInterfaceGrafica() {
 }
 
 
-string InterfaceUtilizador::printInformacaoFabrica() {
+string Simulador_novo::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_area_l0,fabrica_area_c0,fabrica_area_l1,fabrica_area_c1);
 
-    istringstream iss_mapa_fabrica(simulador_ref.obtemTerrenosString());
+    istringstream iss_mapa_fabrica(pfabrica->obtemTerrenosString());
     string linha_mapa_fabrica;
     for (int nl=fabrica_area_l0; nl<fabrica_area_l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);
@@ -147,18 +146,18 @@ string InterfaceUtilizador::printInformacaoFabrica() {
     ecra.limpaBuffer(painel_area_l0,painel_area_c0,painel_area_l1,painel_area_c1);
 
     if (ecra.definePosicaoCursor(painel_area_l0, painel_area_c0))
-        ecra.escreveTexto("Instante: " + to_string(simulador_ref.obtemInstante()));
+        ecra.escreveTexto("Instante: " + to_string(pfabrica->obtemInstante()));
     if (ecra.definePosicaoCursor(painel_area_l0+1, painel_area_c0))
-        ecra.escreveTexto("Creditos: " + to_string(simulador_ref.obtemNumCreditos()));
+        ecra.escreveTexto("Creditos: " + to_string(pfabrica->obtemNumCreditos()));
     if (ecra.definePosicaoCursor(painel_area_l0+2, painel_area_c0))
-        ecra.escreveTexto("Maquinas: " + to_string(simulador_ref.obtemNumMaquinas()));
+        ecra.escreveTexto("Maquinas: " + to_string(pfabrica->obtemNumMaquinas()));
     if (ecra.definePosicaoCursor(painel_area_l0+3, painel_area_c0))
-        ecra.escreveTexto("Engenheiros: " + to_string(simulador_ref.obtemNumEngenheiros()));
+        ecra.escreveTexto("Engenheiros: " + to_string(pfabrica->obtemNumEngenheiros()));
     if (ecra.definePosicaoCursor(painel_area_l0+5, painel_area_c0))
         ecra.escreveTexto("No ultimo instante: ");
 
     //DUMMY
-    istringstream iss(simulador_ref.resumoUltimoInstante());
+    istringstream iss(pfabrica->resumoUltimoInstante());
     string texto;
     int i = 6;
     while (getline(iss, texto)){
@@ -169,7 +168,7 @@ string InterfaceUtilizador::printInformacaoFabrica() {
     return ecra.bufferParaString();
 }
 
-string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
+string Simulador_novo::obtemLPosicao(const string posicao, int n) {
 
     if (posicao.length() != 2) throw invalid_argument("LPosicao --> Posicao inserida é invalida");
     if (n<0) throw invalid_argument("LPosicao --> Parametro [n] deve ter um valor positivo ou zero (default)");
@@ -187,12 +186,12 @@ string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
     bool existem_posicoes_validas = false;
     for (int i=-n; i<=n; ++i) {
 
-        if (linha + i < 0 || linha + i > simulador_ref.obtemNumLinhas() - 1)
+        if (linha + i < 0 || linha + i > pfabrica->obtemNumLinhas() - 1)
             continue;
 
         for (int j=-n; j<=n; ++j) {
 
-            if (coluna + j < 0 || coluna + j > simulador_ref.obtemNumColunas() - 1)
+            if (coluna + j < 0 || coluna + j > pfabrica->obtemNumColunas() - 1)
                 continue;
 
             if (i==0 && j == 0) {
@@ -201,7 +200,7 @@ string InterfaceUtilizador::obtemLPosicao(const string posicao, int n) {
                 output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
             }
 
-            istringstream iss_info_posicao(simulador_ref.obtemInfoCompletaPosicao(linha+i, coluna+j));
+            istringstream iss_info_posicao(pfabrica->obtemInfoCompletaPosicao(linha+i, coluna+j));
             string linha_info_posicao;
 
             for (int k=0; k<2; ++k) {

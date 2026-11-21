@@ -2,8 +2,8 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_TRATACOMANDOS_H
-#define PROJCLION_TRATACOMANDOS_H
+#ifndef TRATACOMANDOS_H
+#define TRATACOMANDOS_H
 #include <string>
 
 #include "Comando.h"
@@ -17,4 +17,4 @@ public:
 };
 
 
-#endif //PROJCLION_TRATACOMANDOS_H
+#endif //TRATACOMANDOS_H

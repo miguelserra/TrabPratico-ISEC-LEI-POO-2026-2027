@@ -2,26 +2,26 @@
 // Created by miguel on 18/10/2026.
 //
 
-#ifndef PROJCLION_INTERFACEGRAFICA_H
-#define PROJCLION_INTERFACEGRAFICA_H
+#ifndef SIMULADOR_NOVO_H
+#define SIMULADOR_NOVO_H
 
 
 #include <string>
-#include "Simulador.h"
+#include "Fabrica.h"
 #include "Ecra.h"
 
 using namespace std;
 
-class InterfaceUtilizador {
+class Simulador_novo {
 
 public:
-    InterfaceUtilizador(Simulador& simulador, bool layout_horizontal = true);
+    Simulador_novo(bool layout_horizontal = true);
     bool inicia();
 
 private:
     void preparaInterfaceGrafica();
     string printInformacaoFabrica();
-    string obtemLPosicao(const string posicao, int n=0);
+    string obtemLPosicao(string posicao, int n=0);
 
 
 private:
@@ -32,7 +32,7 @@ private:
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
     Ecra ecra;
-    Simulador& simulador_ref;
+    Fabrica *pfabrica;
     bool layout_horizontal;
     int fabrica_area_l0;
     int fabrica_area_c0;
@@ -46,4 +46,4 @@ private:
 
 
 
-#endif //PROJCLION_INTERFACEGRAFICA_H
+#endif //SIMULADOR_NOVO_H

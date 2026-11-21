@@ -2,10 +2,10 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_COMANDO_H
-#define PROJCLION_COMANDO_H
+#ifndef COMANDO_H
+#define COMANDO_H
 #include <string>
-#include "../Simulador.h"
+#include "../Fabrica.h"
 
 using namespace std;
 
@@ -28,16 +28,14 @@ public:
     void escreveOutput(bool sucesso, string msg_erro);
     OutputComando obtemOutput();
 
-    virtual OutputComando executa(Simulador& simulador, const string& argumentos) = 0;
+    virtual OutputComando executa(Fabrica* pfab, const string& argumentos) = 0;
     virtual string ajuda() const = 0;
     virtual ~Comando() = default;
 
-
 private:
-    Simulador* psimulador;
     string argumentos;
     OutputComando resultado;
 };
 
 
-#endif //PROJCLION_COMANDO_H
+#endif //COMANDO_H

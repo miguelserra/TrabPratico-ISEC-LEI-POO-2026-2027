@@ -8,7 +8,15 @@
 
 
 class CmdCarrega : public Comando {
-};
+public:
+    CmdCarrega();
+    OutputComando executa(Fabrica* pfabrica, const string &argumentos) override;
+    string ajuda() const override;
 
+private:
+    int num_linhas;
+    int num_colunas;
+
+};
 
 #endif //PROJCLION_CMDCARREGA_H

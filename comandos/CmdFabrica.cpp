@@ -6,12 +6,12 @@
 
 #include <sstream>
 
-CmdFabrica::CmdFabrica() {}
+CmdFabrica::CmdFabrica(){}
 
 
-Comando::OutputComando CmdFabrica::executa(Simulador& simulador_ref, const string& argumentos) {
+Comando::OutputComando CmdFabrica::executa(Fabrica* pfabrica, const string& argumentos) {
 
-    if (simulador_ref.existeFabrica()) {
+    if (pfabrica != nullptr) {
         escreveOutput(false,"[FALHOU] Já existe uma fabrica associada ao simulador");
         return obtemOutput();
     }
@@ -22,20 +22,11 @@ Comando::OutputComando CmdFabrica::executa(Simulador& simulador_ref, const strin
         return obtemOutput();
     }
 
-    int res = simulador_ref.criaFabrica(num_linhas, num_colunas);
-    switch(res) {
-        case 1:
-            escreveOutput(false,"[FALHOU] Número de linhas fora do intervalo de valores válidos");
-            break; obtemOutput();
-        case 2:
-            escreveOutput(false,"[FALHOU] Número de colunas fora do intervalo de valores válidos");
-            break; obtemOutput();
-        case 3:
-            escreveOutput(false,"[FALHOU] Número de posições geradas inferior à quantidade de depositos + crateras");
-            break;
-        default:
-            escreveOutput(true,"[SUCESSO] Fabrica criada!");
-            break;
+    try {
+        pfabrica = new Fabrica(num_linhas, num_colunas);
+        escreveOutput(true,"[SUCESSO] Fabrica criada!");
+    } catch (invalid_argument erro) {
+        escreveOutput(false, erro.what());
     }
 
     return obtemOutput();

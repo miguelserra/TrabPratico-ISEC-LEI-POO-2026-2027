@@ -22,7 +22,7 @@ Comando* InterfaceControlo::obtemComando(string comando_nome) {
     Comando* pcomando = nullptr;
 
     if( comando_nome == "fabrica")          pcomando = new CmdFabrica();
-    /*else if( comando_nome == "carrega")     pcomando = new CmdCarrega(psimulador, comando_args);
+    /*else if( comando_nome == "carrega")     pcomando = new CmdCarrega;
     else if( comando_nome == "lposicao")    pcomando = new CmdLPosicao(psimulador, comando_args);
     else if( comando_nome == "compra")      pcomando = new CmdCompra(psimulador, comando_args);
     else if( comando_nome == "vende")       pcomando = new CmdVende(psimulador, comando_args);

@@ -1,12 +1,11 @@
-#include "InterfaceUtilizador2.h"
-#include "Simulador.h"
+#include "Simulador_novo.h"
+#include "Fabrica.h"
 
 int main() {
 
 
-    Simulador simulador;
-    InterfaceUtilizador ui(simulador);
-    ui.inicia();
+    Simulador_novo simulador;
+    simulador.inicia();
 
     return 0;
 

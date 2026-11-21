@@ -8,10 +8,10 @@ add_executable(ProjCLion main.cpp
         Ecra.cpp
         Ecra.h
         Settings.h
-        Simulador.cpp
-        Simulador.h
-        InterfaceUtilizador2.cpp
-        InterfaceUtilizador2.h
+        Fabrica.cpp
+        Fabrica.h
+        Simulador_novo.cpp
+        Simulador_novo.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
         func_auxiliares/Random.cpp
@@ -23,4 +23,7 @@ add_executable(ProjCLion main.cpp
         comandos/CmdAvanca.cpp
         comandos/CmdAvanca.h
         comandos/CmdFabrica.cpp
+        comandos/CmdFabrica.h
+        comandos/CmdCarrega.cpp
+        comandos/CmdCarrega.h
 )
