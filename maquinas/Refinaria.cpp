@@ -7,7 +7,7 @@
 Refinaria::Refinaria(char direcao)
     : Maquina(direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-void Refinaria::opera() {
+string Refinaria::opera() {
     //tenta entrega
 
 }

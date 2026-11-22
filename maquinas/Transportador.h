@@ -13,7 +13,8 @@ class Transportador : public Maquina{
 
 public:
     Transportador(char direcao);
-    void opera() override;
+
+    string opera() override;
 
 private:
     char simbolo;

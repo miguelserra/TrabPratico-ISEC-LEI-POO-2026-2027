@@ -55,6 +55,8 @@ bool Simulador_novo::inicia() {
 
         Comando::OutputComando resposta = comando->executa(pfabrica, comando_args);
 
+
+        //alterar aqui para ler varios comandos antes de mexer o ecra
         if (resposta.teveSucesso()) {
             preparaInterfaceGrafica();
             cout << printInformacaoFabrica();
@@ -62,6 +64,7 @@ bool Simulador_novo::inicia() {
         }else {
             cout << resposta.obterMsg() << endl;
         }
+
     }
 
     return true;

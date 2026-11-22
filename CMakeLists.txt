@@ -20,14 +20,18 @@ add_executable(ProjCLion main.cpp
         comandos/Comando.h
         comandos/InterfaceControlo.cpp
         comandos/InterfaceControlo.h
-        comandos/CmdAvanca.cpp
-        comandos/CmdAvanca.h
-        comandos/CmdCompra.cpp
-        comandos/CmdCompra.h
         comandos/CmdFabrica.cpp
         comandos/CmdFabrica.h
         comandos/CmdCarrega.cpp
         comandos/CmdCarrega.h
+        comandos/CmdAvanca.cpp
+        comandos/CmdAvanca.h
+        comandos/CmdCompra.cpp
+        comandos/CmdCompra.h
+        comandos/CmdVende.cpp
+        comandos/CmdVende.h
+        comandos/CmdRoda.cpp
+        comandos/CmdRoda.h
         comandos/CmdLPosicao.cpp
         comandos/CmdLPosicao.h
         maquinas/Maquina.cpp

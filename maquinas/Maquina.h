@@ -17,9 +17,10 @@ class Maquina {
 public:
     virtual ~Maquina();
 
-    Item* entregaItem();
-    bool recebeItem(Item* pitem); //serve para a extraçao tb
-    bool perdeItem();
+    Item* obtemPtrPrimeiroItem();
+    void apagaPtrPrimeiroItem();
+    bool recebePItem(Item* pitem); //serve para a extraçao tb
+    string perdeItem();
     void defineDirecao(char dir);
     char obtemDirecao() const;
     bool alocaEngenheiro();
@@ -30,7 +31,7 @@ public:
     char obtemSimboloMaquina() const;
 
     /*virtual bool aplicaMelhoria();*/
-    virtual void opera() = 0;
+    virtual string opera() = 0;
 
 protected:
     Maquina(char dir, char simbolo, int custo, int custo_melhoria, int prob_perda,

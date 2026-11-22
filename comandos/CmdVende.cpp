@@ -15,9 +15,7 @@ Comando::OutputComando CmdVende::executa(Fabrica *&pfab_ref, const string &argum
     string posicao;
     string texto_a_mais;
 
-    trataInputPosicao(posicao);
-
-    if (!validaInputPosicao(pfab_ref)) {
+    if (processaInput(pfab_ref, posicao) != 0) {
         escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
         return obtemOutput();
     }
@@ -37,4 +35,8 @@ Comando::OutputComando CmdVende::executa(Fabrica *&pfab_ref, const string &argum
 
     escreveOutput(true,"[SUCESSO] Maquina vendida");
     return obtemOutput();
+}
+
+string CmdVende::ajuda() const {
+    return "";
 }

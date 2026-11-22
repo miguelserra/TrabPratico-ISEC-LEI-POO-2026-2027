@@ -24,13 +24,13 @@ Comando* InterfaceControlo::obtemComando(string comando_nome) {
     if( comando_nome == "fabrica")          pcomando = new CmdFabrica;
     else if( comando_nome == "carrega")     pcomando = new CmdCarrega;
     else if( comando_nome == "lposicao")    pcomando = new CmdLPosicao;
-    else if( comando_nome == "compra")      pcomando = new CmdCompra();
-    /*else if( comando_nome == "vende")       pcomando = new CmdVende(psimulador, comando_args);
-    else if( comando_nome == "roda")        pcomando = new CmdRoda(psimulador, comando_args);
-    else if( comando_nome == "avanca")      pcomando = new CmdAvanca(psimulador, comando_args);
-    else if( comando_nome == "estado")      pcomando = new CmdEstado(psimulador, comando_args);
-    else if( comando_nome == "ajuda")       pcomando = new CmdAjuda(psimulador, comando_args);
-    else if( comando_nome == "fim")         pcomando = new CmdFim(psimulador, comando_args);
+    else if( comando_nome == "compra")      pcomando = new CmdCompra;
+    else if( comando_nome == "vende")       pcomando = new CmdVende;
+    else if( comando_nome == "roda")        pcomando = new CmdRoda;
+    else if( comando_nome == "avanca")      pcomando = new CmdAvanca;
+    /*else if( comando_nome == "estado")      pcomando = new CmdEstado;
+    else if( comando_nome == "ajuda")       pcomando = new CmdAjuda;
+    else if( comando_nome == "fim")         pcomando = new CmdFim;
     */
 
 

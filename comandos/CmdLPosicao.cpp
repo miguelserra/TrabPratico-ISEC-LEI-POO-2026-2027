@@ -22,9 +22,7 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     iss_args >> posicao;
     iss_args >> raio;
 
-    trataInputPosicao(posicao);
-
-    if (validaInputPosicao(pfab_ref)) {
+    if (processaInput(pfab_ref, posicao) != 0) {
         escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
         return obtemOutput();
     }

@@ -23,7 +23,7 @@ public:
     bool redefineTipoTerreno(char char_tipo_terreno);
     int obtemQtdMateriaPrima() const;
 
-    string obtemInfoCompleta();
+    string obtemInfoCompleta() const;
 private:
     char tipo;
     char simbolo;

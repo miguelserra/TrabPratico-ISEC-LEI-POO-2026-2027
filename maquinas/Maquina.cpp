@@ -19,8 +19,24 @@ Maquina::~Maquina() {
     delete[] plista_items;
 }
 
+Item* Maquina::obtemPtrPrimeiroItem() {
+    return plista_items[0];
+}
 
-bool Maquina::recebeItem(Item *pitem) {
+void Maquina::apagaPtrPrimeiroItem() {
+    Item** tmp = new Item*[num_itens-1];
+    for (int i=0; i < num_itens; ++i) {
+        tmp[i] = plista_items[i+1];
+    }
+    delete plista_items[0];
+    plista_items = tmp;
+    delete[] tmp;
+    num_itens--;
+
+    if (num_itens == 0){ plista_items = nullptr; }
+}
+
+bool Maquina::recebePItem(Item *pitem) {
 
     if (num_itens == capacidade) { return false; }
 
@@ -45,22 +61,13 @@ bool Maquina::recebeItem(Item *pitem) {
     return true;
 }
 
-bool Maquina::perdeItem() {
-
+string Maquina::perdeItem() {
     if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) < prob_perder_item) {
-        return false;
+        return "";
     }
-
-    Item** tmp = new Item*[num_itens-1];
-    for (int i=0; i < num_itens; ++i) {
-        tmp[i] = plista_items[i+1];
-    }
-    delete plista_items[0];
-    plista_items = tmp;
-    delete[] tmp;
-    num_itens--;
-
-    return true;
+    string designacao = plista_items[0]->obtemDesignacao();
+    apagaPtrPrimeiroItem();
+    return designacao;
 }
 
 void Maquina::defineDirecao(char dir) {

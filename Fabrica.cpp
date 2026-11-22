@@ -19,7 +19,7 @@ Fabrica::Fabrica()
           instante(0), num_maquinas(0), num_engenheiros(0), pposicoes(nullptr) {}
 
 
-Fabrica::Fabrica(int numero_linhas, int numero_colunas){
+Fabrica::Fabrica(int numero_linhas, int numero_colunas) : Fabrica(){
 
     if (numero_linhas < 1 || numero_linhas > Settings::fabrica_max_linhas) {
         throw invalid_argument("Construtor da classe Fabrica --> Número de linhas fora do intervalo de valores válidos");
@@ -65,7 +65,7 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas){
 }
 
 
-Fabrica::Fabrica(string nome_ficheiro_txt){
+Fabrica::Fabrica(string nome_ficheiro_txt) : Fabrica(){
 
     ifstream fs;
     //limpaPosicoes();
@@ -114,12 +114,107 @@ Fabrica::Fabrica(string nome_ficheiro_txt){
     fs.close();
 }
 
+
 Fabrica::~Fabrica() {
     for (int i=0; i<num_linhas; ++i) {
         delete[] pposicoes[i];
     }
     delete[] pposicoes;
 }
+
+
+int Fabrica::obtemNumLinhas() const         { return num_linhas; }
+int Fabrica::obtemNumColunas() const        { return num_colunas; }
+int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
+int Fabrica::obtemInstante() const          { return instante; }
+int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
+int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
+
+string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
+    return pposicoes[linha][coluna].obtemInfoCompleta();
+}
+
+char Fabrica::obtemTipoTerrenoPosicao(int linha, int coluna) {
+    return pposicoes[linha][coluna].obtemTipoTerreno();
+}
+
+string Fabrica::avancaInstante() {
+
+    ostringstream output;
+
+    instante++;
+    output << "Instante: " << instante << endl;
+
+    //PRIMEIRO: AS MAQUINAS OPERAM INDIVIDUALMENTE -> LOOP POR TODAS MAQUINAS NAS POSICOES
+    for (int nl=0; nl<num_linhas; ++nl) {
+        for (int nc=0; nc<num_colunas; ++nc) {
+            //maquina na posicao
+            Maquina* pmaqA = pposicoes[nl][nc].obtemMaquinaInstalada();
+            if (pmaqA == nullptr) {
+                continue;
+            }
+            string ocorrencias = pmaqA->opera();
+            if (!ocorrencias.empty()) {
+                output << ocorrencias <<endl;
+            }
+        }
+    }
+
+
+    //SEGUNDO: AS MAQUINAS FAZEM TROCAS COM VIZINHAS
+    for (int nl=0; nl<num_linhas; ++nl) {
+        for (int nc=0; nc<num_colunas; ++nc) {
+            //maquina na posicao
+            Maquina* pmaqA = pposicoes[nl][nc].obtemMaquinaInstalada();
+            if (pmaqA == nullptr) {
+                continue;
+            }
+
+            int nlB=-1;
+            int ncB=-1;
+            switch(pmaqA->obtemDirecao()) {
+                case 'c':
+                    nlB = nl-1;
+                    ncB = nc;
+                    break;
+                case 'b':
+                    nlB = nl+1;
+                    ncB = nc;
+                    break;
+                case 'e':
+                    nlB = nl;
+                    ncB = nc-1;
+                    break;
+                case 'd':
+                    nlB = nl;
+                    ncB = nc+1;
+                    break;
+                default:
+                    break;
+            }
+
+            if (nlB < 0 || nlB >= num_linhas || ncB < 0 || ncB >= num_colunas){
+                continue;
+            }
+
+            Maquina* pmaqB = pposicoes[nlB][ncB].obtemMaquinaInstalada();
+            if (pmaqB == nullptr) {
+                continue;
+            }
+
+            Item* pitem = pmaqA->obtemPtrPrimeiroItem();
+            if (pitem == nullptr){ continue; }
+
+            if (pmaqB->recebePItem(pitem)) {
+                pmaqA->apagaPtrPrimeiroItem();
+            }
+
+        }
+    }
+
+    return output.str();
+}
+
 
 void Fabrica::criaPosicoesFabrica() {
     pposicoes = new PosicaoFabrica*[num_linhas];
@@ -132,39 +227,25 @@ void Fabrica::criaPosicoesFabrica() {
 string Fabrica::obtemTerrenosString() const{
     ostringstream output;
     for (int nl=0; nl<num_linhas; ++nl) {
-        for (int nc=0; nc<num_colunas; ++nc)
+        for (int nc=0; nc<num_colunas; ++nc){
             output << pposicoes[nl][nc].obtemSimboloTerreno();
+        }
         output << endl;
     }
     return output.str();
 }
 
-string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
-    return pposicoes[linha][coluna].obtemInfoCompleta();
-}
 
-int Fabrica::obtemNumLinhas() const {
-    return num_linhas;
-}
+int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
 
-int Fabrica::obtemNumColunas() const { return num_colunas; }
-int Fabrica::obtemNumCreditos() const { return saldo_creditos; }
-int Fabrica::obtemInstante() const { return instante; }
-int Fabrica::obtemNumMaquinas() const { return num_maquinas; }
-int Fabrica::obtemNumEngenheiros() const { return num_engenheiros; }
-
-
-PosicaoFabrica* Fabrica::obtemPosicaoFabrica(int linha, int coluna) {
-    return &pposicoes[linha][coluna];
-}
-
-bool Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
-
-    if (!pposicoes[linha][coluna].instalaMaquina(pmaquina)) { return false; }
+    if (saldo_creditos - pmaquina->obtemCustoCompra() < 0)  { return 1; } //falta saldo
+    if (!pposicoes[linha][coluna].instalaMaquina(pmaquina)) { return 2; } //maquina ja existe
 
     saldo_creditos -= pmaquina->obtemCustoCompra();
-    return true;
+    num_maquinas++;
+    return 0;
 }
+
 
 bool Fabrica::vendeMaquina(int linha, int coluna) {
 
@@ -175,6 +256,19 @@ bool Fabrica::vendeMaquina(int linha, int coluna) {
     saldo_creditos += pmaquina->obtemCustoCompra() / 2;
 
     if (!pposicoes[linha][coluna].removeMaquinaInstalada()) { return false; }
+
+    num_maquinas--;
+    return true;
+}
+
+
+bool Fabrica::rodaMaquina(char direcao, int linha, int coluna) {
+
+    Maquina* pmaquina = pposicoes[linha][coluna].obtemMaquinaInstalada();
+
+    if (pmaquina == nullptr) { return false; } //podia ver se é lancador mas eh indiferente
+
+    pmaquina->defineDirecao(direcao);
 
     return true;
 }
@@ -187,6 +281,7 @@ string Fabrica::resumoUltimoInstante() const {
     output<<"Ocorreu uma ocorrencia"<<endl;
     return output.str();
 }
+
 
 string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
 
@@ -226,7 +321,6 @@ string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
         }
     }
 
-
     if (!existem_posicoes_validas){
         output << "|" << setw(63) << right << "|" << endl;
         output << "|" << setw(62) <<"*** PESQUISA NAO DEVOLVEU POSICOES VALIDAS ***         " << "|" << endl;
@@ -235,10 +329,8 @@ string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
 
     output << "+---------+------------------+------------------+" << endl;
 
-
-
     return output.str();
-
 }
+
 
 

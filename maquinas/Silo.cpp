@@ -8,7 +8,8 @@
 Silo::Silo(char direcao)
     : Maquina(direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-void Silo::opera() {
-    perdeItem();
+string Silo::opera() {
+    string itemPerdido = perdeItem();
+    return itemPerdido;
 }
 

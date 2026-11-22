@@ -12,7 +12,8 @@ class Lancador : public Maquina{
 
 public:
     Lancador(char direcao);
-    void opera() override;
+
+    string opera() override;
 
     static char obtemSimbolo(char dir);
 

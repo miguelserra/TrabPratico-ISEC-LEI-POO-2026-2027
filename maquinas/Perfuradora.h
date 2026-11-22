@@ -12,7 +12,8 @@ class Perfuradora : public Maquina{
 
 public:
     Perfuradora(char direcao);
-    void opera() override;
+
+    string opera() override;
 
 private:
     static const char simbolo = 'P';

@@ -20,19 +20,22 @@ public:
     ~Fabrica();
     //void limpaPosicoes();
 
+
+    string avancaInstante();
     string obtemTerrenosString() const;
     string obtemInfoCompletaPosicao(int linha, int coluna);
+    string obtemLPosicao(int linha, int coluna, int n);
+    string resumoUltimoInstante() const;
+    int compraMaquina(Maquina* pmaquina, int linha, int coluna);
+    bool vendeMaquina(int linha, int coluna);
+    bool rodaMaquina(char direcao, int linha, int coluna);
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
     int obtemNumCreditos() const;
     int obtemInstante() const;
     int obtemNumMaquinas() const;
     int obtemNumEngenheiros() const;
-    PosicaoFabrica* obtemPosicaoFabrica(int linha, int coluna);
-    bool compraMaquina(Maquina* pmaquina, int linha, int coluna);
-    bool vendeMaquina(int linha, int coluna);
-    string obtemLPosicao(int linha, int coluna, int n);
-    string resumoUltimoInstante() const;
+    char obtemTipoTerrenoPosicao(int linha, int coluna);
 
 private:
     Fabrica();

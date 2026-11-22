@@ -7,7 +7,7 @@
 Perfuradora::Perfuradora(char direcao)
     : Maquina(direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-void Perfuradora::opera() {
+string Perfuradora::opera() {
     //tenta entrega
 
 }

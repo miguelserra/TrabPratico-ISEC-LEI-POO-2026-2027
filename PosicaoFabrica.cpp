@@ -58,7 +58,7 @@ int PosicaoFabrica::obtemQtdMateriaPrima() const{
     return qtd_materia_prima;
 }
 
-bool PosicaoFabrica::instalaMaquina(Maquina * pmaquina) {
+bool PosicaoFabrica::instalaMaquina(Maquina* pmaquina) {
 
     if (pmaquina_instalada != nullptr) { return false; }
 
@@ -79,7 +79,7 @@ bool PosicaoFabrica::removeMaquinaInstalada() {
     return true;
 }
 
-string PosicaoFabrica::obtemInfoCompleta() {
+string PosicaoFabrica::obtemInfoCompleta() const {
 
     ostringstream output;
 
@@ -100,6 +100,8 @@ string PosicaoFabrica::obtemInfoCompleta() {
         case '~':
             output << "[~] Deposito H2O" << endl;
             break;
+        default:
+            break;
     }
 
     //quandidade mat prima
@@ -112,6 +114,8 @@ string PosicaoFabrica::obtemInfoCompleta() {
         case '$':
         case '~':
             output << qtd_materia_prima << endl;
+            break;
+        default:
             break;
     }
 

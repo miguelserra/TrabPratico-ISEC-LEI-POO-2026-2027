@@ -6,18 +6,19 @@
 #define PROJCLION_ITEM_H
 #include <complex.h>
 
+using namespace std;
 
 class Item {
 
 public:
-
     char obtemSimbolo() const;
-
+    string obtemDesignacao() const;
 protected:
     Item(char simbolo);
 
 private:
     char simbolo;
+    string designacao;
 };
 
 

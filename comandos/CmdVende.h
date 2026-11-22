@@ -9,7 +9,7 @@
 
 class CmdVende : public Comando {
 public:
-    CmdVende();
+    CmdVende() = default;
     OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
     string ajuda() const override;
 };

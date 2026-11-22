@@ -35,11 +35,11 @@ public:
     void escreveOutput(bool sucesso, string msg_erro);
     OutputComando obtemOutput();
 
+protected:
     //metodos aux
-    bool validaInputPosicao(Fabrica*& pfab_ref);
-    void trataInputPosicao(const string& posicao);
-    int obtemLinhaInput();
-    int obtemColunaInput();
+    int processaInput(Fabrica*& pfab_ref, const string& posicao);
+    int obtemLinhaInput() const;
+    int obtemColunaInput() const;
 
 private:
     string argumentos;

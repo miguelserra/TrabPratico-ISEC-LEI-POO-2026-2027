@@ -12,7 +12,8 @@ class Oficina : public Maquina{
 
 public:
     Oficina(char direcao);
-    void opera() override;
+
+    string opera() override;
 
 private:
     static const char simbolo = 'O';

@@ -5,7 +5,7 @@
 #include "Transportador.h"
 
 
-static char obtemSimbolo(const char dir ) {
+static char traduzSimbolo(const char dir ) {
     if (dir == 'c') { return '^'; }
     if (dir == 'b') { return 'v'; }
     if (dir == 'e') { return '<'; }
@@ -14,9 +14,9 @@ static char obtemSimbolo(const char dir ) {
 }
 
 Transportador::Transportador(char direcao)
-    : Maquina(direcao, obtemSimbolo(direcao), custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
+    : Maquina(direcao, traduzSimbolo(direcao), custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-void Transportador::opera() {
+string Transportador::opera() {
 }
 
 

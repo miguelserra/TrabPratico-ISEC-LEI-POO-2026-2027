@@ -12,8 +12,6 @@
 #include "../maquinas/Oficina.h"
 #include "../maquinas/Lancador.h"
 
-CmdCompra::CmdCompra() {}
-
 Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argumentos) {
 
     if (pfab_ref == nullptr) {
@@ -26,16 +24,16 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
     string posicao;
     string dir;
     string texto_a_mais;
+    int res;
 
     iss_args >> tipo;
     iss_args >> posicao;
     iss_args >> dir;
 
-
-    trataInputPosicao(posicao);
-
-    if (!validaInputPosicao(pfab_ref)) {
-        escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
+    res = processaInput(pfab_ref, posicao);
+    if (res !=0) {
+        if (res == 1) { escreveOutput(false,"[FALHOU] Posicao de fabrica invalida"); }
+        if (res == 2) { escreveOutput(false,"[FALHOU] Posicao escolhida tem uma Cratera"); }
         return obtemOutput();
     }
 
@@ -86,14 +84,16 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
         return obtemOutput();
     }
 
-    if (!pfab_ref->compraMaquina(pmaquina, obtemLinhaInput(), obtemColunaInput())) {
-        escreveOutput(false,"[FALHA] Ja existe uma Maquina na posicao indicada");
+    res = pfab_ref->compraMaquina(pmaquina, obtemLinhaInput(), obtemColunaInput());
+    if (res != 0) {
+        if (res == 1) { escreveOutput(false,"[FALHA] Saldo insuficiente para adquirir maquina"); }
+        if (res == 2) { escreveOutput(false,"[FALHA] Ja existe uma Maquina na posicao indicada"); }
+        delete pmaquina;
         return obtemOutput();
     }
 
     string mensagem = "[SUCESSO] " + nome_da_maquina + " criado";
     escreveOutput(true,mensagem);
-
     return obtemOutput();
 }
 

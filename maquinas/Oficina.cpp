@@ -8,7 +8,7 @@
 Oficina::Oficina(char direcao)
     : Maquina(direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-void Oficina::opera() {
+string Oficina::opera() {
     //tenta entrega
 
 }
