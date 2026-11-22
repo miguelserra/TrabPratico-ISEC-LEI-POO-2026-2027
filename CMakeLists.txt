@@ -50,5 +50,7 @@ add_executable(ProjCLion main.cpp
         maquinas/Oficina.h
         maquinas/Lancador.cpp
         maquinas/Lancador.h
+        auxiliares/Tradutor.cpp
+        auxiliares/Tradutor.h
 
 )

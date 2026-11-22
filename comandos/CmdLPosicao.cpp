@@ -43,9 +43,11 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
 
     ostringstream output;
 
-    output << endl << "+---------+------------------+------------------+" << endl;
-    output << "| Posicao | Tipo de Terreno  | Matéria Prima    |" << endl;
-    output << "+---------+------------------+------------------+" << endl;
+    string linha_div  = "+---------+------------------+------------------+---------------+-------------+---------------+";
+
+    output << endl << linha_div << endl;
+    output << "| Posicao | Tipo de Terreno  | Matéria Prima    | Maquina       | Lista Itens | Tempo fim op. |" << endl;
+    output << linha_div << endl;
 
     bool existem_posicoes_validas = false;
     for (int i=-raio; i<=raio; ++i) {
@@ -83,7 +85,7 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
         output << "|" << setw(63) << right << "|" << endl;
     }
 
-    output << "+---------+------------------+------------------+" << endl;
+    output << linha_div << endl;
 
     escreveOutput(true,output.str());
     return obtemOutput();

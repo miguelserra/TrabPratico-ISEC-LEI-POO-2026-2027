@@ -119,5 +119,11 @@ string PosicaoFabrica::obtemInfoCompleta() const {
             break;
     }
 
+    output << pmaquina_instalada->obtemDescricaoMaquina() << endl;
+
+    output << pmaquina_instalada->listaItems() << endl;
+
+    output << pmaquina_instalada->obtemPeriodoOperacao() << endl;
+
     return output.str();
 }

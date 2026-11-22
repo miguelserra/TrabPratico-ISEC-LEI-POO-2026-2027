@@ -32,7 +32,7 @@ Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argu
         output << pfab_ref->avancaInstante();
     }
 
-    escreveOutput(false, output.str());
+    escreveOutput(true, output.str());
     return obtemOutput();
 }
 

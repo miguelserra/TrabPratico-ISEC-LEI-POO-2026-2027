@@ -3,19 +3,10 @@
 //
 
 #include "Item.h"
+#include "../auxiliares/Tradutor.h"
 
-static string traduzDesignacao(const char simbolo ) {
-    if (simbolo == 'f') { return "Minerio de ferro"; }
-    if (simbolo == 's') { return "Silicio bruto"; }
-    if (simbolo == 'g') { return "Gelo"; }
-    if (simbolo == 'p') { return "Placa de Ferro"; }
-    if (simbolo == 'i') { return "Silicio puro"; }
-    if (simbolo == 'a') { return "Agua"; }
-    if (simbolo == 'k') { return "Kit de Habitat"; }
-    return "<ITEM DESCONHECIDO>";
-}
 
-Item::Item(char simbolo) : simbolo(simbolo), designacao(traduzDesignacao(simbolo)){}
+Item::Item(char simbolo) : simbolo(simbolo), designacao(Tradutor::traduzSimboloItem(simbolo)){}
 
 char Item::obtemSimbolo() const {
     return simbolo;

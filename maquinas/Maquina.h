@@ -18,9 +18,10 @@ public:
     virtual ~Maquina();
 
     Item* obtemPtrPrimeiroItem();
-    void apagaPtrPrimeiroItem();
+    void removePtrPrimeiroItem();
     bool recebePItem(Item* pitem); //serve para a extraçao tb
     string perdeItem();
+    string listaItems() const;
     void defineDirecao(char dir);
     char obtemDirecao() const;
     bool alocaEngenheiro();
@@ -28,7 +29,9 @@ public:
     int obtemCustoMelhoria() const;
     int obtemPeriodoOperacao() const;
     int obtemCapacidade() const;
+    int obtemNumItens() const;
     char obtemSimboloMaquina() const;
+    string obtemDescricaoMaquina() const;
 
     /*virtual bool aplicaMelhoria();*/
     virtual string opera() = 0;
@@ -49,6 +52,7 @@ private:
     int capacidade;
     string itens_validos;
     Item** plista_items;
+    string descricao;
     //Engenheiro** plista_engenheiros
 };
 

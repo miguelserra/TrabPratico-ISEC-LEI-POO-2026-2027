@@ -206,7 +206,7 @@ string Fabrica::avancaInstante() {
             if (pitem == nullptr){ continue; }
 
             if (pmaqB->recebePItem(pitem)) {
-                pmaqA->apagaPtrPrimeiroItem();
+                pmaqA->removePtrPrimeiroItem();
             }
 
         }
