@@ -17,6 +17,7 @@ public:
 
     Fabrica(int numero_linhas, int numero_colunas);
     Fabrica(string nome_ficheiro_txt);
+    ~Fabrica();
     //void limpaPosicoes();
 
     string obtemTerrenosString() const;
@@ -27,6 +28,10 @@ public:
     int obtemInstante() const;
     int obtemNumMaquinas() const;
     int obtemNumEngenheiros() const;
+    PosicaoFabrica* obtemPosicaoFabrica(int linha, int coluna);
+    bool compraMaquina(Maquina* pmaquina, int linha, int coluna);
+    bool vendeMaquina(int linha, int coluna);
+    string obtemLPosicao(int linha, int coluna, int n);
     string resumoUltimoInstante() const;
 
 private:
@@ -36,12 +41,11 @@ private:
 private:
     int num_linhas;
     int num_colunas;
-    int num_creditos;
+    int saldo_creditos;
     int instante;
     int num_maquinas;
     int num_engenheiros;
     PosicaoFabrica** pposicoes;
-
 
 };
 

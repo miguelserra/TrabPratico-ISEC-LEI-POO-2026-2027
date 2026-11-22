@@ -2,13 +2,18 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDVENDE_H
-#define PROJCLION_CMDVENDE_H
+#ifndef CMDVENDE_H
+#define CMDVENDE_H
 #include "Comando.h"
 
 
 class CmdVende : public Comando {
+public:
+    CmdVende();
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda() const override;
+};
 };
 
 
-#endif //PROJCLION_CMDVENDE_H
+#endif //CMDVENDE_H

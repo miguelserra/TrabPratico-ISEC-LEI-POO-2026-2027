@@ -16,6 +16,7 @@ class Simulador_novo {
 
 public:
     Simulador_novo(bool layout_horizontal = true);
+    ~Simulador_novo();
     bool inicia();
 
 private:
@@ -31,17 +32,21 @@ private:
     const static int FABRICA_RECTANG_C0 = 1; //coluna canto sup+esq do rectangulo da fabrica
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
+
     Ecra ecra;
     Fabrica *pfabrica;
+
     bool layout_horizontal;
-    int fabrica_area_l0;
-    int fabrica_area_c0;
-    int fabrica_area_l1;
-    int fabrica_area_c1;
-    int painel_area_l0;
-    int painel_area_c0;
-    int painel_area_l1;
-    int painel_area_c1;
+
+    struct ecra_div {
+        int num_linhas, num_colunas;
+        int num_linhas_eff, num_colunas_eff;
+        int l0, c0, l1, c1;
+        int l0Borda, c0Borda, l1Borda, c1Borda;
+    };
+    ecra_div fabrica_div;
+    ecra_div painel_div;
+
 };
 
 

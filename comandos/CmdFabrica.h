@@ -7,15 +7,11 @@
 #include "Comando.h"
 
 
-class CmdFabrica : public Comando{
+class CmdFabrica : public Comando {
 public:
-    CmdFabrica();
-    OutputComando executa(Fabrica* pfab, const string& argumentos) override;
+    CmdFabrica() = default;
+    OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) override;
     string ajuda() const override;
-
-private:
-    int num_linhas;
-    int num_colunas;
 };
 
 

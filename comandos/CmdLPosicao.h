@@ -2,13 +2,17 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDLPOSICAO_H
-#define PROJCLION_CMDLPOSICAO_H
+#ifndef CMDLPOSICAO_H
+#define CMDLPOSICAO_H
 #include "Comando.h"
 
 
 class CmdLPosicao : public Comando {
+public:
+    CmdLPosicao() = default;
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda() const override;
 };
 
 
-#endif //PROJCLION_CMDLPOSICAO_H
+#endif //CMDLPOSICAO_H

@@ -2,13 +2,17 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDCOMPRA_H
-#define PROJCLION_CMDCOMPRA_H
+#ifndef CMDCOMPRA_H
+#define CMDCOMPRA_H
 #include "Comando.h"
 
 
 class CmdCompra : public Comando {
+public:
+    CmdCompra();
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda() const override;
 };
 
 
-#endif //PROJCLION_CMDCOMPRA_H
+#endif //CMDCOMPRA_H

@@ -1,0 +1,31 @@
+//
+// Created by miguel on 22/11/2026.
+//
+
+#ifndef TRANSPORTADOR_H
+#define TRANSPORTADOR_H
+
+#include "Maquina.h"
+#include "../Settings.h"
+
+
+class Transportador : public Maquina{
+
+public:
+    Transportador(char direcao);
+    void opera() override;
+
+private:
+    char simbolo;
+    static const int custo = Settings::transportador_custo;
+    static const int custo_melhoria = 0;
+    static const int efeito_melhoria = 0;
+    static const int max_melhorias = -1;
+    static const int prob_perda = 0;
+    static const int capacidade = Settings::transportador_capacidade;
+    static const int periodo = 1;
+    inline static const string itens_validos = "fsgpiak";
+};
+
+
+#endif //TRANSPORTADOR_H

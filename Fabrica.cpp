@@ -5,16 +5,17 @@
 #include "Fabrica.h"
 
 #include <fstream>
+#include <iomanip>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 
-#include "func_auxiliares/Random.h"
+#include "auxiliares/Random.h"
 #include "Settings.h"
 
 
 Fabrica::Fabrica()
-        : num_linhas(0), num_colunas(0), num_creditos(Settings::fabrica_creditos_iniciais),
+        : num_linhas(0), num_colunas(0), saldo_creditos(Settings::fabrica_creditos_iniciais),
           instante(0), num_maquinas(0), num_engenheiros(0), pposicoes(nullptr) {}
 
 
@@ -61,9 +62,7 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas){
             }
         }
     }
-
 }
-
 
 
 Fabrica::Fabrica(string nome_ficheiro_txt){
@@ -77,7 +76,7 @@ Fabrica::Fabrica(string nome_ficheiro_txt){
     fs.open(nome_ficheiro_txt);
 
     if (!fs.good())
-        throw invalid_argument("Construtor da classe Fabrica --> Erro ao tentar abrir o ficheiro da fabrica");
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao tentar abrir o ficheiro do mapa de fabrica");
 
     fs >> numero_linhas_declaradas;
     if (!fs || numero_linhas_declaradas < 1 || numero_linhas_declaradas > Settings::fabrica_max_linhas)
@@ -87,7 +86,8 @@ Fabrica::Fabrica(string nome_ficheiro_txt){
     if (!fs || numero_colunas_declaradas < 1 || numero_colunas_declaradas > Settings::fabrica_max_colunas)
         throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o número de colunas declaradas é inválido");
 
-
+    num_linhas = numero_linhas_declaradas;
+    num_colunas = numero_colunas_declaradas;
     criaPosicoesFabrica();
 
     string linha_de_texto;
@@ -105,28 +105,21 @@ Fabrica::Fabrica(string nome_ficheiro_txt){
             if (!pposicoes[nl][nc].redefineTipoTerreno(linha_de_texto.at(nc)))
                 throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater inválido no mapa");
         }
-
     }
 
     fs >> linha_de_texto;
-    if (fs)
+    if (fs){
         throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem mais linhas que as declaradas");
-
-
+    }
     fs.close();
-
-    num_linhas = numero_linhas_declaradas;
-    num_colunas = numero_colunas_declaradas;
-
 }
 
-/*
-void Fabrica::limpaPosicoes() {
-    for (int l = 0; l < Settings::fabrica_max_linhas; ++l)
-        for (int c = 0; c < Settings::fabrica_max_colunas; ++c)
-            pposicoes[l][c].redefineTipoTerreno(' ');
+Fabrica::~Fabrica() {
+    for (int i=0; i<num_linhas; ++i) {
+        delete[] pposicoes[i];
+    }
+    delete[] pposicoes;
 }
-*/
 
 void Fabrica::criaPosicoesFabrica() {
     pposicoes = new PosicaoFabrica*[num_linhas];
@@ -137,15 +130,12 @@ void Fabrica::criaPosicoesFabrica() {
 
 
 string Fabrica::obtemTerrenosString() const{
-
     ostringstream output;
-
     for (int nl=0; nl<num_linhas; ++nl) {
         for (int nc=0; nc<num_colunas; ++nc)
-            output << pposicoes[nl][nc].obtemTipoTerreno();
+            output << pposicoes[nl][nc].obtemSimboloTerreno();
         output << endl;
     }
-
     return output.str();
 }
 
@@ -158,14 +148,37 @@ int Fabrica::obtemNumLinhas() const {
 }
 
 int Fabrica::obtemNumColunas() const { return num_colunas; }
-
-int Fabrica::obtemNumCreditos() const { return num_creditos; }
-
+int Fabrica::obtemNumCreditos() const { return saldo_creditos; }
 int Fabrica::obtemInstante() const { return instante; }
-
 int Fabrica::obtemNumMaquinas() const { return num_maquinas; }
-
 int Fabrica::obtemNumEngenheiros() const { return num_engenheiros; }
+
+
+PosicaoFabrica* Fabrica::obtemPosicaoFabrica(int linha, int coluna) {
+    return &pposicoes[linha][coluna];
+}
+
+bool Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
+
+    if (!pposicoes[linha][coluna].instalaMaquina(pmaquina)) { return false; }
+
+    saldo_creditos -= pmaquina->obtemCustoCompra();
+    return true;
+}
+
+bool Fabrica::vendeMaquina(int linha, int coluna) {
+
+    Maquina* pmaquina = pposicoes[linha][coluna].obtemMaquinaInstalada();
+
+    if (pmaquina == nullptr) { return false; }
+
+    saldo_creditos += pmaquina->obtemCustoCompra() / 2;
+
+    if (!pposicoes[linha][coluna].removeMaquinaInstalada()) { return false; }
+
+    return true;
+}
+
 
 string Fabrica::resumoUltimoInstante() const {
     ostringstream output;
@@ -175,5 +188,57 @@ string Fabrica::resumoUltimoInstante() const {
     return output.str();
 }
 
+string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
+
+    ostringstream output;
+
+    output << endl << "+---------+------------------+------------------+" << endl;
+    output << "| Posicao | Tipo de Terreno  | Matéria Prima    |" << endl;
+    output << "+---------+------------------+------------------+" << endl;
+
+    bool existem_posicoes_validas = false;
+    for (int i=-n; i<=n; ++i) {
+
+        if (linha + i < 0 || linha + i > num_linhas - 1)
+            continue;
+
+        for (int j=-n; j<=n; ++j) {
+
+            if (coluna + j < 0 || coluna + j > num_colunas - 1)
+                continue;
+
+            if (i==0 && j == 0) {
+                output << "|   " << (char)('a'+linha+i) << (char)('a'+coluna+j) << setw(4) << left << " *";
+            }else {
+                output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
+            }
+
+            istringstream iss_info_posicao(obtemInfoCompletaPosicao(linha+i, coluna+j));
+            string linha_info_posicao;
+
+            for (int k=0; k<2; ++k) {
+                getline(iss_info_posicao, linha_info_posicao);
+                output << "| " << setw(17) << left << linha_info_posicao;
+            }
+
+            output << "|" << endl;
+            existem_posicoes_validas = true;
+        }
+    }
+
+
+    if (!existem_posicoes_validas){
+        output << "|" << setw(63) << right << "|" << endl;
+        output << "|" << setw(62) <<"*** PESQUISA NAO DEVOLVEU POSICOES VALIDAS ***         " << "|" << endl;
+        output << "|" << setw(63) << right << "|" << endl;
+    }
+
+    output << "+---------+------------------+------------------+" << endl;
+
+
+
+    return output.str();
+
+}
 
 

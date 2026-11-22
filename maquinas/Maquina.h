@@ -1,0 +1,55 @@
+//
+// Created by miguel on 21/11/2026.
+//
+
+#ifndef MAQUINA_H
+
+#define MAQUINA_H
+
+#include <string>
+
+#include "../itens/Item.h"
+
+using namespace std;
+
+class Maquina {
+
+public:
+    virtual ~Maquina();
+
+    Item* entregaItem();
+    bool recebeItem(Item* pitem); //serve para a extraçao tb
+    bool perdeItem();
+    void defineDirecao(char dir);
+    char obtemDirecao() const;
+    bool alocaEngenheiro();
+    int obtemCustoCompra() const;
+    int obtemCustoMelhoria() const;
+    int obtemPeriodoOperacao() const;
+    int obtemCapacidade() const;
+    char obtemSimboloMaquina() const;
+
+    /*virtual bool aplicaMelhoria();*/
+    virtual void opera() = 0;
+
+protected:
+    Maquina(char dir, char simbolo, int custo, int custo_melhoria, int prob_perda,
+                int periodo_operacao, int capacidade_itens, string itens_validos);
+
+private:
+    char direcao;
+    char simbolo;
+    int custo_compra;
+    int custo_melhoria;
+    int prob_perder_item;
+    int num_itens;
+    int num_engenheiros;
+    int periodo;
+    int capacidade;
+    string itens_validos;
+    Item** plista_items;
+    //Engenheiro** plista_engenheiros
+};
+
+
+#endif //MAQUINA_H

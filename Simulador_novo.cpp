@@ -14,9 +14,11 @@
 #include "comandos/InterfaceControlo.h"
 
 Simulador_novo::Simulador_novo(bool layout_horizontal)
-        : pfabrica(nullptr), layout_horizontal(layout_horizontal)
-        , fabrica_area_l0(0), fabrica_area_c0(0), fabrica_area_l1(0), fabrica_area_c1(0)
-        , painel_area_l0(0), painel_area_c0(0), painel_area_l1(0), painel_area_c1(0) {}
+        : pfabrica(nullptr), layout_horizontal(layout_horizontal), fabrica_div{}, painel_div{} {}
+
+Simulador_novo::~Simulador_novo() {
+    delete pfabrica;
+}
 
 
 bool Simulador_novo::inicia() {
@@ -68,35 +70,44 @@ bool Simulador_novo::inicia() {
 
 void Simulador_novo::preparaInterfaceGrafica() {
 
-    int fabrica_area_num_linhas = pfabrica->obtemNumLinhas() - 1;
-    int fabrica_area_num_colunas = pfabrica->obtemNumColunas() - 1;
+    fabrica_div.num_linhas_eff = pfabrica->obtemNumLinhas() - 1;
+    fabrica_div.num_colunas_eff = pfabrica->obtemNumColunas() - 1;
 
-    //largura do rectangulo fabrica incluindo bordos, padding e reguas
-    int fabrica_rectang_num_linhas = fabrica_area_num_linhas + (PADDING + 1) * 2;
-    int fabrica_rectang_num_colunas = fabrica_area_num_colunas + (PADDING + 2) * 2;
-    int painel_rectang_num_linhas = PAINEL_NUM_LINHAS + PADDING*2 ;
-    int painel_rectang_num_colunas = PAINEL_NUM_COLUNAS + PADDING*2;
-    fabrica_area_l0 = FABRICA_RECTANG_L0 + PADDING + 1;
-    fabrica_area_c0 = FABRICA_RECTANG_C0 + PADDING + 2;
-    fabrica_area_l1 = fabrica_area_l0 + fabrica_area_num_linhas;
-    fabrica_area_c1 = fabrica_area_c0 + fabrica_area_num_colunas;
+
+    //TROCAr O CONCEITO DE RECTANGUILO PELO CONCEITO DE DIV
+    //CRIAR A CLASSE DIV E TER FUNCOES QUE AJUSTAM AO CONTEUDO
+    //ECRA É A DIV BASE QUE DENTRO TEM DIVS ARERA DA FABRIA E AREA DO PAINEL
+    //COMEÇAR POR DIMENSIONAR A FABRICA, DEPOIS O ECRA TOTAL E POR FIM O PAINEL
+    // ----->>> CRIAR A CLASS DIV NAS AUXILIARES
+    //SUBSTITUIR A STRUCT ECRA_DIV PELA CLASSE E FAZER INCLUDE NO .H
+
+    //dimensoes dos rectangulos area fabrica e do painel incluindo bordos, padding e reguas
+    fabrica_div.num_linhas = fabrica_div.num_linhas_eff + (PADDING + 1) * 2;
+    fabrica_div.num_colunas = fabrica_div.num_colunas_eff + (PADDING + 2) * 2;
+    painel_div.num_linhas = PAINEL_NUM_LINHAS + PADDING*2 ;
+    painel_div.num_colunas = PAINEL_NUM_COLUNAS + PADDING*2;
+
+    fabrica_div.l0 = FABRICA_RECTANG_L0 + PADDING + 1;
+    fabrica_div.c0 = FABRICA_RECTANG_C0 + PADDING + 2;
+    fabrica_div.l1 = fabrica_div.l0 + fabrica_div.num_linhas_eff;
+    fabrica_div.c1 = fabrica_div.c0 + fabrica_div.num_colunas_eff;
 
     //calculo da posiçao do painel e define tamnho do painel com espaço livre
-    int min_linhas = fabrica_rectang_num_linhas > painel_rectang_num_linhas ?
-                            fabrica_rectang_num_linhas : painel_rectang_num_linhas;
-    int min_cols = fabrica_rectang_num_colunas > painel_rectang_num_colunas ?
-                            fabrica_rectang_num_colunas : painel_rectang_num_colunas;
+    int min_linhas = fabrica_div.num_linhas > painel_div.num_linhas ?
+                            fabrica_div.num_linhas : painel_div.num_linhas;
+    int min_cols = fabrica_div.num_colunas > painel_div.num_colunas ?
+                            fabrica_div.num_colunas : painel_div.num_colunas;
 
     int ecra_num_linhas = min_linhas + PADDING;
     int ecra_num_colunas = min_cols + PADDING;
-    int painel_rectangulo_l0 = FABRICA_RECTANG_L0;
-    int painel_rectangulo_c0 = FABRICA_RECTANG_C0;
+    painel_div.l0Borda = FABRICA_RECTANG_L0;
+    painel_div.c0Borda = FABRICA_RECTANG_C0;
 
     if (layout_horizontal) {
-        painel_rectangulo_c0 += fabrica_rectang_num_colunas + GRELHA_ESPACAMENTO;
+        painel_div.c0Borda += fabrica_div.num_colunas + GRELHA_ESPACAMENTO;
         ecra_num_colunas += GRELHA_ESPACAMENTO + PAINEL_NUM_COLUNAS + PADDING*2 ;
     }else {
-        painel_rectangulo_l0 += fabrica_rectang_num_linhas + GRELHA_ESPACAMENTO;
+        painel_div.l0Borda += fabrica_div.num_linhas + GRELHA_ESPACAMENTO;
         ecra_num_linhas += GRELHA_ESPACAMENTO + PAINEL_NUM_LINHAS + PADDING*2;
     }
 
@@ -105,55 +116,55 @@ void Simulador_novo::preparaInterfaceGrafica() {
     if (ecra_num_colunas > Settings::ecra_max_colunas)  ecra_num_colunas = Settings::ecra_max_colunas;
 
     //pontos extremos do painel para escrita
-    painel_area_l0 = painel_rectangulo_l0 + PADDING;
-    painel_area_c0 = painel_rectangulo_c0 + PADDING + 1;
-    painel_area_l1 = painel_rectang_num_linhas - PADDING;
-    painel_area_c1 = painel_rectang_num_colunas - PADDING;
+    painel_div.l0 = painel_div.l0Borda + PADDING;
+    painel_div.c0 = painel_div.c0Borda + PADDING + 1;
+    painel_div.l1 = painel_div.num_linhas - PADDING;
+    painel_div.c1 = painel_div.num_colunas - PADDING;
 
     //prepara ecra
     ecra.resize(ecra_num_linhas, ecra_num_colunas);
 
     //rectangulo da fabrica
     if (ecra.definePosicaoCursor(FABRICA_RECTANG_L0, FABRICA_RECTANG_C0))
-        ecra.desenhaRectangulo(fabrica_rectang_num_linhas,fabrica_rectang_num_colunas);
+        ecra.desenhaRectangulo(fabrica_div.num_linhas,fabrica_div.num_colunas);
 
     //regua horizontal
-    if (ecra.definePosicaoCursor( fabrica_area_l0-1,fabrica_area_c0))
+    if (ecra.definePosicaoCursor( fabrica_div.l0-1,fabrica_div.c0))
         ecra.desenhaRegua(pfabrica->obtemNumColunas(), true);
 
     //regua vertical
-    if (ecra.definePosicaoCursor( fabrica_area_l0, fabrica_area_c0-2))
+    if (ecra.definePosicaoCursor( fabrica_div.l0, fabrica_div.c0-2))
         ecra.desenhaRegua(pfabrica->obtemNumLinhas(), false);
 
     //rcetangulo da painel
-    if (ecra.definePosicaoCursor(painel_rectangulo_l0,painel_rectangulo_c0))
-        ecra.desenhaRectangulo(painel_rectang_num_linhas,painel_rectang_num_colunas);
+    if (ecra.definePosicaoCursor(painel_div.l0Borda,painel_div.c0Borda))
+        ecra.desenhaRectangulo(painel_div.num_linhas,painel_div.num_colunas);
 }
 
 
 string Simulador_novo::printInformacaoFabrica() {
 
-    ecra.limpaBuffer(fabrica_area_l0,fabrica_area_c0,fabrica_area_l1,fabrica_area_c1);
+    ecra.limpaBuffer(fabrica_div.l0,fabrica_div.c0,fabrica_div.l1,fabrica_div.c1);
 
     istringstream iss_mapa_fabrica(pfabrica->obtemTerrenosString());
     string linha_mapa_fabrica;
-    for (int nl=fabrica_area_l0; nl<fabrica_area_l1; ++nl) {
+    for (int nl=fabrica_div.l0; nl<fabrica_div.l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);
-        ecra.definePosicaoCursor(nl, fabrica_area_c0);
+        ecra.definePosicaoCursor(nl, fabrica_div.c0);
         ecra.escreveTexto(linha_mapa_fabrica);
     }
 
-    ecra.limpaBuffer(painel_area_l0,painel_area_c0,painel_area_l1,painel_area_c1);
+    ecra.limpaBuffer(painel_div.l0,painel_div.c0,painel_div.l1,painel_div.c1);
 
-    if (ecra.definePosicaoCursor(painel_area_l0, painel_area_c0))
+    if (ecra.definePosicaoCursor(painel_div.l0, painel_div.c0))
         ecra.escreveTexto("Instante: " + to_string(pfabrica->obtemInstante()));
-    if (ecra.definePosicaoCursor(painel_area_l0+1, painel_area_c0))
+    if (ecra.definePosicaoCursor(painel_div.l0+1, painel_div.c0))
         ecra.escreveTexto("Creditos: " + to_string(pfabrica->obtemNumCreditos()));
-    if (ecra.definePosicaoCursor(painel_area_l0+2, painel_area_c0))
+    if (ecra.definePosicaoCursor(painel_div.l0+2, painel_div.c0))
         ecra.escreveTexto("Maquinas: " + to_string(pfabrica->obtemNumMaquinas()));
-    if (ecra.definePosicaoCursor(painel_area_l0+3, painel_area_c0))
+    if (ecra.definePosicaoCursor(painel_div.l0+3, painel_div.c0))
         ecra.escreveTexto("Engenheiros: " + to_string(pfabrica->obtemNumEngenheiros()));
-    if (ecra.definePosicaoCursor(painel_area_l0+5, painel_area_c0))
+    if (ecra.definePosicaoCursor(painel_div.l0+5, painel_div.c0))
         ecra.escreveTexto("No ultimo instante: ");
 
     //DUMMY
@@ -161,72 +172,13 @@ string Simulador_novo::printInformacaoFabrica() {
     string texto;
     int i = 6;
     while (getline(iss, texto)){
-        if (ecra.definePosicaoCursor(painel_area_l0+(i++), painel_area_c0+1))
+        if (ecra.definePosicaoCursor(painel_div.l0+(i++), painel_div.c0+1))
             ecra.escreveTexto("* " + texto);
     }
 
     return ecra.bufferParaString();
 }
 
-string Simulador_novo::obtemLPosicao(const string posicao, int n) {
-
-    if (posicao.length() != 2) throw invalid_argument("LPosicao --> Posicao inserida é invalida");
-    if (n<0) throw invalid_argument("LPosicao --> Parametro [n] deve ter um valor positivo ou zero (default)");
-
-    int linha = posicao.at(0) - 'a';
-    int coluna = posicao.at(1) - 'a';
-
-
-    ostringstream output;
-
-    output << endl << "+---------+------------------+------------------+" << endl;
-    output << "| Posicao | Tipo de Terreno  | Matéria Prima    |" << endl;
-    output << "+---------+------------------+------------------+" << endl;
-
-    bool existem_posicoes_validas = false;
-    for (int i=-n; i<=n; ++i) {
-
-        if (linha + i < 0 || linha + i > pfabrica->obtemNumLinhas() - 1)
-            continue;
-
-        for (int j=-n; j<=n; ++j) {
-
-            if (coluna + j < 0 || coluna + j > pfabrica->obtemNumColunas() - 1)
-                continue;
-
-            if (i==0 && j == 0) {
-                output << "|   " << (char)('a'+linha+i) << (char)('a'+coluna+j) << setw(4) << left << " *";
-            }else {
-                output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
-            }
-
-            istringstream iss_info_posicao(pfabrica->obtemInfoCompletaPosicao(linha+i, coluna+j));
-            string linha_info_posicao;
-
-            for (int k=0; k<2; ++k) {
-                getline(iss_info_posicao, linha_info_posicao);
-                output << "| " << setw(17) << left << linha_info_posicao;
-            }
-
-            output << "|" << endl;
-            existem_posicoes_validas = true;
-        }
-    }
-
-
-    if (!existem_posicoes_validas){
-        output << "|" << setw(63) << right << "|" << endl;
-        output << "|" << setw(62) <<"*** PESQUISA NAO DEVOLVEU POSICOES VALIDAS ***         " << "|" << endl;
-        output << "|" << setw(63) << right << "|" << endl;
-    }
-
-    output << "+---------+------------------+------------------+" << endl;
-
-
-
-    return output.str();
-
-}
 
 
 

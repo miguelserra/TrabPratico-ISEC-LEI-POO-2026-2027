@@ -14,16 +14,37 @@ add_executable(ProjCLion main.cpp
         Simulador_novo.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
-        func_auxiliares/Random.cpp
-        func_auxiliares/Random.h
+        auxiliares/Random.cpp
+        auxiliares/Random.h
         comandos/Comando.cpp
         comandos/Comando.h
         comandos/InterfaceControlo.cpp
         comandos/InterfaceControlo.h
         comandos/CmdAvanca.cpp
         comandos/CmdAvanca.h
+        comandos/CmdCompra.cpp
+        comandos/CmdCompra.h
         comandos/CmdFabrica.cpp
         comandos/CmdFabrica.h
         comandos/CmdCarrega.cpp
         comandos/CmdCarrega.h
+        comandos/CmdLPosicao.cpp
+        comandos/CmdLPosicao.h
+        maquinas/Maquina.cpp
+        maquinas/Maquina.h
+        itens/Item.cpp
+        itens/Item.h
+        maquinas/Silo.cpp
+        maquinas/Silo.h
+        maquinas/Perfuradora.cpp
+        maquinas/Perfuradora.h
+        maquinas/Transportador.cpp
+        maquinas/Transportador.h
+        maquinas/Refinaria.cpp
+        maquinas/Refinaria.h
+        maquinas/Oficina.cpp
+        maquinas/Oficina.h
+        maquinas/Lancador.cpp
+        maquinas/Lancador.h
+
 )

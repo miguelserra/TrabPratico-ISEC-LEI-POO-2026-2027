@@ -10,7 +10,9 @@
 using namespace std;
 
 class Comando {
+
 public:
+
     class OutputComando {
     public:
         OutputComando() : sucessoCmd(false){}
@@ -25,16 +27,26 @@ public:
         string mensagemCmd;
     };
 
+    Comando();
+    virtual ~Comando() = default;
+    virtual string ajuda() const = 0;
+    virtual OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) = 0;
+
     void escreveOutput(bool sucesso, string msg_erro);
     OutputComando obtemOutput();
 
-    virtual OutputComando executa(Fabrica* pfab, const string& argumentos) = 0;
-    virtual string ajuda() const = 0;
-    virtual ~Comando() = default;
+    //metodos aux
+    bool validaInputPosicao(Fabrica*& pfab_ref);
+    void trataInputPosicao(const string& posicao);
+    int obtemLinhaInput();
+    int obtemColunaInput();
 
 private:
     string argumentos;
     OutputComando resultado;
+    string posicao_str;
+    int linha;
+    int coluna;
 };
 
 
