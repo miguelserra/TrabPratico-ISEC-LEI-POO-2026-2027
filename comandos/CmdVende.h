@@ -13,7 +13,7 @@ public:
     OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
     string ajuda() const override;
 };
-};
+
 
 
 #endif //CMDVENDE_H
