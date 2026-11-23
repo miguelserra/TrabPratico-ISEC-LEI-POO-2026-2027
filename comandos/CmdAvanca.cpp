@@ -12,7 +12,7 @@ Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argu
     }
 
     istringstream iss_args(argumentos);
-    int instantes;
+    int instantes = 0;
     string texto_a_mais;
 
     iss_args >> ws; //elimina espacos em branco no inico

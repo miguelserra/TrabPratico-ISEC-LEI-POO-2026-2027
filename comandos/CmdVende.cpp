@@ -15,6 +15,7 @@ Comando::OutputComando CmdVende::executa(Fabrica *&pfab_ref, const string &argum
     string posicao;
     string texto_a_mais;
 
+    iss_args >> posicao;
     if (processaInput(pfab_ref, posicao) != 0) {
         escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
         return obtemOutput();
