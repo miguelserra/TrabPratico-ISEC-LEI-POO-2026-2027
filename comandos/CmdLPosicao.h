@@ -11,7 +11,7 @@ class CmdLPosicao : public Comando {
 public:
     CmdLPosicao() = default;
     OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
-    string ajuda() const override;
+    string ajuda(bool ajuda_completa) const override;
 };
 
 

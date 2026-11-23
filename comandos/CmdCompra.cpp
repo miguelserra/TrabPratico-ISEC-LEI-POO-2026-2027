@@ -97,6 +97,21 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
     return obtemOutput();
 }
 
-string CmdCompra::ajuda() const {
-    return "";
+string CmdCompra::ajuda(bool ajuda_completa) const {
+    string ajuda_base = "compra <tipo> <lc> <dir>";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'compra' - Compra uma máquina do tipo indicado e coloca-a na posição lc com a direção de saída dir." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<tipo> - caracteres do tipo de maquina p (perfuradora), t (transportador), r (refinaria), o (oficina), s (silo), l (lançador)" <<endl;
+    output << "\t\t<lc> - caracteres da linha e coluna"<<endl;
+    output << "\t\t<dir> - caracter da direcao de saida (c,b,e,d)"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\tcompra t ce d"<<endl;
+
+    return output.str();
 }

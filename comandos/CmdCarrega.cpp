@@ -42,6 +42,19 @@ Comando::OutputComando CmdCarrega::executa(Fabrica *&pfabrica_ref, const string 
 
 
 
-string CmdCarrega::ajuda() const {
-    return "";
+string CmdCarrega::ajuda(bool ajuda_completa) const {
+    string ajuda_base = "carrega <nome-do-ficheiro>";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'carrega' - Cria a fábrica a partir do mapa descrito no ficheiro indicado." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<nome-do-ficheiro> - ficheiro de texto com o mapa das posicoes da fabrica"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\tcarrega mapa1.txt"<<endl;
+
+    return output.str();
 }

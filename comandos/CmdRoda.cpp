@@ -49,6 +49,21 @@ Comando::OutputComando CmdRoda::executa(Fabrica*& pfab_ref, const string &argume
 
 }
 
-string CmdRoda::ajuda() const {
-    return "";
+string CmdRoda::ajuda(bool ajuda_completa) const {
+
+    string ajuda_base = "roda <lc> <dir>";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'roda' - Muda a direção de saída da maquina que se encontra na posição indicada." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<lc> - caracteres da linha e coluna"<<endl;
+    output << "\t\t<dir> - caracter da direcao de saida (c,b,e,d)"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\troda ce b"<<endl;
+
+    return output.str();
 }

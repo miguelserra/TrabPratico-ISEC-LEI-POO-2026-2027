@@ -38,7 +38,22 @@ Comando::OutputComando CmdFabrica::executa(Fabrica*& pfabrica_ref, const string&
     return obtemOutput();
 }
 
-string CmdFabrica::ajuda() const {
-    return "";
+string CmdFabrica::ajuda(bool ajuda_completa) const {
+
+    string ajuda_base = "fabrica <nl> <nc>";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'fabrica' - Cria a fábrica com o número de linhas e de colunas indicado (máximo 26 cada)." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<nl> - numero de linhas (inteiro > 0)"<<endl;
+    output << "\t\t<nc> - numero de colunas (inteiro > 0)"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\tfabrica 12 20"<<endl;
+
+    return output.str();
 }
 

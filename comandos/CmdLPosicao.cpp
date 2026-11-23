@@ -20,15 +20,15 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     string texto_a_mais;
     int raio = 0;
     iss_args >> posicao;
-    iss_args >> raio;
 
     if (processaInput(pfab_ref, posicao) != 0) {
         escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
         return obtemOutput();
     }
 
+    iss_args >> raio;
     if (raio < 0) {
-        escreveOutput(false,"[FALHOU] Raio deve ser maior que zero");
+        escreveOutput(false,"[FALHOU] Raio deve ser igual ou maior que zero");
         return obtemOutput();
     }
 
@@ -92,6 +92,22 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
 }
 
 
-string CmdLPosicao::ajuda() const {
-    return "";
+string CmdLPosicao::ajuda(bool ajuda_completa) const {
+
+    string ajuda_base = "lposicao <lc> [n]";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'lposicao' - Mostra a informação da posição indicada (e vizinhas)." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<lc> - caracteres da linha e coluna"<<endl;
+    output << "\t\t[n] - mostra a informação de todas as posições dentro do quadrado de raio n centrado em lc (0 por omissao)"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\tlposicao df 2"<<endl;
+
+    return output.str();
 }
+

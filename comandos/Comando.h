@@ -29,7 +29,7 @@ public:
 
     Comando();
     virtual ~Comando() = default;
-    virtual string ajuda() const = 0;
+    virtual string ajuda(bool ajuda_completa) const = 0;
     virtual OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) = 0;
 
     void escreveOutput(bool sucesso, string msg_erro);

@@ -2,13 +2,17 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDAJUDA_H
-#define PROJCLION_CMDAJUDA_H
+#ifndef CMDAJUDA_H
+#define CMDAJUDA_H
 #include "Comando.h"
 
 
 class CmdAjuda : public Comando {
+public:
+    CmdAjuda() = default;
+    OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) override;
+    string ajuda(bool ajuda_completa) const override;
 };
 
 
-#endif //PROJCLION_CMDAJUDA_H
+#endif //CMDAJUDA_H

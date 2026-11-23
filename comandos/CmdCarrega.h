@@ -11,8 +11,7 @@ class CmdCarrega : public Comando {
 public:
     CmdCarrega();
     OutputComando executa(Fabrica*& pfabrica_ref, const string &argumentos) override;
-    string ajuda() const override;
-
+    string ajuda(bool ajuda_completa) const override;
 };
 
 #endif //CMDCARREGA_H

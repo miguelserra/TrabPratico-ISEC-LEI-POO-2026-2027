@@ -14,10 +14,10 @@ add_executable(ProjCLion main.cpp
         Simulador_novo.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
-        auxiliares/Random.cpp
-        auxiliares/Random.h
         comandos/Comando.cpp
         comandos/Comando.h
+        comandos/CmdAjuda.cpp
+        comandos/CmdAjuda.h
         comandos/InterfaceControlo.cpp
         comandos/InterfaceControlo.h
         comandos/CmdFabrica.cpp
@@ -36,8 +36,6 @@ add_executable(ProjCLion main.cpp
         comandos/CmdLPosicao.h
         maquinas/Maquina.cpp
         maquinas/Maquina.h
-        itens/Item.cpp
-        itens/Item.h
         maquinas/Silo.cpp
         maquinas/Silo.h
         maquinas/Perfuradora.cpp
@@ -50,7 +48,10 @@ add_executable(ProjCLion main.cpp
         maquinas/Oficina.h
         maquinas/Lancador.cpp
         maquinas/Lancador.h
+        itens/Item.cpp
+        itens/Item.h
         auxiliares/Tradutor.cpp
         auxiliares/Tradutor.h
-
+        auxiliares/Random.cpp
+        auxiliares/Random.h
 )

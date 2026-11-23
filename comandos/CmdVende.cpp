@@ -37,6 +37,20 @@ Comando::OutputComando CmdVende::executa(Fabrica *&pfab_ref, const string &argum
     return obtemOutput();
 }
 
-string CmdVende::ajuda() const {
-    return "";
+string CmdVende::ajuda(bool ajuda_completa) const {
+
+    string ajuda_base = "vende <lc>";
+
+    if (!ajuda_completa) { return ajuda_base; }
+
+    ostringstream output;
+    output << endl << "Ajuda - Comando 'vende' - Vende a máquina que se encontra na posição indicada." << endl;
+    output << "\tutilizacao:" <<endl;
+    output << "\t\t" << ajuda_base << endl;
+    output << "\tparametros: " << endl;
+    output << "\t\t<lc> - caracteres da linha e coluna"<<endl;
+    output << "\texemplo: " << endl;
+    output << "\t\tvende ce"<<endl;
+
+    return output.str();
 }

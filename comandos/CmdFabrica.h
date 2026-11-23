@@ -11,7 +11,7 @@ class CmdFabrica : public Comando {
 public:
     CmdFabrica() = default;
     OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) override;
-    string ajuda() const override;
+    string ajuda(bool ajuda_completa) const override;
 };
 
 
