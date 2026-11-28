@@ -16,7 +16,7 @@ class InterfaceUtilizador {
 
 public:
     InterfaceUtilizador(Simulador& simulador, bool layout_horizontal = true);
-    bool correSimulacao();
+    bool inicia();
 
 private:
     void preparaInterfaceGrafica();
@@ -32,7 +32,7 @@ private:
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
     Ecra ecra;
-    Simulador& simulador_ref;
+    Simulador& psimulador;
     bool layout_horizontal;
     int fabrica_area_l0;
     int fabrica_area_c0;

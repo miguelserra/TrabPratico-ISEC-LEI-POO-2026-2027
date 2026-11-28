@@ -8,12 +8,50 @@ add_executable(ProjCLion main.cpp
         Ecra.cpp
         Ecra.h
         Settings.h
-        Simulador.cpp
-        Simulador.h
-        InterfaceUtilizador.cpp
-        InterfaceUtilizador.h
+        Fabrica.cpp
+        Fabrica.h
+        Simulador_novo.cpp
+        Simulador_novo.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
-        Random.cpp
-        Random.h
+        comandos/Comando.cpp
+        comandos/Comando.h
+        comandos/CmdAjuda.cpp
+        comandos/CmdAjuda.h
+        comandos/InterfaceControlo.cpp
+        comandos/InterfaceControlo.h
+        comandos/CmdFabrica.cpp
+        comandos/CmdFabrica.h
+        comandos/CmdCarrega.cpp
+        comandos/CmdCarrega.h
+        comandos/CmdAvanca.cpp
+        comandos/CmdAvanca.h
+        comandos/CmdCompra.cpp
+        comandos/CmdCompra.h
+        comandos/CmdVende.cpp
+        comandos/CmdVende.h
+        comandos/CmdRoda.cpp
+        comandos/CmdRoda.h
+        comandos/CmdLPosicao.cpp
+        comandos/CmdLPosicao.h
+        maquinas/Maquina.cpp
+        maquinas/Maquina.h
+        maquinas/Silo.cpp
+        maquinas/Silo.h
+        maquinas/Perfuradora.cpp
+        maquinas/Perfuradora.h
+        maquinas/Transportador.cpp
+        maquinas/Transportador.h
+        maquinas/Refinaria.cpp
+        maquinas/Refinaria.h
+        maquinas/Oficina.cpp
+        maquinas/Oficina.h
+        maquinas/Lancador.cpp
+        maquinas/Lancador.h
+        itens/Item.cpp
+        itens/Item.h
+        auxiliares/Tradutor.cpp
+        auxiliares/Tradutor.h
+        auxiliares/Random.cpp
+        auxiliares/Random.h
 )

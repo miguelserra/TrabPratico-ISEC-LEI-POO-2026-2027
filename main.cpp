@@ -1,13 +1,11 @@
-#include "InterfaceUtilizador.h"
-#include "Simulador.h"
+#include "Simulador_novo.h"
+#include "Fabrica.h"
 
 int main() {
 
 
-    Simulador simulador;
-    //Fabrica fabrica(fabrica_num_linhas, fabrica_num_colunas);
-    InterfaceUtilizador ui(simulador);
-    ui.correSimulacao();
+    Simulador_novo simulador;
+    simulador.inicia();
 
     return 0;
 
