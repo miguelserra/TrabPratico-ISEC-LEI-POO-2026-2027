@@ -5,10 +5,16 @@
 #ifndef FABRICA_NOVO_H
 #define FABRICA_NOVO_H
 
+#include <map>
 #include <string>
 #include <vector>
 
-#include "PosicaoFabrica.h"
+#include "terrenos/Terreno.h"
+#include "Settings.h"
+#include "terrenos/Cratera.h"
+#include "terrenos/Deposito.h"
+#include "terrenos/Solo.h"
+
 
 using namespace std;
 
@@ -38,20 +44,28 @@ public:
     int obtemNumEngenheiros() const;
     char obtemTipoTerrenoPosicao(int linha, int coluna);
 
+
 private:
-    Fabrica();
-    void criaPosicoesFabrica();
+    Terreno* criaTerreno(char simbolo);
 
 private:
     int num_linhas;
     int num_colunas;
-    int saldo_creditos;
     int instante;
     int num_maquinas;
     int num_engenheiros;
-    PosicaoFabrica** pposicoes;
-    //vector<vector<PosicaoFabrica*>> pposicoes;
+    vector<vector<Terreno*>> pposicoes;
 
+    int saldo_creditos = Settings::fabrica_creditos_iniciais;
+    int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
+                            + Settings::fabrica_num_depositos_gelo + Settings::fabrica_num_depositos_silicio;
+
+    inline static const map<char, int> terrenos_tipo2numero {
+        {'#', Settings::fabrica_num_crateras},
+        {'%', Settings::fabrica_num_depositos_ferro},
+        {'$', Settings::fabrica_num_depositos_silicio},
+        {'~', Settings::fabrica_num_depositos_gelo},
+    };
 };
 
 

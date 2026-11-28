@@ -92,7 +92,7 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
         return obtemOutput();
     }
 
-    string mensagem = "[SUCESSO] " + nome_da_maquina + " criado";
+    string mensagem = "[SUCESSO] Maquina " + nome_da_maquina + " comprada e instalada";
     escreveOutput(true,mensagem);
     return obtemOutput();
 }

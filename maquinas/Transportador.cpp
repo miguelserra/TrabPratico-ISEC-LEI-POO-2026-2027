@@ -10,6 +10,7 @@ Transportador::Transportador(char direcao)
         prob_perda, periodo, capacidade, itens_validos) {}
 
 string Transportador::opera() {
+    return "";
 }
 
 

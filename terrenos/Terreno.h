@@ -15,14 +15,15 @@ public:
     virtual ~Terreno();
 
     Maquina* obtemMaquinaInstalada() const;
+    bool instalaMaquina(Maquina* pmaquina);
 
-    string obtemTipoTerreno() const;
+    int removeMaquinaInstalada();
+
+    int decrementaQtdMateriaPrima(int qtd);
+
     char obtemSimboloTerreno() const;
     string obtemInfoCompleta() const;
-    int decrementaQtdMateriaPrima(int qtd);
-    bool removeMaquinaInstalada();
 
-    bool instalaMaquina(Maquina* pmaquina);
 
 protected:
     Terreno(char simbolo, string tipo, bool aceita_maquinas);

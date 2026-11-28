@@ -10,6 +10,6 @@ Oficina::Oficina(char direcao)
 
 string Oficina::opera() {
     //tenta entrega
-
+    return "";
 }
 

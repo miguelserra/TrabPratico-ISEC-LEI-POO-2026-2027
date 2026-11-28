@@ -9,5 +9,5 @@ Refinaria::Refinaria(char direcao)
 
 string Refinaria::opera() {
     //tenta entrega
-
+    return "";
 }

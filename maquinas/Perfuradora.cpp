@@ -9,6 +9,6 @@ Perfuradora::Perfuradora(char direcao)
 
 string Perfuradora::opera() {
     //tenta entrega
-
+    return "";
 }
 

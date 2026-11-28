@@ -9,5 +9,5 @@ Lancador::Lancador(char direcao)
 
 string Lancador::opera() {
     //tenta entrega
-
+    return "";
 }

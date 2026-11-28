@@ -6,20 +6,18 @@
 
 #include <fstream>
 #include <iomanip>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 
 #include "auxiliares/Random.h"
-#include "Settings.h"
 
 
-Fabrica::Fabrica()
-        : num_linhas(0), num_colunas(0), saldo_creditos(Settings::fabrica_creditos_iniciais),
-          instante(0), num_maquinas(0), num_engenheiros(0), pposicoes(nullptr) {}
 
-
-Fabrica::Fabrica(int numero_linhas, int numero_colunas) : Fabrica(){
+Fabrica::Fabrica(int numero_linhas, int numero_colunas)
+    : num_linhas(numero_linhas), num_colunas(numero_colunas), instante(0), num_maquinas(0), num_engenheiros(0)
+    , pposicoes( numero_linhas, vector<Terreno*>(numero_colunas, nullptr) ) {
 
     if (numero_linhas < 1 || numero_linhas > Settings::fabrica_max_linhas) {
         throw invalid_argument("Construtor da classe Fabrica --> Número de linhas fora do intervalo de valores válidos");
@@ -28,44 +26,40 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas) : Fabrica(){
         throw invalid_argument("Construtor da classe Fabrica --> Número de colunas fora do intervalo de valores válidos");
     }
 
-    int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
-                            + Settings::fabrica_num_depositos_gelo + Settings::fabrica_num_depositos_silicio;
-
     if (numero_linhas*numero_colunas < num_min_posicoes) {
         throw invalid_argument("Construtor da classe Fabrica --> Número de posições geradas inferior à quantidade de depositos + crateras");
     };
 
-    //limpaPosicoes();
-    num_linhas = numero_linhas;
-    num_colunas = numero_colunas;
-    criaPosicoesFabrica();
-
-    char tipo_terreno[] = {'#', '%','$','~'};
-    int num_terrenos[] = {
-        Settings::fabrica_num_crateras,
-        Settings::fabrica_num_depositos_ferro,
-        Settings::fabrica_num_depositos_silicio,
-        Settings::fabrica_num_depositos_gelo
-    };
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     int nl, nc;
 
-    for (int tt=0; tt<4; tt++) {
-        for (int i=0; i < num_terrenos[tt]; ++i) {
+    //PREENCHE POSICOES SEM TERRENO COM CRATERAS E DEPOSITOS
+    for (auto it=terrenos_tipo2numero.begin(); it!=terrenos_tipo2numero.end(); ++it) {
+        for (int i=0; i < it->second; ++i) {
             while (true) {
                 nl = Random::getRandom(num_linhas-1);
                 nc = Random::getRandom(num_colunas-1);
-                if (pposicoes[nl][nc].obtemTipoTerreno() == ' ') {
-                    pposicoes[nl][nc].redefineTipoTerreno(tipo_terreno[tt]);
+                if (pposicoes[nl][nc] == nullptr) {
+                    pposicoes[nl][nc] = criaTerreno(it->first);
                     break;
                 }
             }
         }
     }
+
+    //PREENCHE RESTANTES POSICOES COM SOLO
+    for (nl = 0; nl < num_linhas; ++nl) {
+        for (nc = 0; nc < num_colunas; ++nc) {
+            if (pposicoes[nl][nc] == nullptr) { pposicoes[nl][nc] = new Solo(); }
+        }
+    }
+
 }
 
 
-Fabrica::Fabrica(string nome_ficheiro_txt) : Fabrica(){
+Fabrica::Fabrica(string nome_ficheiro_txt)
+    : num_linhas(0), num_colunas(0), instante(0), num_maquinas(0), num_engenheiros(0) {
 
     ifstream fs;
     //limpaPosicoes();
@@ -88,22 +82,26 @@ Fabrica::Fabrica(string nome_ficheiro_txt) : Fabrica(){
 
     num_linhas = numero_linhas_declaradas;
     num_colunas = numero_colunas_declaradas;
-    criaPosicoesFabrica();
+
 
     string linha_de_texto;
     for (int nl=0; nl<numero_linhas_declaradas; ++nl) {
 
         fs >> linha_de_texto;
 
-        if (!fs)
+        if (!fs) {
             throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o mapa de fábrica tem menos linhas que as declaradas");
+        }
 
-        if ((int)linha_de_texto.length() != numero_colunas_declaradas)
+        if ((int)linha_de_texto.length() != numero_colunas_declaradas) {
             throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas lidas diferente das declaradas");
+        }
 
         for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
-            if (!pposicoes[nl][nc].redefineTipoTerreno(linha_de_texto.at(nc)))
+            pposicoes[nl][nc] = criaTerreno(linha_de_texto.at(nc) );
+            if (pposicoes[nl][nc] == nullptr) {
                 throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater inválido no mapa");
+            }
         }
     }
 
@@ -111,15 +109,18 @@ Fabrica::Fabrica(string nome_ficheiro_txt) : Fabrica(){
     if (fs){
         throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem mais linhas que as declaradas");
     }
+
     fs.close();
 }
 
 
 Fabrica::~Fabrica() {
-    for (int i=0; i<num_linhas; ++i) {
-        delete[] pposicoes[i];
+    int nl, nc;
+    for (nl = 0; nl < num_linhas; ++nl) {
+        for (nc = 0; nc < num_colunas; ++nc) {
+            delete pposicoes[nl][nc];
+        }
     }
-    delete[] pposicoes;
 }
 
 
@@ -131,11 +132,11 @@ int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
 int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
 
 string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
-    return pposicoes[linha][coluna].obtemInfoCompleta();
+    return pposicoes[linha][coluna]->obtemInfoCompleta();
 }
 
 char Fabrica::obtemTipoTerrenoPosicao(int linha, int coluna) {
-    return pposicoes[linha][coluna].obtemTipoTerreno();
+    return pposicoes[linha][coluna]->obtemSimboloTerreno();
 }
 
 string Fabrica::avancaInstante() {
@@ -149,7 +150,7 @@ string Fabrica::avancaInstante() {
     for (int nl=0; nl<num_linhas; ++nl) {
         for (int nc=0; nc<num_colunas; ++nc) {
             //maquina na posicao
-            Maquina* pmaqA = pposicoes[nl][nc].obtemMaquinaInstalada();
+            Maquina* pmaqA = pposicoes[nl][nc]->obtemMaquinaInstalada();
             if (pmaqA == nullptr) {
                 continue;
             }
@@ -165,7 +166,7 @@ string Fabrica::avancaInstante() {
     for (int nl=0; nl<num_linhas; ++nl) {
         for (int nc=0; nc<num_colunas; ++nc) {
             //maquina na posicao
-            Maquina* pmaqA = pposicoes[nl][nc].obtemMaquinaInstalada();
+            Maquina* pmaqA = pposicoes[nl][nc]->obtemMaquinaInstalada();
             if (pmaqA == nullptr) {
                 continue;
             }
@@ -197,7 +198,7 @@ string Fabrica::avancaInstante() {
                 continue;
             }
 
-            Maquina* pmaqB = pposicoes[nlB][ncB].obtemMaquinaInstalada();
+            Maquina* pmaqB = pposicoes[nlB][ncB]->obtemMaquinaInstalada();
             if (pmaqB == nullptr) {
                 continue;
             }
@@ -216,19 +217,12 @@ string Fabrica::avancaInstante() {
 }
 
 
-void Fabrica::criaPosicoesFabrica() {
-    pposicoes = new PosicaoFabrica*[num_linhas];
-    for (int i=0; i<num_linhas; ++i) {
-        pposicoes[i] = new PosicaoFabrica[num_colunas];
-    }
-}
-
 
 string Fabrica::obtemTerrenosString() const{
     ostringstream output;
     for (int nl=0; nl<num_linhas; ++nl) {
         for (int nc=0; nc<num_colunas; ++nc){
-            output << pposicoes[nl][nc].obtemSimboloTerreno();
+            output << pposicoes[nl][nc]->obtemSimboloTerreno();
         }
         output << endl;
     }
@@ -237,10 +231,8 @@ string Fabrica::obtemTerrenosString() const{
 
 
 int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
-
     if (saldo_creditos - pmaquina->obtemCustoCompra() < 0)  { return 1; } //falta saldo
-    if (!pposicoes[linha][coluna].instalaMaquina(pmaquina)) { return 2; } //maquina ja existe
-
+    if (!pposicoes[linha][coluna]->instalaMaquina(pmaquina)) { return 2; } //maquina ja existe
     saldo_creditos -= pmaquina->obtemCustoCompra();
     num_maquinas++;
     return 0;
@@ -248,15 +240,9 @@ int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
 
 
 bool Fabrica::vendeMaquina(int linha, int coluna) {
-
-    Maquina* pmaquina = pposicoes[linha][coluna].obtemMaquinaInstalada();
-
-    if (pmaquina == nullptr) { return false; }
-
-    saldo_creditos += pmaquina->obtemCustoCompra() / 2;
-
-    if (!pposicoes[linha][coluna].removeMaquinaInstalada()) { return false; }
-
+    int custo_de_compra = pposicoes[linha][coluna]->removeMaquinaInstalada();
+    if (custo_de_compra < 0) { return false; }
+    saldo_creditos += custo_de_compra / 2;
     num_maquinas--;
     return true;
 }
@@ -264,7 +250,7 @@ bool Fabrica::vendeMaquina(int linha, int coluna) {
 
 bool Fabrica::rodaMaquina(char direcao, int linha, int coluna) {
 
-    Maquina* pmaquina = pposicoes[linha][coluna].obtemMaquinaInstalada();
+    Maquina* pmaquina = pposicoes[linha][coluna]->obtemMaquinaInstalada();
 
     if (pmaquina == nullptr) { return false; } //podia ver se é lancador mas eh indiferente
 
@@ -333,4 +319,18 @@ string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
 }
 
 
-
+Terreno* Fabrica::criaTerreno(char simbolo) {
+    switch (simbolo) {
+        case ' ':
+        case '.':
+            return new Solo();
+        case '#':
+            return new Cratera();
+        case '%':
+        case '$':
+        case '~':
+            return new Deposito(simbolo);
+        default:
+            return nullptr;
+    }
+}
