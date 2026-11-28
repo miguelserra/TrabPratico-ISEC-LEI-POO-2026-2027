@@ -1,10 +1,10 @@
-#include "Simulador_novo.h"
+#include "SimuladorFabrica.h"
 #include "Fabrica.h"
 
 int main() {
 
 
-    Simulador_novo simulador;
+    SimuladorFabrica simulador;
     simulador.inicia();
 
     return 0;

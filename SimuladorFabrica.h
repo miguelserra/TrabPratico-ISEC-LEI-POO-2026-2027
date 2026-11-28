@@ -2,26 +2,27 @@
 // Created by miguel on 18/10/2026.
 //
 
-#ifndef PROJCLION_INTERFACEGRAFICA_H
-#define PROJCLION_INTERFACEGRAFICA_H
+#ifndef SIMULADOR_NOVO_H
+#define SIMULADOR_NOVO_H
 
 
 #include <string>
-#include "Simulador.h"
+#include "Fabrica.h"
 #include "Ecra.h"
 
 using namespace std;
 
-class InterfaceUtilizador {
+class SimuladorFabrica {
 
 public:
-    InterfaceUtilizador(Simulador& simulador, bool layout_horizontal = true);
+    SimuladorFabrica(bool layout_horizontal = true);
+    ~SimuladorFabrica();
     bool inicia();
 
 private:
     void preparaInterfaceGrafica();
     string printInformacaoFabrica();
-    string obtemLPosicao(const string posicao, int n=0);
+    string obtemLPosicao(string posicao, int n=0);
 
 
 private:
@@ -31,19 +32,23 @@ private:
     const static int FABRICA_RECTANG_C0 = 1; //coluna canto sup+esq do rectangulo da fabrica
     const static int PAINEL_NUM_LINHAS = 12; //altura e largura do rectangulo do painel
     const static int PAINEL_NUM_COLUNAS = 40; //inclui bordo e padding - rever tamanho se necessario
+
     Ecra ecra;
-    Simulador& psimulador;
+    Fabrica *pfabrica;
+
     bool layout_horizontal;
-    int fabrica_area_l0;
-    int fabrica_area_c0;
-    int fabrica_area_l1;
-    int fabrica_area_c1;
-    int painel_area_l0;
-    int painel_area_c0;
-    int painel_area_l1;
-    int painel_area_c1;
+
+    struct ecra_div {
+        int num_linhas, num_colunas;
+        int num_linhas_eff, num_colunas_eff;
+        int l0, c0, l1, c1;
+        int l0Borda, c0Borda, l1Borda, c1Borda;
+    };
+    ecra_div fabrica_div;
+    ecra_div painel_div;
+
 };
 
 
 
-#endif //PROJCLION_INTERFACEGRAFICA_H
+#endif //SIMULADOR_NOVO_H

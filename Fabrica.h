@@ -6,7 +6,8 @@
 #define FABRICA_NOVO_H
 
 #include <string>
-#include "Settings.h"
+#include <vector>
+
 #include "PosicaoFabrica.h"
 
 using namespace std;
@@ -49,6 +50,7 @@ private:
     int num_maquinas;
     int num_engenheiros;
     PosicaoFabrica** pposicoes;
+    //vector<vector<PosicaoFabrica*>> pposicoes;
 
 };
 

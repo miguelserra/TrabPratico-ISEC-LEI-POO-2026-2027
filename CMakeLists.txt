@@ -1,17 +1,17 @@
 cmake_minimum_required(VERSION 4.3)
 add_compile_options(-Wall -Wextra )
-project(ProjCLion)
+project(SimuladorFabricaEmMarte)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(ProjCLion main.cpp
+add_executable(SimuladorFabricaEmMarte main.cpp
         Ecra.cpp
         Ecra.h
         Settings.h
         Fabrica.cpp
         Fabrica.h
-        Simulador_novo.cpp
-        Simulador_novo.h
+        SimuladorFabrica.cpp
+        SimuladorFabrica.h
         PosicaoFabrica.cpp
         PosicaoFabrica.h
         comandos/Comando.cpp

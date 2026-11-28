@@ -2,7 +2,7 @@
 // Created by miguel on 18/10/2026.
 //
 
-#include "Simulador_novo.h"
+#include "SimuladorFabrica.h"
 
 #include <iomanip>
 #include <iostream>
@@ -13,15 +13,15 @@
 #include "comandos/Comando.h"
 #include "comandos/InterfaceControlo.h"
 
-Simulador_novo::Simulador_novo(bool layout_horizontal)
+SimuladorFabrica::SimuladorFabrica(bool layout_horizontal)
         : pfabrica(nullptr), layout_horizontal(layout_horizontal), fabrica_div{}, painel_div{} {}
 
-Simulador_novo::~Simulador_novo() {
+SimuladorFabrica::~SimuladorFabrica() {
     delete pfabrica;
 }
 
 
-bool Simulador_novo::inicia() {
+bool SimuladorFabrica::inicia() {
     
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
@@ -72,7 +72,7 @@ bool Simulador_novo::inicia() {
 
 }
 
-void Simulador_novo::preparaInterfaceGrafica() {
+void SimuladorFabrica::preparaInterfaceGrafica() {
 
     fabrica_div.num_linhas_eff = pfabrica->obtemNumLinhas() - 1;
     fabrica_div.num_colunas_eff = pfabrica->obtemNumColunas() - 1;
@@ -146,7 +146,7 @@ void Simulador_novo::preparaInterfaceGrafica() {
 }
 
 
-string Simulador_novo::printInformacaoFabrica() {
+string SimuladorFabrica::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_div.l0,fabrica_div.c0,fabrica_div.l1,fabrica_div.c1);
 
