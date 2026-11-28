@@ -57,7 +57,8 @@ bool Simulador_novo::inicia() {
 
 
         //alterar aqui para ler varios comandos antes de mexer o ecra
-        if (resposta.teveSucesso()) {
+
+        if (resposta.teveSucesso() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
             preparaInterfaceGrafica();
             cout << printInformacaoFabrica();
             cout << endl << resposta.obterMsg() << endl;

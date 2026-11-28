@@ -10,6 +10,7 @@
 Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &argumentos) {
 
     pfabrica_ref = pfabrica_ref; //Lol
+    string comandos[] = {"fabrica","carrega","lposicao","compra","vende","roda","avanca"};
 
     istringstream iss_args(argumentos);
     string comando_nome;
@@ -18,7 +19,7 @@ Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &a
     iss_args >> ws; //elimina espacos em branco no inico
 
     if ( !iss_args.eof() && !(iss_args >> comando_nome) ) {
-        escreveOutput(false,"[FALHOU] Comando desconhecido");
+        escreveOutput(false,"[FALHOU] Comando indicado nao existe na lista de comandos");
         return obtemOutput();
     }
 
@@ -28,26 +29,34 @@ Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &a
         return obtemOutput();
     }
 
+
     //////////////////////////////////////////
 
     ostringstream output;
 
     if (comando_nome.empty()) {
-        string comandos[] = {"fabrica","carrega","lposicao","compra","vende","roda","avanca"};
-
+        //comando só "ajuda"
         output << "LISTA DE COMANDOS DO SIMULADOR DE FABRICA" << endl;
-        for (string nome : comandos) {
-            Comando* cmd = InterfaceControlo::obtemComando(nome);
-            output << cmd->ajuda(false) << endl;
+        for (string nome_lista : comandos) {
+            Comando* cmd = InterfaceControlo::obtemComando(nome_lista);
+            output << "\t" << cmd->ajuda(false) << endl;
         }
-    }else {
-        Comando* cmd = InterfaceControlo::obtemComando(comando_nome);
-        output << cmd->ajuda(true) << endl;
+        escreveOutput(true, output.str());
+        return obtemOutput();
     }
-
-    escreveOutput(false, output.str());
-    return obtemOutput();
-
+    else {
+        //"ajuda" + <espacos em branco> + comando pretendido
+        for (string nome_lista : comandos) {
+            if (comando_nome == nome_lista) {
+                Comando* cmd = InterfaceControlo::obtemComando(comando_nome);
+                output << cmd->ajuda(true) << endl;
+                escreveOutput(true, output.str());
+                return obtemOutput();
+            }
+        }
+        escreveOutput(false,"[FALHOU] Comando indicado nao existe na lista de comandos");
+        return obtemOutput();
+    }
 }
 
 string CmdAjuda::ajuda(bool ajuda_completa) const {
