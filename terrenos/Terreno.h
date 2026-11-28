@@ -19,17 +19,18 @@ public:
     string obtemTipoTerreno() const;
     char obtemSimboloTerreno() const;
     string obtemInfoCompleta() const;
-    int obtemQtdMateriaPrima() const;
+    int decrementaQtdMateriaPrima(int qtd);
     bool removeMaquinaInstalada();
 
-    virtual bool instalaMaquina(Maquina* pmaquina) = 0;
+    bool instalaMaquina(Maquina* pmaquina);
 
 protected:
-    Terreno(char simbolo, string tipo, int qtd_MIN_materia_prima, int qtd_MAX_materia_prima);
+    Terreno(char simbolo, string tipo, bool aceita_maquinas);
 
 private:
     char simbolo_terreno;
     string tipo_terreno;
+    bool aceita_maquinas;
     int qtd_materia_prima;
     Maquina* pmaquina_instalada;
 };

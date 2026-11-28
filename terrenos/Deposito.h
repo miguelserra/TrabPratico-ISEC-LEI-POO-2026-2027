@@ -5,19 +5,26 @@
 #ifndef DEPOSITO_H
 #define DEPOSITO_H
 
+#include "Terreno.h"
+#include "../Settings.h"
+#include "../auxiliares/Random.h"
+#include <map>
 
 class Deposito : public Terreno{
 
 public:
-    Deposito();
-    bool instalaMaquina(Maquina* pmaquina) override;
+    Deposito(char simbolo);
+    bool instalaMaquina(Maquina* pmaquina);
 
 private:
-    static const char simbolo = '~';
-    inline static const string tipo = "Solo";
-    static const int max_qtd_materia_prima = Settings::deposito_quantidade_min;
-    static const int min_qtd_materia_prima = Settings::deposito_quantidade_max;
-
+    static const bool aceita_maquinas = true;
+    static const int qtd_MIN_materia_prima = Settings::deposito_quantidade_min;
+    static const int qtd_MAX_materia_prima = Settings::deposito_quantidade_max;
+    inline static const map<char, string> simbolo2tipo {
+                                                        {'%', "Deposito Fe"},
+                                                        {'$' ,"Deposito Si"},
+                                                        {'~', "Deposito H2O"}
+                                                        };
 };
 
 

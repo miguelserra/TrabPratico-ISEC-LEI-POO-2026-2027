@@ -6,11 +6,5 @@
 
 
 Solo::Solo()
-    : Terreno(simbolo, tipo, min_qtd_materia_prima, max_qtd_materia_prima) {}
+    : Terreno(simbolo, tipo, aceita_maquinas) {}
 
-/*
-string Solo::opera() {
-    string itemPerdido = perdeItem();
-    return itemPerdido;
-}
-*/

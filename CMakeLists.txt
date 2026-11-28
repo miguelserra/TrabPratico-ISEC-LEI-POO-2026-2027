@@ -12,8 +12,6 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         Fabrica.h
         SimuladorFabrica.cpp
         SimuladorFabrica.h
-        PosicaoFabrica.cpp
-        PosicaoFabrica.h
         comandos/Comando.cpp
         comandos/Comando.h
         comandos/CmdAjuda.cpp
@@ -60,4 +58,6 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         terrenos/Solo.h
         terrenos/Deposito.cpp
         terrenos/Deposito.h
+        terrenos/Cratera.cpp
+        terrenos/Cratera.h
 )
