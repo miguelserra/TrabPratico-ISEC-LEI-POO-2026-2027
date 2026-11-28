@@ -54,4 +54,10 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         auxiliares/Tradutor.h
         auxiliares/Random.cpp
         auxiliares/Random.h
+        terrenos/Terreno.cpp
+        terrenos/Terreno.h
+        terrenos/Solo.cpp
+        terrenos/Solo.h
+        terrenos/Deposito.cpp
+        terrenos/Deposito.h
 )

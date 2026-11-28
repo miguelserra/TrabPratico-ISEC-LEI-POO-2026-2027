@@ -8,8 +8,6 @@
 #include "Maquina.h"
 #include "../Settings.h"
 
-
-
 class Silo : public Maquina{
 
 public:
