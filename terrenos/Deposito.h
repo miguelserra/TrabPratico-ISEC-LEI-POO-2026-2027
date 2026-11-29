@@ -14,7 +14,6 @@ class Deposito : public Terreno{
 
 public:
     Deposito(char simbolo);
-    bool instalaMaquina(Maquina* pmaquina);
 
 private:
     static const bool aceita_maquinas = true;
