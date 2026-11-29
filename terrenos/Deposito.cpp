@@ -4,11 +4,25 @@
 
 #include "Deposito.h"
 
+#include "../itens/Gelo.h"
+#include "../itens/MinerioFerro.h"
+#include "../itens/SilicioBruto.h"
+
 
 Deposito::Deposito(char simbolo)
-    : Terreno(simbolo, simbolo2tipo.at(simbolo), aceita_maquinas) {
+    : Terreno(  simbolo, simbolo2tipo.at(simbolo), aceita_maquinas,
+                Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
-    decrementaQtdMateriaPrima(-1 * Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima));
-
+Item * Deposito::extracaoMatPrima() {
+    switch (obtemSimboloTerreno() ) {
+        case '%':
+            return new MinerioFerro;
+        case '$':
+            return new SilicioBruto;
+        case '~':
+            return new Gelo;
+        default :
+            return nullptr;
+    }
 }
 

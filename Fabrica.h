@@ -46,7 +46,7 @@ public:
 
 
 private:
-    bool criaPosicoesFabrica(vector<vector<char>> mapa);
+    bool criaPosicoesFabrica(const vector<vector<char>>& mapa);
     Terreno* criaTerreno(char simbolo);
 
 private:

@@ -2,8 +2,8 @@
 // Created by miguel on 21/11/2026.
 //
 
-#ifndef PROJCLION_ITEM_H
-#define PROJCLION_ITEM_H
+#ifndef ITEM_H
+#define ITEM_H
 #include <complex.h>
 
 using namespace std;
@@ -11,15 +11,20 @@ using namespace std;
 class Item {
 
 public:
+    virtual Item* transforma() = 0;
+    virtual ~Item() = default;
+
     char obtemSimbolo() const;
     string obtemDesignacao() const;
+
 protected:
-    Item(char simbolo);
+    Item(char simbolo, int valor);
 
 private:
     char simbolo;
     string designacao;
+    int valor;
 };
 
 
-#endif //PROJCLION_ITEM_H
+#endif //ITEM_H

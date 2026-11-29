@@ -14,6 +14,7 @@ class Deposito : public Terreno{
 
 public:
     Deposito(char simbolo);
+    Item *extracaoMatPrima() override;
 
 private:
     static const bool aceita_maquinas = true;

@@ -18,14 +18,13 @@ public:
     bool instalaMaquina(Maquina* pmaquina);
     int removeMaquinaInstalada();
 
-    int decrementaQtdMateriaPrima(int qtd);
-
     char obtemSimboloTerreno() const;
     string obtemInfoCompleta() const;
 
+    virtual Item *extracaoMatPrima() = 0;
 
 protected:
-    Terreno(char simbolo, string tipo, bool aceita_maquinas);
+    Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_prima = 0);
 
 private:
     char simbolo_terreno;

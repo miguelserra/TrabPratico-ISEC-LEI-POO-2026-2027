@@ -60,4 +60,18 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         terrenos/Deposito.h
         terrenos/Cratera.cpp
         terrenos/Cratera.h
+        itens/MinerioFerro.cpp
+        itens/MinerioFerro.h
+        itens/SilicioBruto.cpp
+        itens/SilicioBruto.h
+        itens/Gelo.cpp
+        itens/Gelo.h
+        itens/PlacaFerro.cpp
+        itens/PlacaFerro.h
+        itens/SilicioPuro.cpp
+        itens/SilicioPuro.h
+        itens/Agua.cpp
+        itens/Agua.h
+        itens/KitHabitat.cpp
+        itens/KitHabitat.h
 )

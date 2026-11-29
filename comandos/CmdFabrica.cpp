@@ -32,6 +32,8 @@ Comando::OutputComando CmdFabrica::executa(Fabrica*& pfabrica_ref, const string&
         pfabrica_ref = new Fabrica(num_linhas, num_colunas);
         escreveOutput(true,"[SUCESSO] Fabrica criada!");
     } catch (invalid_argument& erro) {
+        delete(pfabrica_ref); //garantir que o destrutor é chamado
+        pfabrica_ref = nullptr;
         escreveOutput(false, erro.what());
     }
 

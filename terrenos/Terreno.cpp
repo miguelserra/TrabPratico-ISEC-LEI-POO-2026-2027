@@ -6,8 +6,8 @@
 #include "../auxiliares/Random.h"
 
 
-Terreno::Terreno(char simbolo, string tipo, bool aceita_maquinas)
-    : simbolo_terreno(simbolo), tipo_terreno(tipo), aceita_maquinas(aceita_maquinas), qtd_materia_prima(0)
+Terreno::Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_prima)
+    : simbolo_terreno(simbolo), tipo_terreno(tipo), aceita_maquinas(aceita_maquinas), qtd_materia_prima(qtd_mat_prima)
     , pmaquina_instalada(nullptr){}
 
 
@@ -18,8 +18,10 @@ Terreno::~Terreno() {
 
 //METODOS
 char Terreno::obtemSimboloTerreno() const           { return simbolo_terreno; }
-int Terreno::decrementaQtdMateriaPrima(int qtd)     { return qtd_materia_prima-= qtd; }
 Maquina * Terreno::obtemMaquinaInstalada() const    { return pmaquina_instalada; }
+
+
+
 
 
 bool Terreno::instalaMaquina(Maquina *pmaquina) {
@@ -27,6 +29,7 @@ bool Terreno::instalaMaquina(Maquina *pmaquina) {
     pmaquina_instalada = pmaquina;
     return true;
 }
+
 
 int Terreno::removeMaquinaInstalada() {
     if (pmaquina_instalada == nullptr) { return -1; }

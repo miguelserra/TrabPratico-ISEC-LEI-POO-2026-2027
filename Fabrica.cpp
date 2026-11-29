@@ -16,8 +16,7 @@
 
 
 Fabrica::Fabrica(int numero_linhas, int numero_colunas)
-    : num_linhas(numero_linhas), num_colunas(numero_colunas), instante(0), num_maquinas(0), num_engenheiros(0)
-      , pposicoes( numero_linhas, vector<Terreno*>(numero_colunas, nullptr) ) {
+    : num_linhas(numero_linhas), num_colunas(numero_colunas), instante(0), num_maquinas(0), num_engenheiros(0) {
 
     if (numero_linhas < 1 || numero_linhas > Settings::fabrica_max_linhas) {
         throw invalid_argument("Construtor da classe Fabrica --> Número de linhas fora do intervalo de valores válidos");
@@ -83,7 +82,7 @@ Fabrica::Fabrica(const string&  nome_ficheiro_txt)
     num_linhas = numero_linhas_declaradas;
     num_colunas = numero_colunas_declaradas;
 
-    pposicoes = vector<vector<Terreno*>>(num_linhas, vector<Terreno*>(num_colunas, nullptr));
+
     vector<vector<char>> mapa = vector(num_linhas, vector(num_colunas, ' '));
 
     string linha_de_texto;
@@ -101,6 +100,7 @@ Fabrica::Fabrica(const string&  nome_ficheiro_txt)
 
         char simbolo_lido = 0;
         for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
+            simbolo_lido = linha_de_texto.at(nc);
             if (simbolo_lido!='.' && terrenos_tipo2numero.find(simbolo_lido) == terrenos_tipo2numero.end()) {
                 throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater invalido no mapa");
             }
@@ -132,6 +132,39 @@ Fabrica::~Fabrica() {
         }
     }
 }
+
+
+bool Fabrica::criaPosicoesFabrica(const vector<vector<char>> &mapa) {
+
+    pposicoes = vector<vector<Terreno*>>(num_linhas, vector<Terreno*>(num_colunas, nullptr));
+
+    int nl, nc;
+    for (nl = 0; nl < num_linhas; ++nl) {
+        for (nc = 0; nc < num_colunas; ++nc) {
+            if ( ( pposicoes[nl][nc] = criaTerreno(mapa[nl][nc]) ) == nullptr) {return false; };
+        }
+    }
+    return true;
+}
+
+
+Terreno* Fabrica::criaTerreno(char simbolo) {
+    switch (simbolo) {
+        case ' ':
+        case '.':
+            return new Solo();
+        case '#':
+            return new Cratera();
+        case '%':
+        case '$':
+        case '~':
+            return new Deposito(simbolo);
+        default:
+            return nullptr;
+    }
+}
+
+
 
 string Fabrica::avancaInstante() {
 
@@ -225,6 +258,8 @@ string Fabrica::obtemTerrenosString() const{
 string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
     return pposicoes[linha][coluna]->obtemInfoCompleta();
 }
+
+
 string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
 
     ostringstream output;
@@ -273,6 +308,8 @@ string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
 
     return output.str();
 }
+
+
 string Fabrica::resumoUltimoInstante() const {
     ostringstream output;
     output<<"Sou texto hardcoded na Fabrica"<<endl;
@@ -280,6 +317,8 @@ string Fabrica::resumoUltimoInstante() const {
     output<<"Ocorreu uma ocorrencia"<<endl;
     return output.str();
 }
+
+
 int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
     if (saldo_creditos - pmaquina->obtemCustoCompra() < 0)  { return 1; } //falta saldo
     if (!pposicoes[linha][coluna]->instalaMaquina(pmaquina)) { return 2; } //maquina ja existe
@@ -287,6 +326,8 @@ int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
     num_maquinas++;
     return 0;
 }
+
+
 bool Fabrica::vendeMaquina(int linha, int coluna) {
     int custo_de_compra = pposicoes[linha][coluna]->removeMaquinaInstalada();
     if (custo_de_compra < 0) { return false; }
@@ -294,6 +335,8 @@ bool Fabrica::vendeMaquina(int linha, int coluna) {
     num_maquinas--;
     return true;
 }
+
+
 bool Fabrica::rodaMaquina(char direcao, int linha, int coluna) {
 
     Maquina* pmaquina = pposicoes[linha][coluna]->obtemMaquinaInstalada();
@@ -305,53 +348,21 @@ bool Fabrica::rodaMaquina(char direcao, int linha, int coluna) {
     return true;
 }
 
-int Fabrica::obtemNumLinhas() const         { return num_linhas; }
-
-int Fabrica::obtemNumColunas() const        { return num_colunas; }
-
-int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
-
-
-
-int Fabrica::obtemInstante() const          { return instante; }
-
-
-int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
-
-
-int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
-
 
 char Fabrica::obtemTipoTerrenoPosicao(int linha, int coluna) {
     return pposicoes[linha][coluna]->obtemSimboloTerreno();
 }
 
 
-bool Fabrica::criaPosicoesFabrica(vector<vector<char>> mapa) {
-
-    int nl, nc;
-    for (nl = 0; nl < num_linhas; ++nl) {
-        for (nc = 0; nc < num_colunas; ++nc) {
-            if ( ( pposicoes[nl][nc] = criaTerreno(mapa[nl][nc]) ) == nullptr) {return false; };
-        }
-    }
-    return true;
-}
+int Fabrica::obtemNumLinhas() const         { return num_linhas; }
+int Fabrica::obtemNumColunas() const        { return num_colunas; }
+int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
+int Fabrica::obtemInstante() const          { return instante; }
+int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
+int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
 
 
-Terreno* Fabrica::criaTerreno(char simbolo) {
-    switch (simbolo) {
-        case ' ':
-        case '.':
-            return new Solo();
-        case '#':
-            return new Cratera();
-        case '%':
-        case '$':
-        case '~':
-            return new Deposito(simbolo);
-        default:
-            return nullptr;
-    }
-}
+
+
+
 

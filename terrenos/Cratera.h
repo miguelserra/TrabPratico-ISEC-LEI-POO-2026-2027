@@ -13,7 +13,7 @@ class Cratera : public Terreno{
 public:
     Cratera();
 
-    //string opera() override;
+    Item *extracaoMatPrima() override;
 
 private:
     static const char simbolo = '#';

@@ -13,7 +13,7 @@ class Solo : public Terreno{
 public:
     Solo();
 
-    //string opera() override;
+    Item *extracaoMatPrima() override;
 
 private:
     static const char simbolo = ' ';
