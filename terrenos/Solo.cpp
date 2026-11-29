@@ -8,5 +8,5 @@
 Solo::Solo()
     : Terreno(simbolo, tipo, aceita_maquinas) {}
 
-Item * Solo::extracaoMatPrima() { return nullptr };
+Item * Solo::extracaoMatPrima() { return nullptr; };
 
