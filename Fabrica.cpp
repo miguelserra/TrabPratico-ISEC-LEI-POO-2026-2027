@@ -33,27 +33,25 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     int nl, nc;
+    vector<vector<char>> mapa = vector(num_linhas, vector(num_colunas, ' '));
 
-    //PREENCHE POSICOES SEM TERRENO COM CRATERAS E DEPOSITOS
     for (auto it=terrenos_tipo2numero.begin(); it!=terrenos_tipo2numero.end(); ++it) {
         for (int i=0; i < it->second; ++i) {
             while (true) {
                 nl = Random::getRandom(num_linhas-1);
                 nc = Random::getRandom(num_colunas-1);
-                if (pposicoes[nl][nc] == nullptr) {
-                    pposicoes[nl][nc] = criaTerreno(it->first);
+                if (mapa[nl][nc] == ' ') {
+                    mapa[nl][nc] = it->first; //simbolo
                     break;
                 }
             }
         }
     }
 
-    //PREENCHE RESTANTES POSICOES COM SOLO
-    for (nl = 0; nl < num_linhas; ++nl) {
-        for (nc = 0; nc < num_colunas; ++nc) {
-            if (pposicoes[nl][nc] == nullptr) { pposicoes[nl][nc] = new Solo(); }
-        }
-    }
+    //CRIA AS POSIÇOES E DEVOLVE ERRO EM CASO DE FALHA -> ainda tem memory leak? questionar prof *****
+    if (!criaPosicoesFabrica(mapa)) {
+        throw invalid_argument("Construtor da classe Fabrica --> Falha ao criar a fabrica");
+    };
 
 }
 
@@ -62,7 +60,6 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
     : num_linhas(0), num_colunas(0), instante(0), num_maquinas(0), num_engenheiros(0) {
 
     ifstream fs;
-    //limpaPosicoes();
 
     int numero_linhas_declaradas;
     int numero_colunas_declaradas;
@@ -74,15 +71,20 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
 
     fs >> numero_linhas_declaradas;
     if (!fs || numero_linhas_declaradas < 1 || numero_linhas_declaradas > Settings::fabrica_max_linhas)
-        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o número de linhas declaradas é inválido");
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o numero de linhas declaradas e' invalido");
 
     fs >> numero_colunas_declaradas;
     if (!fs || numero_colunas_declaradas < 1 || numero_colunas_declaradas > Settings::fabrica_max_colunas)
-        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o número de colunas declaradas é inválido");
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o numero de colunas declaradas e' invalido");
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     num_linhas = numero_linhas_declaradas;
     num_colunas = numero_colunas_declaradas;
 
+    pposicoes = vector<vector<Terreno*>>(num_linhas, vector<Terreno*>(num_colunas, nullptr));
+    vector<vector<char>> mapa = vector(num_linhas, vector(num_colunas, ' '));
 
     string linha_de_texto;
     for (int nl=0; nl<numero_linhas_declaradas; ++nl) {
@@ -90,27 +92,35 @@ Fabrica::Fabrica(string nome_ficheiro_txt)
         fs >> linha_de_texto;
 
         if (!fs) {
-            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o mapa de fábrica tem menos linhas que as declaradas");
+            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica - o mapa de fabrica tem menos linhas que as declaradas");
         }
 
         if ((int)linha_de_texto.length() != numero_colunas_declaradas) {
-            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: número de colunas lidas diferente das declaradas");
+            throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: numero de colunas lidas diferente das declaradas");
         }
 
+        char simbolo_lido = 0;
         for (int nc=0; nc<numero_colunas_declaradas; ++nc) {
-            pposicoes[nl][nc] = criaTerreno(linha_de_texto.at(nc) );
-            if (pposicoes[nl][nc] == nullptr) {
-                throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater inválido no mapa");
+            if (simbolo_lido!='.' && terrenos_tipo2numero.find(simbolo_lido) == terrenos_tipo2numero.end()) {
+                throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: carater invalido no mapa");
             }
+            mapa[nl][nc] = linha_de_texto.at(nc);
         }
     }
 
     fs >> linha_de_texto;
     if (fs){
-        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fábrica tem mais linhas que as declaradas");
+        throw invalid_argument("Construtor da classe Fabrica --> Erro ao ler o ficheiro da fabrica: mapa de fabrica tem mais linhas que as declaradas");
     }
 
     fs.close();
+
+
+    //CRIA AS POSIÇOES E DEVOLVE ERRO EM CASO DE FALHA -> ainda tem memory leak? questionar prof *****
+    if (!criaPosicoesFabrica(mapa)) {
+        throw invalid_argument("Construtor da classe Fabrica --> Falha ao criar a fabrica");
+    };
+
 }
 
 
@@ -120,6 +130,33 @@ Fabrica::~Fabrica() {
         for (nc = 0; nc < num_colunas; ++nc) {
             delete pposicoes[nl][nc];
         }
+    }
+}
+
+bool Fabrica::criaPosicoesFabrica(vector<vector<char>> mapa) {
+
+    int nl, nc;
+    for (nl = 0; nl < num_linhas; ++nl) {
+        for (nc = 0; nc < num_colunas; ++nc) {
+            pposicoes[nl][nc] = criaTerreno(mapa[nl][nc]);
+        }
+    }
+
+}
+
+Terreno* Fabrica::criaTerreno(char simbolo) {
+    switch (simbolo) {
+        case ' ':
+        case '.':
+            return new Solo();
+        case '#':
+            return new Cratera();
+        case '%':
+        case '$':
+        case '~':
+            return new Deposito(simbolo);
+        default:
+            return nullptr;
     }
 }
 
@@ -318,19 +355,3 @@ string Fabrica::obtemLPosicao(int linha, int coluna, int n) {
     return output.str();
 }
 
-
-Terreno* Fabrica::criaTerreno(char simbolo) {
-    switch (simbolo) {
-        case ' ':
-        case '.':
-            return new Solo();
-        case '#':
-            return new Cratera();
-        case '%':
-        case '$':
-        case '~':
-            return new Deposito(simbolo);
-        default:
-            return nullptr;
-    }
-}

@@ -16,7 +16,6 @@ public:
 
     Maquina* obtemMaquinaInstalada() const;
     bool instalaMaquina(Maquina* pmaquina);
-
     int removeMaquinaInstalada();
 
     int decrementaQtdMateriaPrima(int qtd);
