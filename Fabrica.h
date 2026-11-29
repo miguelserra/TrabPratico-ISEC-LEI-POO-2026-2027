@@ -23,7 +23,7 @@ class Fabrica {
 public:
 
     Fabrica(int numero_linhas, int numero_colunas);
-    Fabrica(string nome_ficheiro_txt);
+    Fabrica(const string& nome_ficheiro_txt);
     ~Fabrica();
     //void limpaPosicoes();
 
