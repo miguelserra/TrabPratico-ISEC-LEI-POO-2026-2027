@@ -14,17 +14,20 @@ class Terreno {
 public:
     virtual ~Terreno();
 
-    Maquina* obtemMaquinaInstalada() const;
     bool instalaMaquina(Maquina* pmaquina);
-    int removeMaquinaInstalada();
+    int libertaMaquinaInstalada();
+    int liquidaMaquinaInstalada();
+    Maquina* obtemMaquinaInstalada() const;
 
     char obtemSimboloTerreno() const;
     string obtemInfoCompleta() const;
 
     virtual Item *extracaoMatPrima() = 0;
+    virtual Terreno* transforma() = 0;
 
 protected:
     Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_prima = 0);
+    void decrementaQtdMateriaPrima();
 
 private:
     char simbolo_terreno;

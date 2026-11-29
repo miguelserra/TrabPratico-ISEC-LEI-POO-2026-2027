@@ -14,6 +14,7 @@ public:
     Solo();
 
     Item *extracaoMatPrima() override;
+    Terreno* transforma() override;
 
 private:
     static const char simbolo = ' ';

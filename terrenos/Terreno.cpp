@@ -17,21 +17,20 @@ Terreno::~Terreno() {
 
 
 //METODOS
-char Terreno::obtemSimboloTerreno() const           { return simbolo_terreno; }
-Maquina * Terreno::obtemMaquinaInstalada() const    { return pmaquina_instalada; }
-
-
-
+void Terreno::decrementaQtdMateriaPrima()       { qtd_materia_prima--; }
+char Terreno::obtemSimboloTerreno() const       { return simbolo_terreno; }
+Maquina* Terreno::obtemMaquinaInstalada() const { return pmaquina_instalada; }
 
 
 bool Terreno::instalaMaquina(Maquina *pmaquina) {
-    if (!aceita_maquinas || pmaquina_instalada != nullptr) { return false; }
+    if ( !aceita_maquinas || pmaquina_instalada != nullptr ) { return false; }
+    if ( !pmaquina_instalada->defineMorada(*this) ) { return false; };
     pmaquina_instalada = pmaquina;
     return true;
 }
 
 
-int Terreno::removeMaquinaInstalada() {
+int Terreno::liquidaMaquinaInstalada() {
     if (pmaquina_instalada == nullptr) { return -1; }
 
     int custo_compra = pmaquina_instalada->obtemCustoCompra();

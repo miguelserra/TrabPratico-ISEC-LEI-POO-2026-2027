@@ -9,6 +9,7 @@
 #include <string>
 
 #include "../itens/Item.h"
+#include "../terrenos/Terreno.h"
 
 using namespace std;
 
@@ -17,6 +18,7 @@ class Maquina {
 public:
     virtual ~Maquina();
 
+    bool defineMorada(Terreno* pterreno);
     Item* obtemPtrPrimeiroItem();
     void removePtrPrimeiroItem();
     bool recebePItem(Item* pitem); //serve para a extraçao tb
@@ -50,6 +52,7 @@ private:
     int num_engenheiros;
     int periodo;
     int capacidade;
+    Terreno* pterreno_morada;
     string itens_validos;
     Item** plista_items;
     string descricao;

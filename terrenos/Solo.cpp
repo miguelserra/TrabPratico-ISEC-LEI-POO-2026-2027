@@ -5,8 +5,9 @@
 #include "Solo.h"
 
 
-Solo::Solo()
-    : Terreno(simbolo, tipo, aceita_maquinas) {}
+Solo::Solo() : Terreno(simbolo, tipo, aceita_maquinas) {}
 
-Item * Solo::extracaoMatPrima() { return nullptr; };
+Item * Solo::extracaoMatPrima() { return nullptr; }
+
+Terreno * Solo::transforma() { return nullptr; }
 

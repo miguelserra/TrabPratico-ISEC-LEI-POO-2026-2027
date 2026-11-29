@@ -55,6 +55,7 @@ private:
     int instante;
     int num_maquinas;
     int num_engenheiros;
+
     vector<vector<Terreno*>> pposicoes;
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;

@@ -13,8 +13,11 @@ Deposito::Deposito(char simbolo)
     : Terreno(  simbolo, simbolo2tipo.at(simbolo), aceita_maquinas,
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
-Item * Deposito::extracaoMatPrima() {
-    switch (obtemSimboloTerreno() ) {
+Item* Deposito::extracaoMatPrima() {
+
+    void decrementaQtdMateriaPrima();
+
+    switch( obtemSimboloTerreno() ) {
         case '%':
             return new MinerioFerro;
         case '$':
@@ -24,5 +27,12 @@ Item * Deposito::extracaoMatPrima() {
         default :
             return nullptr;
     }
+
 }
 
+Terreno* Deposito::transforma() {
+
+    Terreno* tmp = new Solo()
+
+    return ;
+}

@@ -165,7 +165,6 @@ Terreno* Fabrica::criaTerreno(char simbolo) {
 }
 
 
-
 string Fabrica::avancaInstante() {
 
     ostringstream output;
@@ -237,6 +236,21 @@ string Fabrica::avancaInstante() {
                 pmaqA->removePtrPrimeiroItem();
             }
 
+        }
+    }
+
+    //TERCEIRO: VERIFICA OS DEPOSITOS ESGOTADOS E CONVERTE-OS SE FOR O CASO
+    for (int nl=0; nl<num_linhas; ++nl) {
+        for (int nc=0; nc<num_colunas; ++nc) {
+            //maquina na posicao
+            Maquina* pmaqA = pposicoes[nl][nc]->obtemMaquinaInstalada();
+            if (pmaqA == nullptr) {
+                continue;
+            }
+            string ocorrencias = pmaqA->opera();
+            if (!ocorrencias.empty()) {
+                output << ocorrencias <<endl;
+            }
         }
     }
 
@@ -329,7 +343,7 @@ int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
 
 
 bool Fabrica::vendeMaquina(int linha, int coluna) {
-    int custo_de_compra = pposicoes[linha][coluna]->removeMaquinaInstalada();
+    int custo_de_compra = pposicoes[linha][coluna]->liquidaMaquinaInstalada();
     if (custo_de_compra < 0) { return false; }
     saldo_creditos += custo_de_compra / 2;
     num_maquinas--;

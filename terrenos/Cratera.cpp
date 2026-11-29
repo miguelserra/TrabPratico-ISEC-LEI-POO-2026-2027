@@ -4,7 +4,7 @@
 
 #include "Cratera.h"
 
-Cratera::Cratera()
-    : Terreno(simbolo, tipo, aceita_maquinas) {}
+Cratera::Cratera() : Terreno(simbolo, tipo, aceita_maquinas) {}
 
 Item * Cratera::extracaoMatPrima() { return nullptr; }
+Terreno* Cratera::transforma() { return nullptr; }

@@ -20,12 +20,21 @@ Maquina::~Maquina() {
     delete[] plista_items;
 }
 
+
+bool Maquina::defineMorada(Terreno* pterreno) {
+    if (pterreno == nullptr) { return false; }
+    pterreno_morada = pterreno;
+    return true;
+}
+
+
 Item* Maquina::obtemPtrPrimeiroItem() {
     if (num_itens == 0 || plista_items == nullptr) {
         return nullptr;
     }
     return plista_items[0];
 }
+
 
 void Maquina::removePtrPrimeiroItem() {
     if (num_itens == 0 || plista_items == nullptr) {
