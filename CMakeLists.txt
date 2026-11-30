@@ -56,8 +56,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         terrenos/Terreno.h
         terrenos/Solo.cpp
         terrenos/Solo.h
-        terrenos/Deposito.cpp
-        terrenos/Deposito.h
+        terrenos/DepositoGelo.cpp
+        terrenos/DepositoGelo.h
         terrenos/Cratera.cpp
         terrenos/Cratera.h
         itens/MinerioFerro.cpp
@@ -74,4 +74,10 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         itens/Agua.h
         itens/KitHabitat.cpp
         itens/KitHabitat.h
+        PosicaoFabrica.cpp
+        PosicaoFabrica.h
+        terrenos/DepositoFerro.cpp
+        terrenos/DepositoFerro.h
+        terrenos/DepositoSilicio.cpp
+        terrenos/DepositoSilicio.h
 )

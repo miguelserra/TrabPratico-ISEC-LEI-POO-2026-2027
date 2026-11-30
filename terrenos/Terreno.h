@@ -12,18 +12,16 @@ using namespace std;
 
 class Terreno {
 public:
-    virtual ~Terreno();
+    virtual ~Terreno() = default;
 
-    bool instalaMaquina(Maquina* pmaquina);
-    int libertaMaquinaInstalada();
-    int liquidaMaquinaInstalada();
-    Maquina* obtemMaquinaInstalada() const;
+    char obtemSimbolo() const;
+    char obtemQuantidadeMateriaPrima() const;
+    string obtemDesignacao() const;
+    string obtemInfo() const;
+    bool aceitaMaquinas() const;
 
-    char obtemSimboloTerreno() const;
-    string obtemInfoCompleta() const;
-
+    virtual bool estaEsgotado() const;
     virtual Item *extracaoMatPrima() = 0;
-    virtual Terreno* transforma() = 0;
 
 protected:
     Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_prima = 0);
@@ -31,10 +29,9 @@ protected:
 
 private:
     char simbolo_terreno;
-    string tipo_terreno;
+    string designacao;
     bool aceita_maquinas;
     int qtd_materia_prima;
-    Maquina* pmaquina_instalada;
 };
 
 

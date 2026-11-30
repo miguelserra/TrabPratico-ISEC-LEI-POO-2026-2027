@@ -11,9 +11,7 @@
 
 #include "terrenos/Terreno.h"
 #include "Settings.h"
-#include "terrenos/Cratera.h"
-#include "terrenos/Deposito.h"
-#include "terrenos/Solo.h"
+#include "PosicaoFabrica.h"
 
 
 using namespace std;
@@ -24,14 +22,12 @@ public:
 
     Fabrica(int numero_linhas, int numero_colunas);
     Fabrica(const string& nome_ficheiro_txt);
-    ~Fabrica();
-    //void limpaPosicoes();
-
 
     string avancaInstante();
-    string obtemTerrenosString() const;
+    string obtemMapaTerrenos() const;
+    string obtemMapaMaquinas() const;
+    string obtemMapaItens() const;
     string obtemInfoCompletaPosicao(int linha, int coluna);
-    string obtemLPosicao(int linha, int coluna, int n);
     string resumoUltimoInstante() const;
     int compraMaquina(Maquina* pmaquina, int linha, int coluna);
     bool vendeMaquina(int linha, int coluna);
@@ -42,12 +38,12 @@ public:
     int obtemInstante() const;
     int obtemNumMaquinas() const;
     int obtemNumEngenheiros() const;
-    char obtemTipoTerrenoPosicao(int linha, int coluna);
+    bool obtemTerrenoAceitaMaquinas(int linha, int coluna);
 
 
 private:
     bool criaPosicoesFabrica(const vector<vector<char>>& mapa);
-    Terreno* criaTerreno(char simbolo);
+    Terreno* criaTerrenoPorSimbolo(char simbolo);
 
 private:
     int num_linhas;
@@ -56,7 +52,7 @@ private:
     int num_maquinas;
     int num_engenheiros;
 
-    vector<vector<Terreno*>> pposicoes;
+    vector<vector<PosicaoFabrica>> posicoes;
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro

@@ -11,6 +11,7 @@ using namespace std;
 class Tradutor {
 public:
     Tradutor() = delete;
+    static string traduzCood2ABC(int linha, int coluna);
     static string traduzSimboloItem(char simbolo);
     static string traduzSimboloMaquina(char simbolo);
     static char traduzDirecaoTransportador(char dir);

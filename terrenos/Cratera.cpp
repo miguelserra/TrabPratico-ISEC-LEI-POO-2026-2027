@@ -7,4 +7,3 @@
 Cratera::Cratera() : Terreno(simbolo, tipo, aceita_maquinas) {}
 
 Item * Cratera::extracaoMatPrima() { return nullptr; }
-Terreno* Cratera::transforma() { return nullptr; }

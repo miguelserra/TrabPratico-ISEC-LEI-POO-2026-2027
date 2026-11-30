@@ -1,0 +1,30 @@
+//
+// Created by miguel on 28/11/2026.
+//
+
+#ifndef DEPOSITOGELO_H
+#define DEPOSITOGELO_H
+
+#include "Terreno.h"
+#include "../Settings.h"
+#include "../auxiliares/Random.h"
+
+class DepositoGelo : public Terreno{
+
+public:
+    DepositoGelo();
+    ~DepositoGelo() override = default;
+
+    Item *extracaoMatPrima() override;
+    bool estaEsgotado() const override;
+
+private:
+    inline static const string designacao = "Deposito H2O";
+    static const char simbolo = '~';
+    static const bool aceita_maquinas = true;
+    static const int qtd_MIN_materia_prima = Settings::deposito_quantidade_min;
+    static const int qtd_MAX_materia_prima = Settings::deposito_quantidade_max;
+};
+
+
+#endif //DEPOSITOGELO_H

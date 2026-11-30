@@ -44,7 +44,6 @@ protected:
 private:
     string argumentos;
     OutputComando resultado;
-    string posicao_str;
     int linha;
     int coluna;
 };

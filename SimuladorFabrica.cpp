@@ -150,7 +150,7 @@ string SimuladorFabrica::printInformacaoFabrica() {
 
     ecra.limpaBuffer(fabrica_div.l0,fabrica_div.c0,fabrica_div.l1,fabrica_div.c1);
 
-    istringstream iss_mapa_fabrica(pfabrica->obtemTerrenosString());
+    istringstream iss_mapa_fabrica(pfabrica->obtemMapaTerrenos());
     string linha_mapa_fabrica;
     for (int nl=fabrica_div.l0; nl<fabrica_div.l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);

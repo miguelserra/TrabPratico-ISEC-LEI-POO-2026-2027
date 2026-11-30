@@ -12,9 +12,8 @@ class Solo : public Terreno{
 
 public:
     Solo();
-
+    ~Solo() override = default;
     Item *extracaoMatPrima() override;
-    Terreno* transforma() override;
 
 private:
     static const char simbolo = ' ';

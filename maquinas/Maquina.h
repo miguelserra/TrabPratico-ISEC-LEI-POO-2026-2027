@@ -18,10 +18,9 @@ class Maquina {
 public:
     virtual ~Maquina();
 
-    bool defineMorada(Terreno* pterreno);
     Item* obtemPtrPrimeiroItem();
     void removePtrPrimeiroItem();
-    bool recebePItem(Item* pitem); //serve para a extraçao tb
+    bool recebePtrItem(Item* pitem); //serve para a extraçao tb
     string perdeItem();
     string listaItems() const;
     void defineDirecao(char dir);
@@ -32,8 +31,9 @@ public:
     int obtemPeriodoOperacao() const;
     int obtemCapacidade() const;
     int obtemNumItens() const;
-    char obtemSimboloMaquina() const;
-    string obtemDescricaoMaquina() const;
+    char obtemSimbolo() const;
+    string obtemDesignacao() const;
+    string obtemInfo() const;
 
     /*virtual bool aplicaMelhoria();*/
     virtual string opera() = 0;
@@ -45,6 +45,7 @@ protected:
 private:
     char direcao;
     char simbolo;
+    string designacao;
     int custo_compra;
     int custo_melhoria;
     int prob_perder_item;
@@ -52,10 +53,8 @@ private:
     int num_engenheiros;
     int periodo;
     int capacidade;
-    Terreno* pterreno_morada;
     string itens_validos;
     Item** plista_items;
-    string descricao;
     //Engenheiro** plista_engenheiros
 };
 

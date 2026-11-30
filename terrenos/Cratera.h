@@ -12,9 +12,8 @@ class Cratera : public Terreno{
 
 public:
     Cratera();
-
+    ~Cratera() override = default;
     Item *extracaoMatPrima() override;
-    Terreno* transforma() override;
 
 private:
     static const char simbolo = '#';

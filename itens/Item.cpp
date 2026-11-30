@@ -8,5 +8,5 @@
 
 Item::Item(char simbolo, int valor) : simbolo(simbolo), designacao(Tradutor::traduzSimboloItem(simbolo)), valor(valor){}
 
-char Item::obtemSimbolo() const { return simbolo; }
-string Item::obtemDesignacao() const { return designacao; }
+char Item::obtemSimbolo() const         { return simbolo; }
+string Item::obtemDesignacao() const    { return designacao; }

@@ -8,9 +8,15 @@
 
 Maquina::Maquina(char dir, char simbolo, int custo, int custo_melhoria, int prob_perda, int periodo_operacao,
                  int capacidade_itens, string itens_validos)
-        : direcao(dir), simbolo(simbolo), custo_compra(custo), custo_melhoria(custo_melhoria), prob_perder_item(prob_perda),
-            num_itens(0),num_engenheiros(0), periodo(periodo_operacao), capacidade(capacidade_itens),
-            itens_validos(itens_validos), plista_items(nullptr), descricao(Tradutor::traduzSimboloMaquina(simbolo)){}
+        : direcao(dir), simbolo(simbolo), designacao(Tradutor::traduzSimboloMaquina(simbolo)), custo_compra(custo)
+        , custo_melhoria(custo_melhoria) , prob_perder_item(prob_perda), num_itens(0),num_engenheiros(0)
+        , periodo(periodo_operacao), capacidade(capacidade_itens), itens_validos(itens_validos), plista_items(nullptr) { }
+
+string Maquina::obtemInfo() const {
+    ostringstream output;
+    output << "[" << simbolo << "] " << designacao << endl;
+    return output.str();
+}
 
 
 Maquina::~Maquina() {
@@ -18,13 +24,6 @@ Maquina::~Maquina() {
         delete plista_items[i];
     }
     delete[] plista_items;
-}
-
-
-bool Maquina::defineMorada(Terreno* pterreno) {
-    if (pterreno == nullptr) { return false; }
-    pterreno_morada = pterreno;
-    return true;
 }
 
 
@@ -56,7 +55,7 @@ void Maquina::removePtrPrimeiroItem() {
     }
 }
 
-bool Maquina::recebePItem(Item *pitem) {
+bool Maquina::recebePtrItem(Item *pitem) {
 
     if (num_itens == capacidade) { return false; }
 
@@ -100,14 +99,14 @@ string Maquina::listaItems() const {
     return output_str;
 }
 
-void Maquina::defineDirecao(char dir)           { direcao = dir;         }
-char Maquina::obtemDirecao() const              { return direcao;        }
-int Maquina::obtemCustoCompra() const           { return custo_compra;   }
-int Maquina::obtemCustoMelhoria() const         { return custo_melhoria; }
-int Maquina::obtemPeriodoOperacao() const       { return periodo;        }
-int Maquina::obtemCapacidade() const            { return capacidade;     }
-int Maquina::obtemNumItens() const              { return num_itens;      }
-char Maquina::obtemSimboloMaquina() const       { return simbolo;        }
-string Maquina::obtemDescricaoMaquina() const   { return descricao;    }
+void Maquina::defineDirecao(char dir)     { direcao = dir;         }
+char Maquina::obtemDirecao() const        { return direcao;        }
+int Maquina::obtemCustoCompra() const     { return custo_compra;   }
+int Maquina::obtemCustoMelhoria() const   { return custo_melhoria; }
+int Maquina::obtemPeriodoOperacao() const { return periodo;        }
+int Maquina::obtemCapacidade() const      { return capacidade;     }
+int Maquina::obtemNumItens() const        { return num_itens;      }
+char Maquina::obtemSimbolo() const        { return simbolo;        }
+string Maquina::obtemDesignacao() const   { return designacao;   }
 
 

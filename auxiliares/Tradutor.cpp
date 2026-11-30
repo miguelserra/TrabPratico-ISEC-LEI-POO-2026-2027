@@ -4,6 +4,15 @@
 
 #include "Tradutor.h"
 
+#include <sstream>
+
+string Tradutor::traduzCood2ABC(int linha, int coluna) {
+    ostringstream output;
+    output << (char)('a'+linha);
+    output << (char)('a'+coluna);
+    return output.str();
+}
+
 string Tradutor::traduzSimboloItem(const char simbolo) {
     if (simbolo == 'f') { return "Minerio de ferro"; }
     if (simbolo == 's') { return "Silicio bruto"; }
