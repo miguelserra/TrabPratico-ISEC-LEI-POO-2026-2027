@@ -14,7 +14,9 @@
 #include "auxiliares/Random.h"
 #include "auxiliares/Tradutor.h"
 #include "terrenos/Cratera.h"
+#include "terrenos/DepositoFerro.h"
 #include "terrenos/DepositoGelo.h"
+#include "terrenos/DepositoSilicio.h"
 #include "terrenos/Solo.h"
 
 
@@ -152,7 +154,9 @@ Terreno* Fabrica::criaTerrenoPorSimbolo(char simbolo) {
         case '#':
             return new Cratera();
         case '%':
+            return new DepositoFerro();
         case '$':
+            return new DepositoSilicio();
         case '~':
             return new DepositoGelo();
         default:
@@ -281,7 +285,9 @@ string Fabrica::obtemMapaItens() const{
     ostringstream output;
     for (int l=0; l<num_linhas; ++l) {
         for (int c=0; c<num_colunas; ++c){
-            Item* pitem = posicoes[l][c].obtemPtrMaquina()->obtemPtrPrimeiroItem();
+            Maquina* pmaquina = posicoes[l][c].obtemPtrMaquina();
+            if (pmaquina == nullptr) { continue; }
+            Item* pitem = pmaquina->obtemPtrPrimeiroItem();
             output << (pitem == nullptr ? '?' : pitem->obtemSimbolo());
         }
         output << endl;
@@ -291,9 +297,22 @@ string Fabrica::obtemMapaItens() const{
 
 
 string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
+
+    Terreno* pterreno = posicoes[linha][coluna].obtemPtrTerreno();
+    Maquina* pmaquina = posicoes[linha][coluna].obtemPtrMaquina();
+
+    if (pterreno == nullptr ) {
+        return "N/A";
+    }
+
     string info_terreno = posicoes[linha][coluna].obtemPtrTerreno()->obtemInfo();
+
+    if (pmaquina == nullptr) {
+        return info_terreno;
+    }
+
     string info_maquina = posicoes[linha][coluna].obtemPtrMaquina()->obtemInfo();
-    return info_maquina + info_maquina;
+    return info_terreno + info_maquina;
 }
 
 
@@ -327,8 +346,7 @@ bool Fabrica::vendeMaquina(int linha, int coluna) {
     int custo_de_compra = pmaquina->obtemCustoCompra();
     if (custo_de_compra < 0) { return false; }
 
-    delete pmaquina;
-    pmaquina = nullptr;
+    posicoes[linha][coluna].removeMaquina();
     saldo_creditos += custo_de_compra / 2;
     num_maquinas--;
     return true;

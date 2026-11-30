@@ -16,6 +16,7 @@ public:
     Maquina* obtemPtrMaquina() const;
     bool atribuiTerreno(Terreno* pterr);
     bool atribuiMaquina(Maquina* pmaq);
+    bool removeMaquina();
 
 
 private:

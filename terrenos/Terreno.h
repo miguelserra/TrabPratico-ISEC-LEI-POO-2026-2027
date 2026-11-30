@@ -15,7 +15,7 @@ public:
     virtual ~Terreno() = default;
 
     char obtemSimbolo() const;
-    char obtemQuantidadeMateriaPrima() const;
+    int obtemQuantidadeMateriaPrima() const;
     string obtemDesignacao() const;
     string obtemInfo() const;
     bool aceitaMaquinas() const;

@@ -12,7 +12,7 @@ DepositoGelo::DepositoGelo()
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
 Item* DepositoGelo::extracaoMatPrima() {
-    void decrementaQtdMateriaPrima();
+    decrementaQtdMateriaPrima();
     return new Gelo;
 }
 

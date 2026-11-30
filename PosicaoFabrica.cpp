@@ -27,3 +27,8 @@ bool PosicaoFabrica::atribuiMaquina(Maquina* pmaq) {
     return true;
 }
 
+bool PosicaoFabrica::removeMaquina() {
+    delete pmaquina;
+    pmaquina = nullptr;
+}
+

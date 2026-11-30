@@ -12,7 +12,7 @@ DepositoSilicio::DepositoSilicio()
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
 Item* DepositoSilicio::extracaoMatPrima() {
-    void decrementaQtdMateriaPrima();
+    decrementaQtdMateriaPrima();
     return new SilicioBruto;
 }
 

@@ -19,8 +19,8 @@ public:
     bool estaEsgotado() const override;
 
 private:
-    inline static const string designacao = "Deposito Fe";
-    static const char simbolo = '%';
+    inline static const string designacao = "Deposito Si";
+    static const char simbolo = '$';
     static const bool aceita_maquinas = true;
     static const int qtd_MIN_materia_prima = Settings::deposito_quantidade_min;
     static const int qtd_MAX_materia_prima = Settings::deposito_quantidade_max;
