@@ -80,4 +80,6 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         terrenos/DepositoFerro.h
         terrenos/DepositoSilicio.cpp
         terrenos/DepositoSilicio.h
+        engenheiros/Engenheiro.cpp
+        engenheiros/Engenheiro.h
 )

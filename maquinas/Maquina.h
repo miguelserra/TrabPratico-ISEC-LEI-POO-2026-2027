@@ -3,13 +3,13 @@
 //
 
 #ifndef MAQUINA_H
-
 #define MAQUINA_H
 
 #include <string>
-
+#include <map>
 #include "../itens/Item.h"
-#include "../terrenos/Terreno.h"
+//Forward Declaration
+class Fabrica; //Usei o chatGPT aqui - tava a ter circularidade de declarações
 
 using namespace std;
 
@@ -23,12 +23,15 @@ public:
     bool recebePtrItem(Item* pitem); //serve para a extraçao tb
     string perdeItem();
     string listaItems() const;
+
+    pair<int, int> obtemCoordPosFabrica() const;
     void defineDirecao(char dir);
     char obtemDirecao() const;
     bool alocaEngenheiro();
     int obtemCustoCompra() const;
     int obtemCustoMelhoria() const;
-    int obtemPeriodoOperacao() const;
+
+    bool estaProntaParaProduzirItem();
     int obtemCapacidade() const;
     int obtemNumItens() const;
     char obtemSimbolo() const;
@@ -36,11 +39,17 @@ public:
     string obtemInfo() const;
 
     /*virtual bool aplicaMelhoria();*/
-    virtual string opera() = 0;
+    virtual string opera(Fabrica& fabrica_ref);
+
 
 protected:
-    Maquina(char dir, char simbolo, int custo, int custo_melhoria, int prob_perda,
-                int periodo_operacao, int capacidade_itens, string itens_validos);
+    Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
+             int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos );
+
+
+private:
+    Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
+
 
 private:
     char direcao;
@@ -51,10 +60,13 @@ private:
     int prob_perder_item;
     int num_itens;
     int num_engenheiros;
-    int periodo;
+    int periodo_operacao;
+    int ticks_ate_novo_item;
     int capacidade;
     string itens_validos;
     Item** plista_items;
+
+    map<char, pair<int, int>> coor_posicoes_vizinhas;
     //Engenheiro** plista_engenheiros
 };
 

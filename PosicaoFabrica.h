@@ -5,8 +5,9 @@
 #ifndef POSICAOFABRICA_H
 #define POSICAOFABRICA_H
 
-#include "maquinas/Maquina.h"
-#include "terrenos/Terreno.h"
+//Forward Declaration
+class Terreno; //Usei o chatGPT aqui - tava a ter circularidade de declarações
+class Maquina;
 
 class PosicaoFabrica {
 public:
@@ -16,11 +17,10 @@ public:
     Maquina* obtemPtrMaquina() const;
     bool atribuiTerreno(Terreno* pterr);
     bool atribuiMaquina(Maquina* pmaq);
-    bool removeMaquina();
 
+    void removeMaquina();
 
 private:
-    string coordABC;
     Terreno* pterreno;
     Maquina* pmaquina;
 };

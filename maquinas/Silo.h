@@ -11,9 +11,9 @@
 class Silo : public Maquina{
 
 public:
-    Silo(char direcao);
+    Silo(int linha, int coluna, char direcao);
 
-    string opera() override;
+    string opera(Fabrica &fabrica_ref) override;
 
 private:
     static const char simbolo = 'S';

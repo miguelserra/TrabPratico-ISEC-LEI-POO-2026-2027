@@ -3,14 +3,87 @@
 //
 
 #include "Maquina.h"
+#include "../Fabrica.h"
 #include "../auxiliares/Random.h"
 #include "../auxiliares/Tradutor.h"
 
-Maquina::Maquina(char dir, char simbolo, int custo, int custo_melhoria, int prob_perda, int periodo_operacao,
-                 int capacidade_itens, string itens_validos)
-        : direcao(dir), simbolo(simbolo), designacao(Tradutor::traduzSimboloMaquina(simbolo)), custo_compra(custo)
-        , custo_melhoria(custo_melhoria) , prob_perder_item(prob_perda), num_itens(0),num_engenheiros(0)
-        , periodo(periodo_operacao), capacidade(capacidade_itens), itens_validos(itens_validos), plista_items(nullptr) { }
+Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
+                 int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos)
+        : direcao(dir), simbolo(simbolo), designacao(Tradutor::traduzSimboloMaquina(simbolo))
+        , custo_compra(custo), custo_melhoria(custo_melhoria) , prob_perder_item(prob_perda), num_itens(0)
+        , num_engenheiros(0), periodo_operacao(periodo_opera), ticks_ate_novo_item(periodo_opera)
+        , capacidade(capacidade_itens), itens_validos(itens_validos), plista_items(nullptr) {
+
+    coor_posicoes_vizinhas = {
+                                    {'0', {linha, coluna} },
+                                    {'c', {linha-1, coluna} },
+                                    {'b', {linha+1, coluna} },
+                                    {'e', {linha, coluna-1} },
+                                    {'d', {linha, coluna+1} },
+                                };
+}
+
+
+bool Maquina::estaProntaParaProduzirItem() {
+
+    ticks_ate_novo_item--;
+
+    if (ticks_ate_novo_item > 0) { return false; }
+    ticks_ate_novo_item = periodo_operacao;
+
+    if (num_itens == capacidade) { return false; }
+
+    return true;
+}
+
+string Maquina::opera(Fabrica& fabrica_ref) {
+
+    //aqui processo todas as funcoes comuns a todas as maquinas, metodo invocado nas classes derivadas
+
+    ostringstream output;
+    auto [pos_linha, pos_coluna] = obtemCoordPosFabrica();
+    string coordABC = Tradutor::traduzCood2ABC(pos_linha, pos_coluna);
+
+    //PERDE ITEM? ------------------------------------------------------------------------------------------------------
+    string designacaoItemPerdido = perdeItem();
+    if (!designacaoItemPerdido.empty()){
+        output << "Maquina em " << coordABC << ": perdeu item " << designacaoItemPerdido << endl;
+    }
+
+    //TRANSFERE ITEM ---------------------------------------------------------------------------------------------------
+    Maquina* pvizinha = obtemPtrMaquinaVizinha(fabrica_ref);
+
+    if (pvizinha == nullptr) {
+        //output << "Maquina em " << coordABC << ": sem vizinha na posicao de saida para entregar item" << endl;
+        //return output.str();
+        return "";
+    }
+
+    if (!pvizinha->recebePtrItem(plista_items[0])) {
+        output << "Maquina em " << coordABC << ": vizinha rejeitou receber ";
+        output << plista_items[0]->obtemDesignacao() << endl;
+        return output.str();
+    }
+
+    //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
+    this->removePtrPrimeiroItem(); //remove da sua lista
+    output << "Maquina em " << coordABC << ": entregou " << plista_items[0]->obtemDesignacao();
+    output << " a vizinha" << endl;
+
+    return output.str();//----fim
+}
+
+
+Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {
+
+    auto [l2,c2] = coor_posicoes_vizinhas.at(direcao);
+    if (l2 < 0 || l2 >= fabrica_ref.obtemNumLinhas()|| c2 < 0 || c2 >= fabrica_ref.obtemNumColunas()){
+        return nullptr; //posicao invalida
+    }
+
+    return fabrica_ref.obtemPosicao(l2,c2).obtemPtrMaquina();
+
+}
 
 string Maquina::obtemInfo() const {
     ostringstream output;
@@ -55,6 +128,7 @@ void Maquina::removePtrPrimeiroItem() {
     }
 }
 
+
 bool Maquina::recebePtrItem(Item *pitem) {
 
     if (num_itens == capacidade) { return false; }
@@ -72,6 +146,7 @@ bool Maquina::recebePtrItem(Item *pitem) {
     for (int i=0; i < num_itens; ++i) { //se num_itens=0 nem entra
         tmp[i] = plista_items[i];
     }
+
     tmp[num_itens] = pitem;
     delete[] plista_items;
     plista_items = tmp;
@@ -85,10 +160,10 @@ string Maquina::perdeItem() {
         return "";
     }
     Item* pitem = plista_items[0];
-    string designacao = pitem->obtemDesignacao();
+    string designacao_item = pitem->obtemDesignacao();
     removePtrPrimeiroItem();
     delete pitem;
-    return designacao;
+    return designacao_item;
 }
 
 string Maquina::listaItems() const {
@@ -99,14 +174,18 @@ string Maquina::listaItems() const {
     return output_str;
 }
 
-void Maquina::defineDirecao(char dir)     { direcao = dir;         }
-char Maquina::obtemDirecao() const        { return direcao;        }
-int Maquina::obtemCustoCompra() const     { return custo_compra;   }
-int Maquina::obtemCustoMelhoria() const   { return custo_melhoria; }
-int Maquina::obtemPeriodoOperacao() const { return periodo;        }
-int Maquina::obtemCapacidade() const      { return capacidade;     }
-int Maquina::obtemNumItens() const        { return num_itens;      }
-char Maquina::obtemSimbolo() const        { return simbolo;        }
-string Maquina::obtemDesignacao() const   { return designacao;   }
+
+pair<int, int> Maquina::obtemCoordPosFabrica() const {
+    return coor_posicoes_vizinhas.at('0');
+}
+
+char Maquina::obtemDirecao() const          { return direcao;               }
+void Maquina::defineDirecao(char dir)       { direcao = dir;                }
+int Maquina::obtemCustoCompra() const       { return custo_compra;          }
+int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
+int Maquina::obtemCapacidade() const        { return capacidade;            }
+int Maquina::obtemNumItens() const          { return num_itens;             }
+char Maquina::obtemSimbolo() const          { return simbolo;               }
+string Maquina::obtemDesignacao() const     { return designacao;          }
 
 

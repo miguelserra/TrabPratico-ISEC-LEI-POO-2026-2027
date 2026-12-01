@@ -12,9 +12,9 @@
 class Transportador : public Maquina{
 
 public:
-    Transportador(char direcao);
+    Transportador(int linha, int coluna, char direcao);
 
-    string opera() override;
+    string opera(Fabrica &fabrica_ref) override;
 
 private:
     char simbolo;

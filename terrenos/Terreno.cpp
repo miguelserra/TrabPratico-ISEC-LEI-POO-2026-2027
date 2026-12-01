@@ -14,7 +14,7 @@ Terreno::Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_pr
 char Terreno::obtemSimbolo() const                  { return simbolo_terreno; }
 string Terreno::obtemDesignacao() const             { return designacao; }
 bool Terreno::aceitaMaquinas() const                { return aceita_maquinas; }
-int Terreno::obtemQuantidadeMateriaPrima() const   { return qtd_materia_prima; }
+int Terreno::obtemQuantidadeMateriaPrima() const    { return qtd_materia_prima; }
 bool Terreno::estaEsgotado() const                  { return false; }
 
 void Terreno::decrementaQtdMateriaPrima() {

@@ -3,6 +3,8 @@
 //
 
 #include "PosicaoFabrica.h"
+#include "maquinas/Maquina.h"
+#include "terrenos/Terreno.h"
 
 PosicaoFabrica::PosicaoFabrica() : pterreno(nullptr), pmaquina(nullptr) {}
 
@@ -27,7 +29,7 @@ bool PosicaoFabrica::atribuiMaquina(Maquina* pmaq) {
     return true;
 }
 
-bool PosicaoFabrica::removeMaquina() {
+void PosicaoFabrica::removeMaquina() {
     delete pmaquina;
     pmaquina = nullptr;
 }

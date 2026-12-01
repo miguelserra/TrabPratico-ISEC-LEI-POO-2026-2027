@@ -180,65 +180,14 @@ string Fabrica::avancaInstante() {
             if (pmaqA == nullptr) {
                 continue;
             }
-            string ocorrencias = pmaqA->opera();
+            string ocorrencias = pmaqA->opera(*this);
             if (!ocorrencias.empty()) {
                 output << ocorrencias <<endl;
             }
         }
     }
 
-    //SEGUNDO: AS MAQUINAS FAZEM TROCAS COM VIZINHAS
-    for (int l=0; l<num_linhas; ++l) {
-        for (int c=0; c<num_colunas; ++c) {
-            //maquina na posicao
-            Maquina* pmaqA = posicoes[l][c].obtemPtrMaquina();
-            if (pmaqA == nullptr) {
-                continue;
-            }
-
-            int nlB=-1;
-            int ncB=-1;
-            switch(pmaqA->obtemDirecao()) {
-                case 'c':
-                    nlB = l-1;
-                    ncB = c;
-                    break;
-                case 'b':
-                    nlB = l+1;
-                    ncB = c;
-                    break;
-                case 'e':
-                    nlB = l;
-                    ncB = c-1;
-                    break;
-                case 'd':
-                    nlB = l;
-                    ncB = c+1;
-                    break;
-                default:
-                    break;
-            }
-
-            if (nlB < 0 || nlB >= num_linhas || ncB < 0 || ncB >= num_colunas){
-                continue;
-            }
-
-            Maquina* pmaqB = posicoes[nlB][ncB].obtemPtrMaquina();
-            if (pmaqB == nullptr) {
-                continue;
-            }
-
-            Item* pitem = pmaqA->obtemPtrPrimeiroItem();
-            if (pitem == nullptr){ continue; }
-
-            if (pmaqB->recebePtrItem(pitem)) {
-                pmaqA->removePtrPrimeiroItem();
-            }
-
-        }
-    }
-
-    //TERCEIRO: VERIFICA OS DEPOSITOS ESGOTADOS E CONVERTE-OS SE FOR O CASO
+    //TERCEIRO: VERIFICA OS DEPOSITOS ESGOTADOS E CONVERTEM-SE SE FOR O CASO
     for (int l=0; l<num_linhas; ++l) {
         for (int c=0; c<num_colunas; ++c) {
             Terreno* pterreno = posicoes[l][c].obtemPtrTerreno();
@@ -257,6 +206,7 @@ string Fabrica::avancaInstante() {
     return output.str();
 }
 
+
 string Fabrica::obtemMapaTerrenos() const{
     ostringstream output;
     for (int l=0; l<num_linhas; ++l) {
@@ -268,6 +218,7 @@ string Fabrica::obtemMapaTerrenos() const{
     }
     return output.str();
 }
+
 
 string Fabrica::obtemMapaMaquinas() const{
     ostringstream output;
@@ -294,7 +245,6 @@ string Fabrica::obtemMapaItens() const{
     }
     return output.str();
 }
-
 
 string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
 
@@ -325,7 +275,10 @@ string Fabrica::resumoUltimoInstante() const {
 }
 
 
-int Fabrica::compraMaquina(Maquina *pmaquina, int linha, int coluna) {
+int Fabrica::compraMaquina(Maquina *pmaquina) {
+
+    auto[linha, coluna] = pmaquina->obtemCoordPosFabrica();
+
     if ( saldo_creditos < pmaquina->obtemCustoCompra() )                { return 1; } //falta saldo
     if ( posicoes[linha][coluna].obtemPtrMaquina() != nullptr )         { return 2; } //maquina ja existe
     if ( !posicoes[linha][coluna].obtemPtrTerreno()->aceitaMaquinas() ) { return 3; } //terreno invalido
@@ -367,7 +320,7 @@ bool Fabrica::obtemTerrenoAceitaMaquinas(int linha, int coluna) {
     return posicoes[linha][coluna].obtemPtrTerreno()->aceitaMaquinas();
 }
 
-
+PosicaoFabrica& Fabrica::obtemPosicao(int linha, int coluna) { return posicoes[linha][coluna];}
 int Fabrica::obtemNumLinhas() const         { return num_linhas; }
 int Fabrica::obtemNumColunas() const        { return num_colunas; }
 int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }

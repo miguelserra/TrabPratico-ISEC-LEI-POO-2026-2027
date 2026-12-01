@@ -5,10 +5,10 @@
 #include "Oficina.h"
 
 
-Oficina::Oficina(char direcao)
-    : Maquina(direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
+Oficina::Oficina(int linha, int coluna, char direcao)
+    : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
-string Oficina::opera() {
+string Oficina::opera(Fabrica &fabrica_ref) {
     //tenta entrega
     return "";
 }

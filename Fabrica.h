@@ -27,9 +27,10 @@ public:
     string obtemMapaTerrenos() const;
     string obtemMapaMaquinas() const;
     string obtemMapaItens() const;
+    PosicaoFabrica& obtemPosicao(int linha, int coluna);
     string obtemInfoCompletaPosicao(int linha, int coluna);
     string resumoUltimoInstante() const;
-    int compraMaquina(Maquina* pmaquina, int linha, int coluna);
+    int compraMaquina(Maquina* pmaquina);
     bool vendeMaquina(int linha, int coluna);
     bool rodaMaquina(char direcao, int linha, int coluna);
     int obtemNumLinhas() const;
@@ -40,19 +41,20 @@ public:
     int obtemNumEngenheiros() const;
     bool obtemTerrenoAceitaMaquinas(int linha, int coluna);
 
-
 private:
     bool criaPosicoesFabrica(const vector<vector<char>>& mapa);
     Terreno* criaTerrenoPorSimbolo(char simbolo);
 
 private:
+    vector<vector<PosicaoFabrica>> posicoes;
     int num_linhas;
     int num_colunas;
     int instante;
     int num_maquinas;
     int num_engenheiros;
 
-    vector<vector<PosicaoFabrica>> posicoes;
+    vector<string> lista_itens_exportados;
+
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro

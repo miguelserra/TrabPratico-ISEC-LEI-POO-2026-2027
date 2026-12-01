@@ -13,9 +13,9 @@
 class Refinaria : public Maquina{
 
 public:
-    Refinaria(char direcao);
+    Refinaria(int linha, int coluna, char direcao);
 
-    string opera() override;
+    string opera(Fabrica &fabrica_ref) override;
 
 private:
     static const char simbolo = 'R';

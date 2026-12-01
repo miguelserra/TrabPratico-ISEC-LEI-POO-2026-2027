@@ -53,30 +53,32 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
 
     Maquina* pmaquina = nullptr;
 
+    int l = obtemLinhaInput();
+    int c = obtemColunaInput();
     //usei string para contemplar input multi caracter
     string nome_da_maquina;
     if (tipo == "s") {
-        pmaquina = new Silo(dir[0]);
+        pmaquina = new Silo(l, c, dir[0]);
         nome_da_maquina = "Silo";
     }
     else if (tipo == "p") {
-        pmaquina = new Perfuradora(dir[0]);
+        pmaquina = new Perfuradora(l, c, dir[0]);
         nome_da_maquina = "Perforadora";
     }
     else if (tipo == "r") {
-        pmaquina = new Refinaria(dir[0]);
+        pmaquina = new Refinaria(l, c, dir[0]);
         nome_da_maquina = "Refinaria";
     }
     else if (tipo == "o") {
-        pmaquina = new Oficina(dir[0]);
+        pmaquina = new Oficina(l, c, dir[0]);
         nome_da_maquina = "Oficina";
     }
     else if (tipo == "t") {
-        pmaquina = new Transportador(dir[0]);
+        pmaquina = new Transportador(l, c, dir[0]);
         nome_da_maquina = "Transportador";
     }
     else if (tipo == "l") {
-        pmaquina = new Lancador(dir[0]);
+        pmaquina = new Lancador(l, c, dir[0]);
         nome_da_maquina = "Lancador";
     }
     else {
@@ -84,7 +86,7 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
         return obtemOutput();
     }
 
-    res = pfab_ref->compraMaquina(pmaquina, obtemLinhaInput(), obtemColunaInput());
+    res = pfab_ref->compraMaquina(pmaquina);
     if (res != 0) {
         if (res == 1) { escreveOutput(false,"[FALHA] Saldo insuficiente para adquirir maquina"); }
         if (res == 2) { escreveOutput(false,"[FALHA] Ja existe uma Maquina na posicao indicada"); }

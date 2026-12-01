@@ -11,9 +11,9 @@
 class Lancador : public Maquina{
 
 public:
-    Lancador(char direcao);
+    Lancador(int linha, int coluna, char direcao);
 
-    string opera() override;
+    string opera(Fabrica &fabrica_ref) override;
 
     static char obtemSimbolo(char dir);
 

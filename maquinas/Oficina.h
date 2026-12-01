@@ -11,9 +11,9 @@
 class Oficina : public Maquina{
 
 public:
-    Oficina(char direcao);
+    Oficina(int linha, int coluna, char direcao);
 
-    string opera() override;
+    string opera(Fabrica &fabrica_ref) override;
 
 private:
     static const char simbolo = 'O';
