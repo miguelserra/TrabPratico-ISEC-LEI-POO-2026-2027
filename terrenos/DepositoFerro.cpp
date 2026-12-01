@@ -11,8 +11,9 @@ DepositoFerro::DepositoFerro()
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
 Item* DepositoFerro::extracaoMatPrima() {
+    Item* pitem = new MinerioFerro;
     decrementaQtdMateriaPrima();
-    return new MinerioFerro;
+    return pitem;
 }
 
 bool DepositoFerro::estaEsgotado() const {

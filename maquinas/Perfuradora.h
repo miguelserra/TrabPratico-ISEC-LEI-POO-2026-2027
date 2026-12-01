@@ -15,6 +15,7 @@ public:
 
     string opera(Fabrica &fabrica_ref) override;
 
+
 private:
     static const char simbolo = 'P';
     static const int custo = Settings::perfuradora_custo;

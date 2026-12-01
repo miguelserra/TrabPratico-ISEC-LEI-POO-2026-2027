@@ -11,9 +11,11 @@ DepositoSilicio::DepositoSilicio()
     : Terreno(  simbolo, designacao, aceita_maquinas,
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
+
 Item* DepositoSilicio::extracaoMatPrima() {
+    Item* pitem = new SilicioBruto;
     decrementaQtdMateriaPrima();
-    return new SilicioBruto;
+    return pitem;
 }
 
 bool DepositoSilicio::estaEsgotado() const {

@@ -12,8 +12,9 @@ DepositoGelo::DepositoGelo()
                 Random::getRandom(qtd_MIN_materia_prima, qtd_MAX_materia_prima)) {}
 
 Item* DepositoGelo::extracaoMatPrima() {
+    Item* pitem = new Gelo;
     decrementaQtdMateriaPrima();
-    return new Gelo;
+    return pitem;
 }
 
 bool DepositoGelo::estaEsgotado() const {

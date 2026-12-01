@@ -46,10 +46,11 @@ protected:
     Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
              int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos );
 
+    void adicionaPtrItem(Item *pitem);
+
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
-
 
 private:
     char direcao;

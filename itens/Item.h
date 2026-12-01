@@ -16,6 +16,8 @@ public:
 
     char obtemSimbolo() const;
     string obtemDesignacao() const;
+    int obtemInstanteUltimaMovimentacao() const;
+    void guardInstanteUltimaMovimentacao(int instante);
 
 protected:
     Item(char simbolo, int valor);
@@ -24,6 +26,7 @@ private:
     char simbolo;
     string designacao;
     int valor;
+    int instante_ultima_movimentacao;
 };
 
 

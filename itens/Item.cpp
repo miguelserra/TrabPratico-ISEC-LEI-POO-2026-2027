@@ -6,7 +6,13 @@
 #include "../auxiliares/Tradutor.h"
 
 
-Item::Item(char simbolo, int valor) : simbolo(simbolo), designacao(Tradutor::traduzSimboloItem(simbolo)), valor(valor){}
+Item::Item(char simbolo, int valor)
+    : simbolo(simbolo), designacao(Tradutor::traduzSimboloItem(simbolo)), valor(valor), instante_ultima_movimentacao(0){}
 
-char Item::obtemSimbolo() const         { return simbolo; }
-string Item::obtemDesignacao() const    { return designacao; }
+void Item::guardInstanteUltimaMovimentacao(int instante) {
+    instante_ultima_movimentacao = instante;
+}
+
+char Item::obtemSimbolo() const                     { return simbolo; }
+string Item::obtemDesignacao() const                { return designacao; }
+int Item::obtemInstanteUltimaMovimentacao() const   { return instante_ultima_movimentacao; }

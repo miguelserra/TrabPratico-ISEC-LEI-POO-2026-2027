@@ -33,16 +33,10 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
     Item* pitem = pterr->extracaoMatPrima();
     if ( pitem == nullptr ) { return output.str(); }
 
-    //procura guardar item na lista
-    if ( !recebePtrItem(pitem) ) {
-        delete pitem;
-        //deposito foi decrementado na extracao --> é valido?? validou-se que tem capacidade de receber, em cima...
-        output << "Perfuradora na posicao " << coordABC << ": [ERRO] problema a guardar item de materia prima" << endl;
-        return output.str();
-    }
-
-    //tudo com sucesso
+    //guardar item na lista
+    Maquina::adicionaPtrItem(pitem);
     output << "Perfuradora na posicao " << coordABC << ": extraiu " << pitem->obtemDesignacao() <<endl;
     return output.str();
 }
+
 

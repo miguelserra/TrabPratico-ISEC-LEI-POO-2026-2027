@@ -61,7 +61,7 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
 
 
 Fabrica::Fabrica(const string&  nome_ficheiro_txt)
-    : num_linhas(0), num_colunas(0), instante(0), num_maquinas(0), num_engenheiros(0) {
+    : num_linhas(0), num_colunas(0), instante(1), num_maquinas(0), num_engenheiros(0) {
 
     ifstream fs;
 
@@ -203,6 +203,7 @@ string Fabrica::avancaInstante() {
         }
     }
 
+    instante++;
     return output.str();
 }
 
@@ -237,7 +238,10 @@ string Fabrica::obtemMapaItens() const{
     for (int l=0; l<num_linhas; ++l) {
         for (int c=0; c<num_colunas; ++c){
             Maquina* pmaquina = posicoes[l][c].obtemPtrMaquina();
-            if (pmaquina == nullptr) { continue; }
+            if (pmaquina == nullptr) {
+                output << ' ';
+                continue;
+            }
             Item* pitem = pmaquina->obtemPtrPrimeiroItem();
             output << (pitem == nullptr ? '?' : pitem->obtemSimbolo());
         }

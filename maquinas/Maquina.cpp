@@ -51,19 +51,29 @@ string Maquina::opera(Fabrica& fabrica_ref) {
     }
 
     //TRANSFERE ITEM ---------------------------------------------------------------------------------------------------
-    Maquina* pvizinha = obtemPtrMaquinaVizinha(fabrica_ref);
+    //tem item para entregar?
+    if (plista_items[0] == nullptr) { return output.str(); }
 
+    //ja foi movido no instante atual?
+    if (plista_items[0]->obtemInstanteUltimaMovimentacao() == fabrica_ref.obtemInstante()) { return output.str(); }
+
+    //se tem item para entregar
+    Maquina* pvizinha = obtemPtrMaquinaVizinha(fabrica_ref);
+    //tem maq vizinha?
     if (pvizinha == nullptr) {
         //output << "Maquina em " << coordABC << ": sem vizinha na posicao de saida para entregar item" << endl;
-        //return output.str();
-        return "";
+        return output.str();
     }
 
-    if (!pvizinha->recebePtrItem(plista_items[0])) {
+    //ela aceita?
+    if (!pvizinha->recebePtrItem( plista_items[0] ) ) {
         output << "Maquina em " << coordABC << ": vizinha rejeitou receber ";
         output << plista_items[0]->obtemDesignacao() << endl;
         return output.str();
     }
+
+    //etiqueta no item que foi movimentado neste instante
+    plista_items[0]->guardInstanteUltimaMovimentacao( fabrica_ref.obtemInstante() );
 
     //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
     this->removePtrPrimeiroItem(); //remove da sua lista
@@ -140,7 +150,14 @@ bool Maquina::recebePtrItem(Item *pitem) {
             break;
         }
     }
+
     if (!valido) { return false; }
+
+    adicionaPtrItem(pitem);
+    return true;
+}
+
+void Maquina::adicionaPtrItem(Item *pitem) {
 
     Item** tmp = new Item*[num_itens+1];
     for (int i=0; i < num_itens; ++i) { //se num_itens=0 nem entra
@@ -151,12 +168,11 @@ bool Maquina::recebePtrItem(Item *pitem) {
     delete[] plista_items;
     plista_items = tmp;
     num_itens++;
-
-    return true;
 }
 
+
 string Maquina::perdeItem() {
-    if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) < prob_perder_item) {
+    if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) > prob_perder_item) {
         return "";
     }
     Item* pitem = plista_items[0];

@@ -28,7 +28,7 @@ int Comando::processaInput( Fabrica*& pfab_ref, const string& posicao ) {
         return 1;
     }
 
-    if ( pfab_ref->obtemTerrenoAceitaMaquinas(linha, coluna) ) {
+    if ( !pfab_ref->obtemTerrenoAceitaMaquinas(linha, coluna) ) {
         return 2;
     }
 
