@@ -14,17 +14,28 @@ public:
     Oficina(int linha, int coluna, char direcao);
 
     string opera(Fabrica &fabrica_ref) override;
+    bool recebePtrItem(Item* pitem) override;
+    bool estaProntaParaProduzirItem() override;
 
 private:
+
+    int num_plaquinhas_grandes_ferro;
+    int num_jerricans_agua;
+    int num_pazadas_silicio_puro;
+    static const int capacidade_ferro = Settings::oficina_receita_placas_ferro;
+    static const int capacidade_agua = Settings::oficina_receita_agua;
+    static const int capacidade_silicio = Settings::oficina_receita_silicio_puro;
+
+
     static const char simbolo = 'O';
     static const int custo = Settings::oficina_custo;
     static const int custo_melhoria = Settings::oficina_melhoria_custo;
     static const int efeito_melhoria = Settings::oficina_melhoria_reducao_duracao;
     static const int max_melhorias = Settings::oficina_melhoria_max;
     static const int prob_perda = 0;
-    static const int capacidade = 1;
+    static const int capacidade = Settings::oficina_receita_kits_produzidos;
     static const int periodo = Settings::oficina_duracao;
-    inline static const string itens_validos = "pia";
+    inline static const string itens_validos = "pai";
 
 
     static const int period = Settings::perfuradora_periodo;

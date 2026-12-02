@@ -23,6 +23,12 @@ Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int c
                                 };
 }
 
+Maquina::~Maquina() {
+    for (int i=0; i<num_itens; ++i) {
+        delete plista_items[i];
+    }
+    delete[] plista_items;
+}
 
 bool Maquina::estaProntaParaProduzirItem() {
 
@@ -52,7 +58,7 @@ string Maquina::opera(Fabrica& fabrica_ref) {
     //tem item para entregar?
     if (plista_items[0] == nullptr) { return output.str(); }
 
-    //ja foi movido no instante atual?
+    //ja foi movido no instante atual?return Maquina::estaProntaParaProduzirItem();
     if (plista_items[0]->obtemInstanteUltimaMovimentacao() == fabrica_ref.obtemInstante()) { return output.str(); }
 
     //se tem item para entregar
@@ -100,14 +106,6 @@ string Maquina::obtemInfo() const {
 }
 
 
-Maquina::~Maquina() {
-    for (int i=0; i<num_itens; ++i) {
-        delete plista_items[i];
-    }
-    delete[] plista_items;
-}
-
-
 Item* Maquina::obtemPtrPrimeiroItem() {
     if (num_itens == 0 || plista_items == nullptr) {
         return nullptr;
@@ -138,6 +136,8 @@ void Maquina::removePtrPrimeiroItem() {
 
 
 bool Maquina::recebePtrItem(Item *pitem) {
+
+    if (pitem == nullptr) { return false; }
 
     if (num_itens == capacidade) { return false; }
 

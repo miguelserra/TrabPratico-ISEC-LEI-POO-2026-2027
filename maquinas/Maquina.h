@@ -34,11 +34,12 @@ public:
 
     Item* obtemPtrPrimeiroItem();
     void removePtrPrimeiroItem();
-    bool recebePtrItem(Item* pitem);
+
     void trocaItem(Item *pitem_novo, int idx_posicao_lista = 0);
     string perdeItem();
 
     /*virtual bool aplicaMelhoria();*/
+    virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref);
     virtual bool estaProntaParaProduzirItem();
 
@@ -64,6 +65,7 @@ private:
     int periodo_operacao;
     int ticks_ate_novo_item;
     int capacidade;
+
     string itens_validos;
     Item** plista_items;
 
