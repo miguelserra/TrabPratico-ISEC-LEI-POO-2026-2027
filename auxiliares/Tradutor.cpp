@@ -33,11 +33,3 @@ string Tradutor::traduzSimboloMaquina(const char simbolo) {
     if (simbolo == '>' || simbolo == '<' || simbolo =='^' || simbolo == 'v') { return "Transportador"; }
     return "<DESCONHECIDA>";
 }
-
-char Tradutor::traduzDirecaoTransportador(const char dir) {
-    if (dir == 'c') { return '^'; }
-    if (dir == 'b') { return 'v'; }
-    if (dir == 'e') { return '<'; }
-    if (dir == 'd') { return '>'; }
-    return '?';
-}

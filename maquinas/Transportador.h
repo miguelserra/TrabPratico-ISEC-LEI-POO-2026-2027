@@ -17,7 +17,6 @@ public:
     string opera(Fabrica &fabrica_ref) override;
 
 private:
-    char simbolo;
     static const int custo = Settings::transportador_custo;
     static const int custo_melhoria = 0;
     static const int efeito_melhoria = 0;
@@ -26,6 +25,14 @@ private:
     static const int capacidade = Settings::transportador_capacidade;
     static const int periodo = 1;
     inline static const string itens_validos = "fsgpiak";
+
+    inline const static map<char,char> simboloDirTransportador {
+                                                                    {'c','^'},
+                                                                    {'b','v'},
+                                                                    {'e','<'},
+                                                                    {'d','>'}
+                                                                };
+
 };
 
 

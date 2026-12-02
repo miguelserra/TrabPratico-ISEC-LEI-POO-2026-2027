@@ -18,36 +18,36 @@ class Maquina {
 public:
     virtual ~Maquina();
 
-    Item* obtemPtrPrimeiroItem();
-    void removePtrPrimeiroItem();
-    bool recebePtrItem(Item* pitem); //serve para a extraçao tb
-    string perdeItem();
-    string listaItems() const;
-
     pair<int, int> obtemCoordPosFabrica() const;
-    void defineDirecao(char dir);
-    char obtemDirecao() const;
+
     bool alocaEngenheiro();
     int obtemCustoCompra() const;
     int obtemCustoMelhoria() const;
-
-    bool estaProntaParaProduzirItem();
-    int obtemCapacidade() const;
-    int obtemNumItens() const;
     char obtemSimbolo() const;
+    void defineDirecao(char dir);
+    char obtemDirecao() const;
+    int obtemCapacidade() const;
+    int obtemNumItensTotal() const;
     string obtemDesignacao() const;
+    string listaItems() const;
     string obtemInfo() const;
+
+    Item* obtemPtrPrimeiroItem();
+    void removePtrPrimeiroItem();
+    bool recebePtrItem(Item* pitem);
+    void trocaItem(Item *pitem_novo, int idx_posicao_lista = 0);
+    string perdeItem();
 
     /*virtual bool aplicaMelhoria();*/
     virtual string opera(Fabrica& fabrica_ref);
-
+    virtual bool estaProntaParaProduzirItem();
 
 protected:
     Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
              int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos );
 
     void adicionaPtrItem(Item *pitem);
-
+    void defineSimbolo(char novo_simbolo);
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;

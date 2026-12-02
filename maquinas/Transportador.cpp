@@ -6,11 +6,23 @@
 #include "../auxiliares/Tradutor.h"
 
 Transportador::Transportador(int linha, int coluna, char direcao)
-    : Maquina(linha, coluna, direcao, Tradutor::traduzDirecaoTransportador(direcao),
+    : Maquina(linha, coluna, direcao, simboloDirTransportador.at(direcao),
               custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
+
 string Transportador::opera(Fabrica &fabrica_ref) {
-    return "";
+
+    ostringstream output;
+    output << Maquina::opera(fabrica_ref);
+
+    if (Maquina::obtemNumItensTotal() == 0) {
+        Maquina::defineSimbolo( simboloDirTransportador.at(Maquina::obtemSimbolo()) );
+    }else {
+        Maquina::defineSimbolo( Maquina::obtemPtrPrimeiroItem()->obtemSimbolo() );
+    }
+
+    return output.str();
+
 }
 
 

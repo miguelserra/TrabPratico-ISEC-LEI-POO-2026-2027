@@ -31,8 +31,6 @@ bool Maquina::estaProntaParaProduzirItem() {
     if (ticks_ate_novo_item > 0) { return false; }
     ticks_ate_novo_item = periodo_operacao;
 
-    if (num_itens == capacidade) { return false; }
-
     return true;
 }
 
@@ -157,6 +155,11 @@ bool Maquina::recebePtrItem(Item *pitem) {
     return true;
 }
 
+void Maquina::trocaItem(Item *pitem_novo, int idx_posicao_lista) {
+    delete plista_items[idx_posicao_lista];
+    plista_items[idx_posicao_lista] = pitem_novo;
+}
+
 void Maquina::adicionaPtrItem(Item *pitem) {
 
     Item** tmp = new Item*[num_itens+1];
@@ -200,8 +203,10 @@ void Maquina::defineDirecao(char dir)       { direcao = dir;                }
 int Maquina::obtemCustoCompra() const       { return custo_compra;          }
 int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
 int Maquina::obtemCapacidade() const        { return capacidade;            }
-int Maquina::obtemNumItens() const          { return num_itens;             }
+int Maquina::obtemNumItensTotal() const          { return num_itens;             }
 char Maquina::obtemSimbolo() const          { return simbolo;               }
 string Maquina::obtemDesignacao() const     { return designacao;          }
 
-
+void Maquina::defineSimbolo(char novo_simbolo) {
+    simbolo = novo_simbolo;
+}
