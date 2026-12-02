@@ -17,8 +17,7 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     //verifica se esta em condiçoes de transformar materia prima
     if (!Refinaria::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
-    auto [pos_linha, pos_coluna] = Maquina::obtemCoordPosFabrica();
-    string coordABC = Tradutor::traduzCood2ABC(pos_linha,pos_coluna);
+    string coordABC = Maquina::obtemPosicaoABC();
 
     //procura transformar item
     Item* pitem = Maquina::obtemPtrPrimeiroItem();
@@ -27,6 +26,7 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     //guardar item na lista
     Item* pitem_transformado = pitem->transforma();
     Maquina::trocaItem(pitem_transformado);
+
     output << "Refinaria na posicao " << coordABC << ": produziu " << pitem->obtemDesignacao() << endl;
     return output.str();
 }

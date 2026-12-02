@@ -28,6 +28,7 @@ public:
     char obtemDirecao() const;
     int obtemCapacidade() const;
     int obtemNumItensTotal() const;
+    string obtemPosicaoABC() const;
     string obtemDesignacao() const;
     string listaItems() const;
     string obtemInfo() const;
@@ -63,7 +64,7 @@ private:
     int num_itens;
     int num_engenheiros;
     int periodo_operacao;
-    int ticks_ate_novo_item;
+    int tics_ate_novo_item;
     int capacidade;
 
     string itens_validos;

@@ -11,7 +11,7 @@ Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int c
                  int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos)
         : direcao(dir), simbolo(simbolo), designacao(Tradutor::traduzSimboloMaquina(simbolo))
         , custo_compra(custo), custo_melhoria(custo_melhoria) , prob_perder_item(prob_perda), num_itens(0)
-        , num_engenheiros(0), periodo_operacao(periodo_opera), ticks_ate_novo_item(periodo_opera)
+        , num_engenheiros(0), periodo_operacao(periodo_opera), tics_ate_novo_item(periodo_opera)
         , capacidade(capacidade_itens), itens_validos(itens_validos), plista_items(nullptr) {
 
     coor_posicoes_vizinhas = {
@@ -30,28 +30,17 @@ Maquina::~Maquina() {
     delete[] plista_items;
 }
 
-bool Maquina::estaProntaParaProduzirItem() {
-
-    ticks_ate_novo_item--;
-
-    if (ticks_ate_novo_item > 0) { return false; }
-    ticks_ate_novo_item = periodo_operacao;
-
-    return true;
-}
-
 string Maquina::opera(Fabrica& fabrica_ref) {
 
-    //aqui processo todas as funcoes comuns a todas as maquinas, metodo invocado nas classes derivadas
+    //aqui processo todas as funcoes comuns a todas as maquinas (metodo é invocado nas classes derivadas)
 
     ostringstream output;
-    auto [pos_linha, pos_coluna] = obtemCoordPosFabrica();
-    string coordABC = Tradutor::traduzCood2ABC(pos_linha, pos_coluna);
+    string coordABC = obtemPosicaoABC();
 
     //PERDE ITEM? ------------------------------------------------------------------------------------------------------
     string designacaoItemPerdido = perdeItem();
     if (!designacaoItemPerdido.empty()){
-        output << "Maquina em " << coordABC << ": perdeu item " << designacaoItemPerdido << endl;
+        output << designacao << " em " << coordABC << ": perdeu item " << designacaoItemPerdido << endl;
     }
 
     //TRANSFERE ITEM ---------------------------------------------------------------------------------------------------
@@ -71,7 +60,7 @@ string Maquina::opera(Fabrica& fabrica_ref) {
 
     //ela aceita?
     if (!pvizinha->recebePtrItem( plista_items[0] ) ) {
-        output << "Maquina em " << coordABC << ": vizinha rejeitou receber ";
+        output << designacao << " em " << coordABC << ": vizinha rejeitou receber ";
         output << plista_items[0]->obtemDesignacao() << endl;
         return output.str();
     }
@@ -81,12 +70,37 @@ string Maquina::opera(Fabrica& fabrica_ref) {
 
     //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
     this->removePtrPrimeiroItem(); //remove da sua lista
-    output << "Maquina em " << coordABC << ": entregou " << plista_items[0]->obtemDesignacao();
-    output << " a vizinha" << endl;
+    output << designacao << " em " << coordABC << ": entregou " << plista_items[0]->obtemDesignacao();
+    output << " 'a sua vizinha" << endl;
 
     return output.str();//----fim
 }
 
+
+string Maquina::obtemPosicaoABC() const {
+    auto [pos_linha, pos_coluna] = Maquina::obtemCoordPosFabrica();
+    return Tradutor::traduzCood2ABC(pos_linha,pos_coluna);
+}
+
+pair<int, int> Maquina::obtemCoordPosFabrica() const {
+    return coor_posicoes_vizinhas.at('0');
+}
+
+
+bool Maquina::estaProntaParaProduzirItem() {
+
+    if (num_itens == 0) {
+        if (tics_ate_novo_item > 0) {
+            tics_ate_novo_item--;
+            return false; //se t > 0 e nao tem items, rejeita estar pronta
+        }
+        tics_ate_novo_item = periodo_operacao; //se nao tem itens e t=0, faz reset aos ticks, e confirma estar pronta
+        return true;
+    }
+
+    tics_ate_novo_item = periodo_operacao; //se tem item, mantem o contador no maximo e rejeita produzir item
+    return false;
+}
 
 Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {
 
@@ -194,19 +208,16 @@ string Maquina::listaItems() const {
 }
 
 
-pair<int, int> Maquina::obtemCoordPosFabrica() const {
-    return coor_posicoes_vizinhas.at('0');
+void Maquina::defineSimbolo(char novo_simbolo) {
+    simbolo = novo_simbolo;
 }
+
 
 char Maquina::obtemDirecao() const          { return direcao;               }
 void Maquina::defineDirecao(char dir)       { direcao = dir;                }
 int Maquina::obtemCustoCompra() const       { return custo_compra;          }
 int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
 int Maquina::obtemCapacidade() const        { return capacidade;            }
-int Maquina::obtemNumItensTotal() const          { return num_itens;             }
+int Maquina::obtemNumItensTotal() const     { return num_itens;             }
 char Maquina::obtemSimbolo() const          { return simbolo;               }
 string Maquina::obtemDesignacao() const     { return designacao;          }
-
-void Maquina::defineSimbolo(char novo_simbolo) {
-    simbolo = novo_simbolo;
-}

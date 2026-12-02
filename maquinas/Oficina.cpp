@@ -4,10 +4,28 @@
 
 #include "Oficina.h"
 
+#include "../itens/KitHabitat.h"
+
 
 Oficina::Oficina(int linha, int coluna, char direcao)
     : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos)
     , num_plaquinhas_grandes_ferro(0), num_jerricans_agua(0), num_pazadas_silicio_puro(0){}
+
+
+string Oficina::opera(Fabrica &fabrica_ref) {
+
+    ostringstream output;
+    output << Maquina::opera(fabrica_ref);
+    string coordABC = Maquina::obtemPosicaoABC();
+
+    //PROCESSO DE PRODUÇAO  -------------------------------------------------------------------------------------------
+    if (!Oficina::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+
+    Oficina::produzKitHabitat();
+
+    output << "Oficina na posicao " << coordABC << ": produziu Kit de Habitat" << endl;
+    return output.str();
+}
 
 
 bool Oficina::recebePtrItem(Item *pitem) {
@@ -27,12 +45,14 @@ bool Oficina::recebePtrItem(Item *pitem) {
         return false;
     }
 
-    delete pitem;
+    delete pitem; //limpa ja o ponteiro, nao precisa de o guardar, apenas o num de items recolhidos
     return true;
 }
 
+
 bool Oficina::estaProntaParaProduzirItem() {
 
+    //teste base: items = 0 e t = 0 ?
     if ( !Maquina::estaProntaParaProduzirItem() ) { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
@@ -44,9 +64,13 @@ bool Oficina::estaProntaParaProduzirItem() {
     return true;
 }
 
-string Oficina::opera(Fabrica &fabrica_ref) {
-    //tenta entrega
-    return "";
-}
+void Oficina::produzKitHabitat() {
 
+    Item* pitem_kit_hab = new KitHabitat;
+    Maquina::adicionaPtrItem(pitem_kit_hab);
+
+    num_plaquinhas_grandes_ferro = 0;
+    num_jerricans_agua = 0;
+    num_pazadas_silicio_puro = 0;
+}
 

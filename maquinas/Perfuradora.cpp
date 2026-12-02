@@ -19,8 +19,8 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
     //verifica se esta em condiçoes de extrair materia prima
     if (!Perfuradora::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
+    string coordABC = Maquina::obtemPosicaoABC();
     auto [pos_linha, pos_coluna] = Maquina::obtemCoordPosFabrica();
-    string coordABC = Tradutor::traduzCood2ABC(pos_linha,pos_coluna);
 
     Terreno* pterr = fabrica_ref.obtemPosicao(pos_linha,pos_coluna).obtemPtrTerreno();
 
@@ -35,7 +35,7 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 
     //guardar item na lista
     Maquina::adicionaPtrItem(pitem);
-    output << "Perfuradora na posicao " << coordABC << ": extraiu " << pitem->obtemDesignacao() <<endl;
+    output << "Perfuradora na posicao " << coordABC << ": extraiu " << pitem->obtemDesignacao() << endl;
     return output.str();
 
 }

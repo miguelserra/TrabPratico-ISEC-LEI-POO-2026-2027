@@ -18,6 +18,9 @@ public:
     bool estaProntaParaProduzirItem() override;
 
 private:
+    void produzKitHabitat();
+
+private:
 
     int num_plaquinhas_grandes_ferro;
     int num_jerricans_agua;
