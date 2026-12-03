@@ -89,17 +89,14 @@ pair<int, int> Maquina::obtemCoordPosFabrica() const {
 
 bool Maquina::estaProntaParaTratarItem() {
 
-    if (num_itens == 0) {
-        if (tics_ate_novo_item > 0) {
-            tics_ate_novo_item--;
-            return false; //se t > 0 e nao tem items, rejeita estar pronta
-        }
-        tics_ate_novo_item = periodo_operacao; //se nao tem itens e t=0, faz reset aos ticks, e confirma estar pronta
-        return true;
+    tics_ate_novo_item--;
+
+    if (tics_ate_novo_item > 0) {
+        return false;
     }
 
-    tics_ate_novo_item = periodo_operacao; //se tem item, mantem o contador no maximo e rejeita produzir item
-    return false;
+    tics_ate_novo_item = periodo_operacao;
+    return true;
 }
 
 Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {

@@ -36,6 +36,7 @@ public:
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
     int obtemNumCreditos() const;
+    int adicionaCreditos(int valor);
     int obtemInstante() const;
     int obtemNumMaquinas() const;
     int obtemNumEngenheiros() const;

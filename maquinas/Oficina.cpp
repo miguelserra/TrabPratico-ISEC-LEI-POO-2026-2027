@@ -58,8 +58,8 @@ bool Oficina::estaProntaParaTratarItem() {
     if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
-        && num_jerricans_agua < capacidade_agua
-        && num_pazadas_silicio_puro < capacidade_silicio) {
+        || num_jerricans_agua < capacidade_agua
+        || num_pazadas_silicio_puro < capacidade_silicio) {
         return false;
     }
 

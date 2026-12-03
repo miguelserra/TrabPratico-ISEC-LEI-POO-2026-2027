@@ -317,6 +317,12 @@ bool Fabrica::obtemTerrenoAceitaMaquinas(int linha, int coluna) {
     return posicoes[linha][coluna].obtemPtrTerreno()->aceitaMaquinas();
 }
 
+
+int Fabrica::adicionaCreditos(int valor) {
+    saldo_creditos += valor;
+}
+
+
 PosicaoFabrica& Fabrica::obtemPosicao(int linha, int coluna) { return posicoes[linha][coluna];}
 int Fabrica::obtemNumLinhas() const         { return num_linhas; }
 int Fabrica::obtemNumColunas() const        { return num_colunas; }

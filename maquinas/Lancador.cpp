@@ -4,6 +4,8 @@
 
 #include "Lancador.h"
 
+#include "../Fabrica.h"
+
 Lancador::Lancador(int linha, int coluna, char direcao)
     : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
 
@@ -15,7 +17,7 @@ string Lancador::opera(Fabrica &fabrica_ref) {
     string coordABC = Maquina::obtemPosicaoABC();
 
     //PROCESSO DE PRODUÇAO  -------------------------------------------------------------------------------------------
-    if (!Maquina::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Lancador::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
     Item* pitem = Maquina::obtemPtrPrimeiroItem();
     if ( pitem == nullptr ) {
@@ -23,13 +25,18 @@ string Lancador::opera(Fabrica &fabrica_ref) {
     }
 
     string designacao_item = pitem->obtemDesignacao();
-    int creditos_coletados = 1100000; //criar funcao do item
+    int creditos = pitem->obtemValor();
     delete pitem;
+    fabrica_ref.adicionaCreditos(creditos);
 
-    //
-
-    output << "Lancador na posicao " << coordABC << ": enviou " << designacao_item << "para a Terra" << endl;
+    output << "Lancador na posicao " << coordABC << ": enviou " << designacao_item << "para a Terra e adicionou ";
+    output << creditos << " 'a fabrica"<< endl;
     return output.str();
+}
 
+bool Lancador::estaProntaParaTratarItem() {
+    if ( !Maquina::estaProntaParaTratarItem() )   { return false; }
+    if ( Maquina::obtemNumItensTotal() == 0)      { return false; }
 
+    return true;
 }

@@ -16,6 +16,7 @@ public:
 
     char obtemSimbolo() const;
     string obtemDesignacao() const;
+    int obtemValor() const;
     int obtemInstanteUltimaMovimentacao() const;
     void guardInstanteUltimaMovimentacao(int instante);
 

@@ -14,8 +14,7 @@ public:
     Lancador(int linha, int coluna, char direcao);
 
     string opera(Fabrica &fabrica_ref) override;
-
-    static char obtemSimbolo(char dir);
+    bool estaProntaParaTratarItem() override;
 
 private:
     static const char simbolo = 'L';
