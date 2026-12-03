@@ -15,13 +15,15 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
 
     //PROCESSO DE TRANSFORMACAO ----------------------------------------------------------------------------------------
     //verifica se esta em condiçoes de transformar materia prima
-    if (!Refinaria::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Refinaria::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
     string coordABC = Maquina::obtemPosicaoABC();
 
     //procura transformar item
     Item* pitem = Maquina::obtemPtrPrimeiroItem();
-    if ( pitem == nullptr ) { return output.str(); }
+    if ( pitem == nullptr ) {
+        return output.str();
+    }
 
     //guardar item na lista
     Item* pitem_transformado = pitem->transforma();
@@ -31,9 +33,9 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     return output.str();
 }
 
-bool Refinaria::estaProntaParaProduzirItem() {
-    if ( !Maquina::estaProntaParaProduzirItem() )   { return false; }
-    if ( Maquina::obtemNumItensTotal() == 0)             { return false; }
+bool Refinaria::estaProntaParaTratarItem() {
+    if ( !Maquina::estaProntaParaTratarItem() )   { return false; }
+    if ( Maquina::obtemNumItensTotal() == 0)      { return false; }
 
     return true;
 }

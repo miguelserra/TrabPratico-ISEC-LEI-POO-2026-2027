@@ -16,7 +16,7 @@ public:
     Refinaria(int linha, int coluna, char direcao);
 
     string opera(Fabrica &fabrica_ref) override;
-    bool estaProntaParaProduzirItem() override;
+    bool estaProntaParaTratarItem() override;
 
 private:
     static const char simbolo = 'R';

@@ -15,7 +15,7 @@ public:
 
     string opera(Fabrica &fabrica_ref) override;
     bool recebePtrItem(Item* pitem) override;
-    bool estaProntaParaProduzirItem() override;
+    bool estaProntaParaTratarItem() override;
 
 private:
     void produzKitHabitat();

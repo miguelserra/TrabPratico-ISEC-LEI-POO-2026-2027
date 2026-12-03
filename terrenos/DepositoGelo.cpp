@@ -4,6 +4,7 @@
 
 #include "DepositoGelo.h"
 
+#include "Solo.h"
 #include "../itens/Gelo.h"
 
 
@@ -17,6 +18,9 @@ Item* DepositoGelo::extracaoMatPrima() {
     return pitem;
 }
 
-bool DepositoGelo::estaEsgotado() const {
-    return (obtemQuantidadeMateriaPrima() == 0) ;
+Terreno *DepositoGelo::transformar() {
+    if (obtemQuantidadeMateriaPrima() != 0) {
+        return nullptr;
+    }
+    return new Solo;
 }

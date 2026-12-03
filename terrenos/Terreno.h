@@ -20,7 +20,7 @@ public:
     string obtemInfo() const;
     bool aceitaMaquinas() const;
 
-    virtual bool estaEsgotado() const;
+    virtual Terreno *transformar();
     virtual Item *extracaoMatPrima() = 0;
 
 protected:

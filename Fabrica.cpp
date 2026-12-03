@@ -176,30 +176,23 @@ string Fabrica::avancaInstante() {
     for (int l=0; l<num_linhas; ++l) {
         for (int c=0; c<num_colunas; ++c) {
             //maquina na posicao
-            Maquina* pmaqA = posicoes[l][c].obtemPtrMaquina();
-            if (pmaqA == nullptr) {
-                continue;
-            }
-            string ocorrencias = pmaqA->opera(*this);
-            if (!ocorrencias.empty()) {
-                output << ocorrencias <<endl;
-            }
-        }
-    }
-
-    //TERCEIRO: VERIFICA OS DEPOSITOS ESGOTADOS E CONVERTEM-SE SE FOR O CASO
-    for (int l=0; l<num_linhas; ++l) {
-        for (int c=0; c<num_colunas; ++c) {
-            Terreno* pterreno = posicoes[l][c].obtemPtrTerreno();
-            if ( pterreno == nullptr || !pterreno->estaEsgotado() ) {
-                continue;
+            Maquina* pmaq = posicoes[l][c].obtemPtrMaquina();
+            if (pmaq != nullptr) {
+                string ocorrencias = pmaq->opera(*this);
+                if (!ocorrencias.empty()) {
+                    output << ocorrencias << endl;
+                }
             }
 
-            //deposito esgotado
             string coordABC = Tradutor::traduzCood2ABC(l,c);
-            output << pterreno->obtemDesignacao() << " esgotado em " << coordABC << endl; ;
-
-            posicoes[l][c].atribuiTerreno(new Solo());
+            Terreno* pterr= posicoes[l][c].obtemPtrTerreno();
+            if ( pterr != nullptr) {
+                //deposito esgotado
+                Terreno* novo_terreno = pterr->transformar();
+                if (novo_terreno == nullptr) {continue; }
+                posicoes[l][c].atribuiTerreno(novo_terreno);
+                output << pterr->obtemDesignacao() << " esgotado em " << coordABC << endl;
+            }
         }
     }
 

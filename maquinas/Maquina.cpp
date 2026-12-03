@@ -87,7 +87,7 @@ pair<int, int> Maquina::obtemCoordPosFabrica() const {
 }
 
 
-bool Maquina::estaProntaParaProduzirItem() {
+bool Maquina::estaProntaParaTratarItem() {
 
     if (num_itens == 0) {
         if (tics_ate_novo_item > 0) {

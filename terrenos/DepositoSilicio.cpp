@@ -4,6 +4,7 @@
 
 #include "DepositoSilicio.h"
 
+#include "Solo.h"
 #include "../itens/SilicioBruto.h"
 
 
@@ -18,6 +19,9 @@ Item* DepositoSilicio::extracaoMatPrima() {
     return pitem;
 }
 
-bool DepositoSilicio::estaEsgotado() const {
-    return (obtemQuantidadeMateriaPrima() == 0) ;
+Terreno* DepositoSilicio::transformar()  {
+    if (obtemQuantidadeMateriaPrima() != 0) {
+        return nullptr;
+    }
+    return new Solo;
 }

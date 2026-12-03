@@ -42,7 +42,7 @@ public:
     /*virtual bool aplicaMelhoria();*/
     virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref);
-    virtual bool estaProntaParaProduzirItem();
+    virtual bool estaProntaParaTratarItem();
 
 protected:
     Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,

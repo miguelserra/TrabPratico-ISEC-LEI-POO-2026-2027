@@ -4,6 +4,7 @@
 
 #include "DepositoFerro.h"
 
+#include "Solo.h"
 #include "../itens/MinerioFerro.h"
 
 DepositoFerro::DepositoFerro()
@@ -16,6 +17,9 @@ Item* DepositoFerro::extracaoMatPrima() {
     return pitem;
 }
 
-bool DepositoFerro::estaEsgotado() const {
-    return (obtemQuantidadeMateriaPrima() == 0) ;
+Terreno *DepositoFerro::transformar() {
+    if (obtemQuantidadeMateriaPrima() != 0) {
+        return nullptr;
+    }
+    return new Solo;
 }

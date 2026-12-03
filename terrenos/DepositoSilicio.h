@@ -15,8 +15,8 @@ public:
     DepositoSilicio();
     ~DepositoSilicio() override = default;
 
-    Item *extracaoMatPrima() override;
-    bool estaEsgotado() const override;
+    Item* extracaoMatPrima() override;
+    Terreno* transformar() override;
 
 private:
     inline static const string designacao = "Deposito Si";

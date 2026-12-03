@@ -19,7 +19,9 @@ string Oficina::opera(Fabrica &fabrica_ref) {
     string coordABC = Maquina::obtemPosicaoABC();
 
     //PROCESSO DE PRODUÇAO  -------------------------------------------------------------------------------------------
-    if (!Oficina::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Oficina::estaProntaParaTratarItem()) { //metodo reduz o tempo em 1 unidade na maquina
+        return output.str();
+    }
 
     Oficina::produzKitHabitat();
 
@@ -50,10 +52,10 @@ bool Oficina::recebePtrItem(Item *pitem) {
 }
 
 
-bool Oficina::estaProntaParaProduzirItem() {
+bool Oficina::estaProntaParaTratarItem() {
 
     //teste base: items = 0 e t = 0 ?
-    if ( !Maquina::estaProntaParaProduzirItem() ) { return false; }
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
         && num_jerricans_agua < capacidade_agua

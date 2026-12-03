@@ -53,8 +53,8 @@ private:
     int num_maquinas;
     int num_engenheiros;
 
-    vector<string> lista_itens_exportados;
 
+    vector<string> lista_itens_exportados;
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro

@@ -15,7 +15,10 @@ char Terreno::obtemSimbolo() const                  { return simbolo_terreno; }
 string Terreno::obtemDesignacao() const             { return designacao; }
 bool Terreno::aceitaMaquinas() const                { return aceita_maquinas; }
 int Terreno::obtemQuantidadeMateriaPrima() const    { return qtd_materia_prima; }
-bool Terreno::estaEsgotado() const                  { return false; }
+
+Terreno* Terreno::transformar() {
+    return nullptr;
+}
 
 void Terreno::decrementaQtdMateriaPrima() {
     qtd_materia_prima--;

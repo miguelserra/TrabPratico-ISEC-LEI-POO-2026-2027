@@ -17,7 +17,7 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 
     //PROCESSO DE EXTRAÇAO ---------------------------------------------------------------------------------------------
     //verifica se esta em condiçoes de extrair materia prima
-    if (!Perfuradora::estaProntaParaProduzirItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Perfuradora::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
     string coordABC = Maquina::obtemPosicaoABC();
     auto [pos_linha, pos_coluna] = Maquina::obtemCoordPosFabrica();
@@ -40,9 +40,9 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 
 }
 
-bool Perfuradora::estaProntaParaProduzirItem() {
-    if ( !Maquina::estaProntaParaProduzirItem() ) { return false; }
-    if (Maquina::obtemNumItensTotal() == capacidade) { return false; }
+bool Perfuradora::estaProntaParaTratarItem() {
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
+    if ( Maquina::obtemNumItensTotal() == capacidade ) { return false; }
 
     return true;
 }
