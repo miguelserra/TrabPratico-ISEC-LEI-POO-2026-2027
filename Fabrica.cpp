@@ -169,7 +169,7 @@ string Fabrica::avancaInstante() {
 
     ostringstream output;
 
-    instante++;
+    ++instante;
     output << "Instante: " << instante << endl;
 
     //PRIMEIRO: AS MAQUINAS OPERAM INDIVIDUALMENTE -> LOOP POR TODAS MAQUINAS NAS POSICOES
@@ -188,15 +188,15 @@ string Fabrica::avancaInstante() {
             Terreno* pterr= posicoes[l][c].obtemPtrTerreno();
             if ( pterr != nullptr) {
                 //deposito esgotado
+                string designacao_terr = pterr->obtemDesignacao();
                 Terreno* novo_terreno = pterr->transformar();
                 if (novo_terreno == nullptr) {continue; }
                 posicoes[l][c].atribuiTerreno(novo_terreno);
-                output << pterr->obtemDesignacao() << " esgotado em " << coordABC << endl;
+                output << designacao_terr << " esgotado em " << coordABC << endl;
             }
         }
     }
 
-    instante++;
     return output.str();
 }
 
@@ -318,8 +318,8 @@ bool Fabrica::obtemTerrenoAceitaMaquinas(int linha, int coluna) {
 }
 
 
-int Fabrica::adicionaCreditos(int valor) {
-    saldo_creditos += valor;
+void Fabrica::adicionaCreditos(int quantia) {
+    saldo_creditos += quantia;
 }
 
 

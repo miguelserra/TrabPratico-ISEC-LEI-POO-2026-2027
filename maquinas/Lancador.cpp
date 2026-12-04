@@ -27,6 +27,7 @@ string Lancador::opera(Fabrica &fabrica_ref) {
     string designacao_item = pitem->obtemDesignacao();
     int creditos = pitem->obtemValor();
     delete pitem;
+    Maquina::removePtrPrimeiroItem();
     fabrica_ref.adicionaCreditos(creditos);
 
     output << "Lancador na posicao " << coordABC << ": enviou " << designacao_item << "para a Terra e adicionou ";

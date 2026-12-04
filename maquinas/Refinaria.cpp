@@ -29,7 +29,7 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     Item* pitem_transformado = pitem->transforma();
     Maquina::trocaItem(pitem_transformado);
 
-    output << "Refinaria na posicao " << coordABC << ": produziu " << pitem->obtemDesignacao() << endl;
+    output << "Refinaria na posicao " << coordABC << ": produziu " << pitem_transformado->obtemDesignacao() << endl;
     return output.str();
 }
 

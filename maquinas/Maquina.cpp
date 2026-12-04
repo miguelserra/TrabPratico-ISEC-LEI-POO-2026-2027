@@ -45,7 +45,7 @@ string Maquina::opera(Fabrica& fabrica_ref) {
 
     //TRANSFERE ITEM ---------------------------------------------------------------------------------------------------
     //tem item para entregar?
-    if (plista_items[0] == nullptr) { return output.str(); }
+    if (plista_items == nullptr || plista_items[0] == nullptr) { return output.str(); }
 
     //ja foi movido no instante atual?return Maquina::estaProntaParaProduzirItem();
     if (plista_items[0]->obtemInstanteUltimaMovimentacao() == fabrica_ref.obtemInstante()) { return output.str(); }

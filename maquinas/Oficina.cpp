@@ -55,7 +55,8 @@ bool Oficina::recebePtrItem(Item *pitem) {
 bool Oficina::estaProntaParaTratarItem() {
 
     //teste base: items = 0 e t = 0 ?
-    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
+    if ( !Maquina::estaProntaParaTratarItem() )         { return false; }
+    if ( Maquina::obtemNumItensTotal() == capacidade )  { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
         || num_jerricans_agua < capacidade_agua
@@ -74,5 +75,6 @@ void Oficina::produzKitHabitat() {
     num_plaquinhas_grandes_ferro = 0;
     num_jerricans_agua = 0;
     num_pazadas_silicio_puro = 0;
+
 }
 
