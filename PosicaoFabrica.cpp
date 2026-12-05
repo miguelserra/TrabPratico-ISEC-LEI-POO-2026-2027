@@ -17,7 +17,9 @@ Terreno* PosicaoFabrica::obtemPtrTerreno() const { return pterreno; }
 Maquina* PosicaoFabrica::obtemPtrMaquina() const { return pmaquina; }
 
 bool PosicaoFabrica::atribuiTerreno(Terreno* pterr) {
-    if (pterr == nullptr) {return false;}
+    if (pterr == nullptr) {
+        return false;
+    }
     delete pterreno;
     pterreno = pterr;
     return true;

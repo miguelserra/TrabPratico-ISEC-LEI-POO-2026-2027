@@ -3,11 +3,36 @@
 //
 
 #include "Terreno.h"
+
+#include "Cratera.h"
+#include "DepositoFerro.h"
+#include "DepositoGelo.h"
+#include "DepositoSilicio.h"
+#include "Solo.h"
 #include "../auxiliares/Random.h"
 
 
 Terreno::Terreno(char simbolo, string tipo, bool aceita_maquinas, int qtd_mat_prima)
     : simbolo_terreno(simbolo), designacao(tipo), aceita_maquinas(aceita_maquinas), qtd_materia_prima(qtd_mat_prima) {}
+
+
+Terreno* Terreno::criaTerrenoPorSimbolo(char simbolo) {
+    switch (simbolo) {
+        case ' ':
+        case '.':
+            return new Solo;
+        case '#':
+            return new Cratera;
+        case '%':
+            return new DepositoFerro;
+        case '$':
+            return new DepositoSilicio;
+        case '~':
+            return new DepositoGelo;
+        default:
+            return nullptr;
+    }
+}
 
 
 //METODOS

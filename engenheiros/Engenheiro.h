@@ -7,7 +7,8 @@
 
 #include <string>
 #include "../Settings.h"
-#include "../maquinas/Maquina.h"
+
+class Maquina;
 
 using namespace std;
 
@@ -18,14 +19,20 @@ public:
     static int proximo_id;
 
     int obtemId() const;
-    bool atribuiMaquina(Maquina* pmaquina = nullptr);
-    Maquina* obtemPtrMaquinaAssociada() const;
+    string obtemNome() const;
+    int obtemCustoContratacao() const;
+    int obtemCustoSalarial() const;
+    int obtemGanhoProdutividade() const;
     string obtemInfo() const;
+
+    void atribuiMaquina(Maquina* pmaq);
+    Maquina* obtemMaquinaAtribuida() const;
 
 private:
     string nome;
     int id;
-    Maquina* pmaquina_associada;
+    Maquina* pmaquina_atribuida;
+
     static const int custo_contratacao = Settings::engenheiro_custo_contratacao;
     static const int salario = Settings::engenheiro_salario;
     static const int reducao_duracao = Settings::engenheiro_reducao_duracao;

@@ -8,19 +8,24 @@
 #include <string>
 #include <map>
 #include "../itens/Item.h"
+
 //Forward Declaration
 class Fabrica; //Usei o chatGPT aqui - tava a ter circularidade de declarações
 
 using namespace std;
+
 
 class Maquina {
 
 public:
     virtual ~Maquina();
 
+    static Maquina * criaMaquinaNaFabrica(char simbolo_maq, int pos_fab_linha, int pos_fab_coluna, char direcao_saida);
+
     pair<int, int> obtemCoordPosFabrica() const;
 
-    bool alocaEngenheiro();
+    void adiciona1Engenheiro();
+    void remove1Engenheiro();
     int obtemCustoCompra() const;
     int obtemCustoMelhoria() const;
     char obtemSimbolo() const;
@@ -55,9 +60,9 @@ private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
 
 private:
-    char direcao;
-    char simbolo;
-    string designacao;
+    char direcao_saida;
+    char simbolo_maquina;
+    string designacao_maquina;
     int custo_compra;
     int custo_melhoria;
     int prob_perder_item;
@@ -68,10 +73,10 @@ private:
     int capacidade;
 
     string itens_validos;
-    Item** plista_items;
 
+    Item** plista_items;
     map<char, pair<int, int>> coor_posicoes_vizinhas;
-    //Engenheiro** plista_engenheiros
+
 };
 
 

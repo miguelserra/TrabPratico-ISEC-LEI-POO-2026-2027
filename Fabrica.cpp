@@ -13,11 +13,7 @@
 
 #include "auxiliares/Random.h"
 #include "auxiliares/Tradutor.h"
-#include "terrenos/Cratera.h"
-#include "terrenos/DepositoFerro.h"
-#include "terrenos/DepositoGelo.h"
-#include "terrenos/DepositoSilicio.h"
-#include "terrenos/Solo.h"
+
 
 
 Fabrica::Fabrica(int numero_linhas, int numero_colunas)
@@ -36,9 +32,9 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    int l, c;
     vector<vector<char>> mapa = vector(num_linhas, vector(num_colunas, ' '));
 
+    int l, c;
     for (const auto& terreno : terrenos_tipo2numero) {
         for (int i=0; i < terreno.second; ++i) {
             while (true) {
@@ -70,8 +66,9 @@ Fabrica::Fabrica(const string&  nome_ficheiro_txt)
 
     fs.open(nome_ficheiro_txt);
 
-    if (!fs.good())
+    if (!fs.good()){
         throw invalid_argument("Construtor da classe Fabrica --> Erro ao tentar abrir o ficheiro do mapa de fabrica");
+    }
 
     fs >> numero_linhas_declaradas;
     if (!fs || numero_linhas_declaradas < 1 || numero_linhas_declaradas > Settings::fabrica_max_linhas)
@@ -135,7 +132,7 @@ bool Fabrica::criaPosicoesFabrica(const vector<vector<char>> &mapa) {
 
     for (int l = 0; l < num_linhas; ++l) {
         for (int c = 0; c < num_colunas; ++c) {
-            Terreno* pterr = criaTerrenoPorSimbolo(mapa[l][c]);
+            Terreno* pterr = Terreno::criaTerrenoPorSimbolo(mapa[l][c]);
             if ( !posicoes[l][c].atribuiTerreno(pterr) ) {
                 return false;
             };
@@ -145,26 +142,6 @@ bool Fabrica::criaPosicoesFabrica(const vector<vector<char>> &mapa) {
 
 }
 
-
-Terreno* Fabrica::criaTerrenoPorSimbolo(char simbolo) {
-    switch (simbolo) {
-        case ' ':
-        case '.':
-            return new Solo();
-        case '#':
-            return new Cratera();
-        case '%':
-            return new DepositoFerro();
-        case '$':
-            return new DepositoSilicio();
-        case '~':
-            return new DepositoGelo();
-        default:
-            return nullptr;
-    }
-}
-
-
 string Fabrica::avancaInstante() {
 
     ostringstream output;
@@ -172,28 +149,28 @@ string Fabrica::avancaInstante() {
     ++instante;
     output << "Instante: " << instante << endl;
 
-    //PRIMEIRO: AS MAQUINAS OPERAM INDIVIDUALMENTE -> LOOP POR TODAS MAQUINAS NAS POSICOES
-    for (int l=0; l<num_linhas; ++l) {
-        for (int c=0; c<num_colunas; ++c) {
-            //maquina na posicao
-            Maquina* pmaq = posicoes[l][c].obtemPtrMaquina();
-            if (pmaq != nullptr) {
-                string ocorrencias = pmaq->opera(*this);
-                if (!ocorrencias.empty()) {
-                    output << ocorrencias << endl;
-                }
-            }
+    for (PosicaoFabrica* ppos : set_ptr_posicoes_com_maquina) {
 
-            string coordABC = Tradutor::traduzCood2ABC(l,c);
-            Terreno* pterr= posicoes[l][c].obtemPtrTerreno();
-            if ( pterr != nullptr) {
-                //deposito esgotado
-                string designacao_terr = pterr->obtemDesignacao();
-                Terreno* novo_terreno = pterr->transformar();
-                if (novo_terreno == nullptr) {continue; }
-                posicoes[l][c].atribuiTerreno(novo_terreno);
-                output << designacao_terr << " esgotado em " << coordABC << endl;
+        Maquina* pmaquina = ppos->obtemPtrMaquina();
+        Terreno* pterr= ppos->obtemPtrTerreno();
+
+        if (pmaquina == nullptr) {
+            throw invalid_argument("[FALHOU] Set de posicoes com maquina devolveu ponteiro nulo para maquina");
+        }
+
+        pmaquina->opera(*this);
+        auto[l, c] = pmaquina->obtemCoordPosFabrica();
+        string coordABC = Tradutor::traduzCood2ABC(l,c);
+
+        if ( pterr != nullptr) {
+            string designacao_terr = pterr->obtemDesignacao();
+            Terreno* novo_terreno = pterr->transformar();
+            if (novo_terreno == nullptr) {
+                continue;
             }
+            //deposito esgotado != nullptr
+            ppos->atribuiTerreno(novo_terreno);
+            output << designacao_terr << " esgotado em " << coordABC << endl;
         }
     }
 
@@ -205,15 +182,20 @@ string Fabrica::obtemMapaTerrenos() const{
     ostringstream output;
     for (int l=0; l<num_linhas; ++l) {
         for (int c=0; c<num_colunas; ++c){
-            Terreno* pterreno = posicoes[l][c].obtemPtrTerreno();
-            output << (pterreno == nullptr ? '?' : pterreno->obtemSimbolo());
+            Maquina* pmaq = posicoes[l][c].obtemPtrMaquina();
+            if (pmaq != nullptr) {
+                output << pmaq->obtemSimbolo();
+                continue;
+            }
+            Terreno* pterr = posicoes[l][c].obtemPtrTerreno();
+            output << (pterr == nullptr ? '?' : pterr->obtemSimbolo());
         }
         output << endl;
     }
     return output.str();
 }
 
-
+/*
 string Fabrica::obtemMapaMaquinas() const{
     ostringstream output;
     for (int l=0; l<num_linhas; ++l) {
@@ -242,6 +224,7 @@ string Fabrica::obtemMapaItens() const{
     }
     return output.str();
 }
+*/
 
 string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
 
@@ -276,27 +259,68 @@ int Fabrica::compraMaquina(Maquina *pmaquina) {
 
     auto[linha, coluna] = pmaquina->obtemCoordPosFabrica();
 
-    if ( saldo_creditos < pmaquina->obtemCustoCompra() )                { return 1; } //falta saldo
-    if ( posicoes[linha][coluna].obtemPtrMaquina() != nullptr )         { return 2; } //maquina ja existe
-    if ( !posicoes[linha][coluna].obtemPtrTerreno()->aceitaMaquinas() ) { return 3; } //terreno invalido
+    PosicaoFabrica& ppos = posicoes[linha][coluna];
 
-    if ( !posicoes[linha][coluna].atribuiMaquina(pmaquina) )            { return 4; } //erro na atribuiçao de maquina
+    if ( saldo_creditos < pmaquina->obtemCustoCompra() )    { return 1; } //falta saldo
+    if ( ppos.obtemPtrMaquina() != nullptr )               { return 2; } //maquina ja existe
+    if ( !ppos.obtemPtrTerreno()->aceitaMaquinas() )       { return 3; } //terreno invalido
+    if ( !ppos.atribuiMaquina(pmaquina) )                  { return 4; } //erro na atribuiçao de maquina
 
     saldo_creditos -= pmaquina->obtemCustoCompra();
+    set_ptr_posicoes_com_maquina.insert(&ppos);
     num_maquinas++;
     return 0;
 }
 
+bool Fabrica::contrataEngenheiro(Engenheiro* peng) {
+
+    if ( saldo_creditos < peng->obtemCustoContratacao() )  { return false; } //falta saldo
+
+    saldo_creditos -= peng->obtemCustoContratacao();
+    int id_eng = peng->obtemId();
+    map_ptr_engenheiros.insert({id_eng, peng});
+    num_engenheiros++;
+    return true;
+
+}
+
+pair<int,int> Fabrica::substituiPorIA(int id_do_desgracado) {
+    //engenheiro vai de ferias permanentes
+
+    auto it = map_ptr_engenheiros.find(id_do_desgracado);
+
+    if ( it == map_ptr_engenheiros.end() ) {
+        return {-2,-2}; //engenheiro não existe
+    }
+
+    Maquina* pmaq = it->second->obtemMaquinaAtribuida();
+
+    map_ptr_engenheiros.erase(it);
+    delete it->second;
+    num_engenheiros--;
+
+    if (pmaq != nullptr) {
+        pmaq->remove1Engenheiro();
+        return pmaq->obtemCoordPosFabrica();
+    }
+
+    return {-1,-1}; //engenheiro sem maquina
+
+}
 
 bool Fabrica::vendeMaquina(int linha, int coluna) {
 
-    Maquina* pmaquina = posicoes[linha][coluna].obtemPtrMaquina();
+    PosicaoFabrica& pos_ref = posicoes[linha][coluna];
+    Maquina* pmaquina = pos_ref.obtemPtrMaquina();
     if (pmaquina == nullptr) { return false; }
 
     int custo_de_compra = pmaquina->obtemCustoCompra();
-    if (custo_de_compra < 0) { return false; }
+    if (custo_de_compra < 0) {
+        return false;
+    }
 
-    posicoes[linha][coluna].removeMaquina();
+    pos_ref.removeMaquina();
+    set_ptr_posicoes_com_maquina.erase(&pos_ref);
     saldo_creditos += custo_de_compra / 2;
     num_maquinas--;
     return true;
@@ -312,27 +336,23 @@ bool Fabrica::rodaMaquina(char direcao, int linha, int coluna) {
     return true;
 }
 
-
-bool Fabrica::obtemTerrenoAceitaMaquinas(int linha, int coluna) {
-    return posicoes[linha][coluna].obtemPtrTerreno()->aceitaMaquinas();
-}
-
-
 void Fabrica::adicionaCreditos(int quantia) {
     saldo_creditos += quantia;
 }
 
 
-PosicaoFabrica& Fabrica::obtemPosicao(int linha, int coluna) { return posicoes[linha][coluna];}
+PosicaoFabrica& Fabrica::obtemPosicao(int linha, int coluna) {
+    return posicoes[linha][coluna] ;
+}
+
 int Fabrica::obtemNumLinhas() const         { return num_linhas; }
 int Fabrica::obtemNumColunas() const        { return num_colunas; }
 int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
 int Fabrica::obtemInstante() const          { return instante; }
 int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
+
+
+
 int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
-
-
-
-
 
 

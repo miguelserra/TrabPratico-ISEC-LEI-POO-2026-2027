@@ -9,22 +9,18 @@
 
 Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &argumentos) {
 
-    //VALIDACA0  ////////////////////////////////////////////////////////////////////////
-    if (pfab_ref == nullptr) {
-        escreveOutput(false,"[FALHOU] Crie ou Carregue um fabrica antes de invocar este comando");
-        return obtemOutput();
-    }
+    // VALIDACA0  ////////////////////////////////////////////////////////////////////////
+
+    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+
+    // VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
     istringstream iss_args(argumentos);
-    string posicao;
-    string texto_a_mais;
     int raio = 0;
-    iss_args >> posicao;
 
-    if (processaInput(pfab_ref, posicao) != 0) {
-        escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
-        return obtemOutput();
-    }
+    pair<int, int> coord_out_byref;
+    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    auto [linha, coluna] =coord_out_byref;
 
     iss_args >> raio;
     if (raio < 0) {
@@ -33,11 +29,7 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     }
 
     //Deteta se tem demasiados argumentos
-    iss_args >> texto_a_mais;
-    if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
-        return obtemOutput();
-    }
+    iss_args >> ws; //elimina espacos em branco no inico
 
     // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
 
@@ -52,21 +44,21 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     bool existem_posicoes_validas = false;
     for (int i=-raio; i<=raio; ++i) {
 
-        if (obtemLinhaInput() + i < 0 || obtemColunaInput() + i > pfab_ref->obtemNumLinhas() - 1)
+        if (linha + i < 0 || coluna + i > pfab_ref->obtemNumLinhas() - 1)
             continue;
 
         for (int j=-raio; j<=raio; ++j) {
 
-            if (obtemColunaInput() + j < 0 || obtemColunaInput() + j > pfab_ref->obtemNumColunas() - 1)
+            if (coluna + j < 0 || coluna + j > pfab_ref->obtemNumColunas() - 1)
                 continue;
 
             if (i==0 && j == 0) {
-                output << "|   " << (char)('a'+obtemLinhaInput()+i) << (char)('a'+obtemColunaInput()+j) << setw(4) << left << " *";
+                output << "|   " << (char)('a'+linha+i) << (char)('a'+coluna+j) << setw(4) << left << " *";
             }else {
-                output << "|   " << (char)('a'+obtemLinhaInput()+i) << setw(5) << left << (char)('a'+obtemColunaInput()+j);
+                output << "|   " << (char)('a'+linha+i) << setw(5) << left << (char)('a'+coluna+j);
             }
 
-            istringstream iss_info_posicao(pfab_ref->obtemInfoCompletaPosicao(obtemLinhaInput()+i, obtemLinhaInput()+j));
+            istringstream iss_info_posicao(pfab_ref->obtemInfoCompletaPosicao(linha+i, linha+j));
             string linha_info_posicao;
 
             for (int k=0; k<2; ++k) {

@@ -2,13 +2,17 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDFIM_H
-#define PROJCLION_CMDFIM_H
+#ifndef CMDFIM_H
+#define CMDFIM_H
 #include "Comando.h"
 
 
 class CmdFim : public Comando {
+public:
+    CmdFim() = default;
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda(bool ajuda_completa) const override;
 };
 
 
-#endif //PROJCLION_CMDFIM_H
+#endif //CMDFIM_H

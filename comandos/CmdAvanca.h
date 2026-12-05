@@ -2,8 +2,8 @@
 // Created by miguel on 15/11/2026.
 //
 
-#ifndef PROJCLION_CMDAVANCA_H
-#define PROJCLION_CMDAVANCA_H
+#ifndef CMDAVANCA_H
+#define CMDAVANCA_H
 #include "Comando.h"
 
 
@@ -15,4 +15,4 @@ public:
 };
 
 
-#endif //PROJCLION_CMDAVANCA_H
+#endif //CMDAVANCA_H

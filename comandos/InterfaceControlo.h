@@ -13,7 +13,7 @@ using namespace std;
 class InterfaceControlo {
 public:
     InterfaceControlo() = delete;
-    static Comando* obtemComando(string comando_nome);
+    static Comando* criaComando(string comando_nome);
 };
 
 

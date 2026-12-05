@@ -25,7 +25,7 @@ Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &a
 
     iss_args >> texto_a_mais;
     if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
+        escreveOutput(false,msg_falha_demasiados_args);
         return obtemOutput();
     }
 
@@ -38,19 +38,19 @@ Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &a
         //comando só "ajuda"
         output << "LISTA DE COMANDOS DO SIMULADOR DE FABRICA" << endl;
         for (string nome_lista : comandos) {
-            Comando* cmd = InterfaceControlo::obtemComando(nome_lista);
+            Comando* cmd = InterfaceControlo::criaComando(nome_lista);
             output << "\t" << cmd->ajuda(false) << endl;
         }
-        escreveOutput(true, output.str());
+        escreveOutput(false, output.str());
         return obtemOutput();
     }
     else {
         //"ajuda" + <espacos em branco> + comando pretendido
-        for (string nome_lista : comandos) {
+        for (const string& nome_lista : comandos) {
             if (comando_nome == nome_lista) {
-                Comando* cmd = InterfaceControlo::obtemComando(comando_nome);
+                Comando* cmd = InterfaceControlo::criaComando(comando_nome);
                 output << cmd->ajuda(true) << endl;
-                escreveOutput(true, output.str());
+                escreveOutput(false, output.str());
                 return obtemOutput();
             }
         }

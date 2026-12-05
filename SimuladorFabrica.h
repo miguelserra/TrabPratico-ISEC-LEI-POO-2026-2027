@@ -17,7 +17,8 @@ class SimuladorFabrica {
 public:
     SimuladorFabrica(bool layout_horizontal = true);
     ~SimuladorFabrica();
-    bool inicia();
+
+    void inicia();
 
 private:
     void preparaInterfaceGrafica();

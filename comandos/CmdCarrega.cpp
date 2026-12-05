@@ -8,12 +8,9 @@
 
 CmdCarrega::CmdCarrega(){}
 
-Comando::OutputComando CmdCarrega::executa(Fabrica *&pfabrica_ref, const string &argumentos) {
+Comando::OutputComando CmdCarrega::executa(Fabrica *&pfab_ref, const string &argumentos) {
 
-    if (pfabrica_ref != nullptr) {
-        escreveOutput(false,"[FALHOU] Já existe uma fabrica associada ao simulador");
-        return obtemOutput();
-    }
+    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
 
     string nome_ficheiro;
     istringstream iss_args(argumentos);
@@ -23,19 +20,14 @@ Comando::OutputComando CmdCarrega::executa(Fabrica *&pfabrica_ref, const string 
     }
 
     //Deteta se tem demasiados argumentos
-    string texto_a_mais;
-    iss_args >> texto_a_mais;
-    if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
-        return obtemOutput();
-    }
+    if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     try {
-        pfabrica_ref = new Fabrica(nome_ficheiro);
-        escreveOutput(true,"[SUCESSO] Fabrica criada!");
+        pfab_ref = new Fabrica(nome_ficheiro);
+        escreveOutput(true,msg_sucesso_fabrica_criada);
     } catch (invalid_argument& erro) {
-        delete(pfabrica_ref); //garantir que o destrutor é chamado
-        pfabrica_ref = nullptr;
+        delete(pfab_ref); //garantir que o destrutor é chamado
+        pfab_ref = nullptr;
         escreveOutput(false, erro.what());
     }
 

@@ -21,7 +21,7 @@ SimuladorFabrica::~SimuladorFabrica() {
 }
 
 
-bool SimuladorFabrica::inicia() {
+void SimuladorFabrica::inicia() {
     
     cout << "#####################################################################" << endl;
     cout << "##################  SIMULADOR DE FABRICA EM MARTE  ##################" << endl;
@@ -30,24 +30,23 @@ bool SimuladorFabrica::inicia() {
     cout << "> Escreva 'ajuda' para ver a lista de comandos" << endl;
     cout << "> Escreva 'fim' para terminar a qualquer momento" << endl;
 
-    string input_utilizador;
-    string comando_nome;
-    string comando_args;
-    string comando_resposta;
+
 
     while (true) {
+
+        string input_utilizador;
+        string comando_nome;
+        string comando_args;
+        string comando_resposta;
+
 
         cout << endl << ">>> ";
         getline(cin, input_utilizador);
         istringstream iss_input(input_utilizador);
 
         iss_input >> comando_nome;
-        if (comando_nome == "fim") {
-            break;
-        }
-
         getline(iss_input, comando_args);
-        Comando* comando = InterfaceControlo::obtemComando(comando_nome);
+        Comando* comando = InterfaceControlo::criaComando(comando_nome);
         if (comando == nullptr) {
             cout << "[FALHOU] Comando desconhecido"<< endl;
             continue;
@@ -55,20 +54,22 @@ bool SimuladorFabrica::inicia() {
 
         Comando::OutputComando resposta = comando->executa(pfabrica, comando_args);
 
+        delete comando;
 
-        //alterar aqui para ler varios comandos antes de mexer o ecra
-
-        if (resposta.teveSucesso() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
-            preparaInterfaceGrafica();
-            cout << printInformacaoFabrica();
-            cout << endl << resposta.obterMsg() << endl;
-        }else {
+        if (resposta.obtemFlagTerminarPrograma()) {
             cout << resposta.obterMsg() << endl;
+            delete pfabrica;
+            return;
         }
 
-    }
+        if (resposta.deveImprimirFabrica() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
+            preparaInterfaceGrafica();
+            cout << printInformacaoFabrica()<< endl;
+        }
 
-    return true;
+        cout << resposta.obterMsg() << endl;
+
+    }
 
 }
 

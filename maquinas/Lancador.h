@@ -24,7 +24,7 @@ private:
     static const int max_melhorias = -1;
     static const int prob_perda = Settings::lancador_prob_perda;
     static const int capacidade = 1;
-    static const int periodo = 1;
+    static const int periodo = Settings::lancador_recarga;
     inline static const string itens_validos = "fsgpiak";
 };
 

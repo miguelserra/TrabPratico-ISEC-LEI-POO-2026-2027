@@ -5,6 +5,7 @@
 #ifndef POSICAOFABRICA_H
 #define POSICAOFABRICA_H
 
+
 //Forward Declaration
 class Terreno; //Usei o chatGPT aqui - tava a ter circularidade de declarações
 class Maquina;

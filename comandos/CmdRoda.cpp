@@ -6,40 +6,28 @@
 
 Comando::OutputComando CmdRoda::executa(Fabrica*& pfab_ref, const string &argumentos) {
 
-    if (pfab_ref == nullptr) {
-        escreveOutput(false,"[FALHOU] Crie ou Carregue um fabrica antes de invocar este comando");
-        return obtemOutput();
-    }
+    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
-    string posicao;
     string dir;
-    string texto_a_mais;
 
-    iss_args >> posicao;
+
+    pair<int, int> coord_out_byref;
+    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    auto [linha, coluna] = coord_out_byref;
+
     iss_args >> dir;
-
-
-    if (processaInput(pfab_ref, posicao) != 0) {
-        escreveOutput(false,"[FALHOU] Posicao de fabrica invalida");
-        return obtemOutput();
-    }
-
     //usei string para contemplar input multi caracter
     if (dir != "c" && dir != "b" && dir != "e" && dir != "d") {
         escreveOutput(false,"[FALHOU] Direcao de saida invalida");
         return obtemOutput();
     }
 
-    iss_args >> texto_a_mais;
-    if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
-        return obtemOutput();
-    }
+    if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     /////////////////////////////////////////////////////////////////////////////////////////////////7
 
-    if (!pfab_ref->rodaMaquina(dir[0], obtemLinhaInput(), obtemColunaInput())) {
+    if (!pfab_ref->rodaMaquina(dir[0], linha, coluna)) {
         escreveOutput(false,"[FALHA] Falha ao tentar rodar a maquina");
         return obtemOutput();
     }

@@ -4,37 +4,55 @@
 
 #include "Comando.h"
 
-Comando::Comando() : linha(-1), coluna(-1){}
-
-void Comando::escreveOutput( bool sucesso, string msg_erro ) {
-    resultado.escreve(sucesso, msg_erro);
+void Comando::escreveOutput( bool deve_imprimir_fab, string msg_output, bool terminar_programa) {
+    resultado.escreve(deve_imprimir_fab, msg_output, terminar_programa);
 }
 
 Comando::OutputComando Comando::obtemOutput() {
     return resultado;
 }
 
-
-int Comando::processaInput( Fabrica*& pfab_ref, const string& posicao ) {
-
-    linha = posicao.at(0) - 'a';
-    coluna = posicao.at(1) - 'a';
-
-    if ( posicao.length() != 2 ) {
-        return 1;
+bool Comando::verificaFabricaCriada(Fabrica* pfab) {
+    if (pfab == nullptr) {
+        escreveOutput(false,msg_falha_fabrica_null);
+        return false;
     }
-
-    if ( linha < 0 || linha >= pfab_ref->obtemNumLinhas() || coluna < 0 || coluna >= pfab_ref->obtemNumColunas() ){
-        return 1;
-    }
-
-    if ( !pfab_ref->obtemTerrenoAceitaMaquinas(linha, coluna) ) {
-        return 2;
-    }
-
-    return 0;
+    return true;
 }
 
-int Comando::obtemLinhaInput() const    { return linha; }
-int Comando::obtemColunaInput() const   { return coluna; }
+
+bool Comando::verificaTextoAMais(istringstream& iss_args) {
+
+    iss_args >> ws; //elimina espacos em branco no inico
+    string texto_a_mais;
+    if (iss_args >> texto_a_mais) {
+        escreveOutput(false, msg_falha_demasiados_args);
+        return false;
+    }
+    return true;
+}
+
+
+bool Comando::processaInputPosicao(Fabrica*& pfab_ref, istringstream& iss_args, pair<int, int>& coordenadas_output_byref) {
+
+    string posicao;
+
+    iss_args >> ws; //elimina espacos em branco no inico
+    iss_args >> posicao;
+
+    if (posicao.length() != 2) {
+        escreveOutput(false, msg_falha_pos_fabrica_invalida);
+        return false;
+    }
+
+    int linha = posicao.at(0) - 'a';
+    int coluna = posicao.at(1) - 'a';
+    if ( linha < 0 || linha >= pfab_ref->obtemNumLinhas() || coluna < 0 || coluna >= pfab_ref->obtemNumColunas() ){
+        escreveOutput(false,msg_falha_pos_fabrica_invalida);
+        return false;
+    }
+
+    coordenadas_output_byref = {linha, coluna};
+    return true;
+}
 

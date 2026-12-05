@@ -4,6 +4,22 @@
 
 #include "Engenheiro.h"
 
+
 int Engenheiro::proximo_id = 0;
 
-Engenheiro::Engenheiro(string nome) : nome(nome), id(++proximo_id), pmaquina_associada(nullptr) {}
+Engenheiro::Engenheiro(string nome) : nome(nome), id(++proximo_id) {}
+
+
+int Engenheiro::obtemId() const                 { return id; }
+string Engenheiro::obtemNome() const            { return nome; }
+int Engenheiro::obtemCustoContratacao() const   { return custo_contratacao; }
+int Engenheiro::obtemCustoSalarial() const      { return salario; }
+int Engenheiro::obtemGanhoProdutividade() const { return reducao_duracao; }
+
+void Engenheiro::atribuiMaquina(Maquina* pmaq)     { pmaquina_atribuida = pmaq; }
+Maquina* Engenheiro::obtemMaquinaAtribuida() const { return pmaquina_atribuida; }
+
+string Engenheiro::obtemInfo() const {
+    return "por implementar";
+}
+

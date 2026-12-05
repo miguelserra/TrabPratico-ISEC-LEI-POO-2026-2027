@@ -14,6 +14,8 @@ class Terreno {
 public:
     virtual ~Terreno() = default;
 
+    static Terreno* criaTerrenoPorSimbolo(char simbolo);
+
     char obtemSimbolo() const;
     int obtemQuantidadeMateriaPrima() const;
     string obtemDesignacao() const;

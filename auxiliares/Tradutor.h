@@ -14,6 +14,7 @@ public:
     static string traduzCood2ABC(int linha, int coluna);
     static string traduzSimboloItem(char simbolo);
     static string traduzSimboloMaquina(char simbolo);
+    static string traduzCharDirecao(char dir);
 };
 
 

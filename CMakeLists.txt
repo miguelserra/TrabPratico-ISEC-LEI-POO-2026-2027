@@ -16,6 +16,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/Comando.h
         comandos/CmdAjuda.cpp
         comandos/CmdAjuda.h
+        comandos/CmdFim.cpp
+        comandos/CmdFim.h
         comandos/InterfaceControlo.cpp
         comandos/InterfaceControlo.h
         comandos/CmdFabrica.cpp
@@ -82,4 +84,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         terrenos/DepositoSilicio.h
         engenheiros/Engenheiro.cpp
         engenheiros/Engenheiro.h
+        comandos/CmdDespede.cpp
+        comandos/CmdDespede.h
+        comandos/CmdAtribui.cpp
+        comandos/CmdAtribui.h
 )

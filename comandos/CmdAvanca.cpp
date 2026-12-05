@@ -7,7 +7,7 @@
 Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argumentos) {
 
     if (pfab_ref == nullptr) {
-        escreveOutput(false,"[FALHOU] Crie ou Carregue um fabrica antes de invocar este comando");
+        escreveOutput(false,msg_falha_fabrica_null);
         return obtemOutput();
     }
 
@@ -23,11 +23,7 @@ Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argu
     }
     instantes = instantes==0 ? 1: instantes; //se avanca veio sem args
 
-    iss_args >> texto_a_mais;
-    if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
-        return obtemOutput();
-    }
+    if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////
 

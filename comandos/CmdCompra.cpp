@@ -5,96 +5,69 @@
 #include <sstream>
 #include "CmdCompra.h"
 #include "CmdFabrica.h"
-#include "../maquinas/Silo.h"
-#include "../maquinas/Perfuradora.h"
-#include "../maquinas/Refinaria.h"
-#include "../maquinas/Transportador.h"
-#include "../maquinas/Oficina.h"
-#include "../maquinas/Lancador.h"
+#include "../auxiliares/Tradutor.h"
+
 
 Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argumentos) {
 
-    if (pfab_ref == nullptr) {
-        escreveOutput(false,"[FALHOU] Crie ou Carregue um fabrica antes de invocar este comando");
-        return obtemOutput();
-    }
+    // VALIDACA0 FAB ///////////////////////////////////////////////////////////////////////////////////////////
+
+    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+
+    // VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
     istringstream iss_args(argumentos);
-    string tipo;
-    string posicao;
+    string tipo_maq;
     string dir;
-    string texto_a_mais;
-    int res;
 
-    iss_args >> tipo;
-    iss_args >> posicao;
-    iss_args >> dir;
+    //tenho que extrair o tipo_maq primeiro para passar o istreamstring ao metodo da classe Comando
+    iss_args >> tipo_maq;
 
-    res = processaInput(pfab_ref, posicao);
-    if (res !=0) {
-        if (res == 1) { escreveOutput(false,"[FALHOU] Posicao de fabrica invalida"); }
-        if (res == 2) { escreveOutput(false,"[FALHOU] Posicao escolhida tem uma Cratera"); }
+    pair<int, int> coord_out_byref;
+    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    auto [linha, coluna] = coord_out_byref;
+
+    if (linha == -1) {
+        escreveOutput(false,msg_falha_pos_fabrica_invalida);
         return obtemOutput();
     }
 
-    //usei string para contemplar input multi caracter
+    if (!pfab_ref->obtemPosicao(linha,coluna).obtemPtrTerreno()->aceitaMaquinas()) {
+        escreveOutput(false,"[FALHOU] Posicao escolhida tem uma Cratera");
+        return obtemOutput();
+    }
+
+    iss_args >> dir;
+    //usei string para contemplar input multi caracter (que acaba a dar em erro e rejeita comando)
     if (dir != "c" && dir != "b" && dir != "e" && dir != "d") {
         escreveOutput(false,"[FALHOU] Direcao de saida invalida");
         return obtemOutput();
     }
 
-    iss_args >> texto_a_mais;
-    if (iss_args) {
-        escreveOutput(false,"[FALHOU] Foram passados demasiados argumentos ao comando");
-        return obtemOutput();
-    }
+    if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    Maquina* pmaquina = nullptr;
-
-    int l = obtemLinhaInput();
-    int c = obtemColunaInput();
+    // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
+    //
     //usei string para contemplar input multi caracter
-    string nome_da_maquina;
-    if (tipo == "s") {
-        pmaquina = new Silo(l, c, dir[0]);
-        nome_da_maquina = "Silo";
-    }
-    else if (tipo == "p") {
-        pmaquina = new Perfuradora(l, c, dir[0]);
-        nome_da_maquina = "Perforadora";
-    }
-    else if (tipo == "r") {
-        pmaquina = new Refinaria(l, c, dir[0]);
-        nome_da_maquina = "Refinaria";
-    }
-    else if (tipo == "o") {
-        pmaquina = new Oficina(l, c, dir[0]);
-        nome_da_maquina = "Oficina";
-    }
-    else if (tipo == "t") {
-        pmaquina = new Transportador(l, c, dir[0]);
-        nome_da_maquina = "Transportador";
-    }
-    else if (tipo == "l") {
-        pmaquina = new Lancador(l, c, dir[0]);
-        nome_da_maquina = "Lancador";
-    }
-    else {
+
+    Maquina* pmaquina = Maquina::criaMaquinaNaFabrica(tipo_maq[0], linha, coluna, dir[0]);
+    if (pmaquina == nullptr){
         escreveOutput(false,"[FALHOU] Tipo de maquina desconhecido");
         return obtemOutput();
     }
 
-    res = pfab_ref->compraMaquina(pmaquina);
+    int res = pfab_ref->compraMaquina(pmaquina);
     if (res != 0) {
-        if (res == 1) { escreveOutput(false,"[FALHA] Saldo insuficiente para adquirir maquina"); }
-        if (res == 2) { escreveOutput(false,"[FALHA] Ja existe uma Maquina na posicao indicada"); }
+        if (res == 1) { escreveOutput(false,"[FALHOU] Saldo insuficiente para adquirir maquina"); }
+        if (res == 2) { escreveOutput(false,"[FALHOU] Ja existe uma Maquina na posicao indicada"); }
         delete pmaquina;
         return obtemOutput();
     }
 
-    string mensagem = "[SUCESSO] Maquina " + nome_da_maquina + " comprada e instalada";
+    string mensagem = "[SUCESSO] Maquina do tipo " + pmaquina->obtemDesignacao() + " comprada para a posicao "
+                    + Tradutor::traduzCood2ABC(linha,coluna)
+                    + " com direcao de saida para " + Tradutor::traduzCharDirecao(dir[0]);
+
     escreveOutput(true,mensagem);
     return obtemOutput();
 }
