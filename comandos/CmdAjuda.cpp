@@ -40,23 +40,25 @@ Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &a
         for (string nome_lista : comandos) {
             Comando* cmd = InterfaceControlo::criaComando(nome_lista);
             output << "\t" << cmd->ajuda(false) << endl;
+            delete cmd;
         }
         escreveOutput(false, output.str());
         return obtemOutput();
     }
-    else {
-        //"ajuda" + <espacos em branco> + comando pretendido
-        for (const string& nome_lista : comandos) {
-            if (comando_nome == nome_lista) {
-                Comando* cmd = InterfaceControlo::criaComando(comando_nome);
-                output << cmd->ajuda(true) << endl;
-                escreveOutput(false, output.str());
-                return obtemOutput();
-            }
+
+    //"ajuda" + <espacos em branco> + comando pretendido
+    for (const string& nome_lista : comandos) {
+        if (comando_nome == nome_lista) {
+            Comando* cmd = InterfaceControlo::criaComando(comando_nome);
+            output << cmd->ajuda(true) << endl;
+            delete cmd;
+            escreveOutput(false, output.str());
+            return obtemOutput();
         }
-        escreveOutput(false,"[FALHOU] Comando indicado nao existe na lista de comandos");
-        return obtemOutput();
     }
+    escreveOutput(false,"[FALHOU] Comando indicado nao existe na lista de comandos");
+    return obtemOutput();
+
 }
 
 string CmdAjuda::ajuda(bool ajuda_completa) const {

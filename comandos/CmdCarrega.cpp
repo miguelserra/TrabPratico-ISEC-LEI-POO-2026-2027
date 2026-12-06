@@ -10,7 +10,7 @@ CmdCarrega::CmdCarrega(){}
 
 Comando::OutputComando CmdCarrega::executa(Fabrica *&pfab_ref, const string &argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
 
     string nome_ficheiro;
     istringstream iss_args(argumentos);

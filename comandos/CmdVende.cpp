@@ -21,10 +21,10 @@ Comando::OutputComando CmdVende::executa(Fabrica *&pfab_ref, const string &argum
 
     if ( !pfab_ref->vendeMaquina(linha, coluna) ) {
         escreveOutput(false,"[FALHA] Falha ao tentar vender a maquina");
-        return obtemOutput();
+    }else {
+        escreveOutput(true,"[SUCESSO] Maquina vendida");
     }
 
-    escreveOutput(true,"[SUCESSO] Maquina vendida");
     return obtemOutput();
 }
 

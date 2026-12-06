@@ -61,7 +61,6 @@ Maquina * Maquina::criaMaquinaNaFabrica(char simbolo_maq, int pos_fab_linha, int
 string Maquina::opera(Fabrica& fabrica_ref) {
 
     //aqui processo todas as funcoes comuns a todas as maquinas (metodo é invocado nas classes derivadas)
-
     ostringstream output;
     string coordABC = obtemPosicaoABC();
 
@@ -108,10 +107,9 @@ string Maquina::opera(Fabrica& fabrica_ref) {
     }
 
 
-
     //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
     this->removePtrPrimeiroItem(); //remove da sua lista
-    output << designacao_maquina << " em " << coordABC << ": entregou " << plista_items[0]->obtemDesignacao();
+    output << designacao_maquina << " em " << coordABC << ": entregou " << designacao_item;
     output << " 'a sua vizinha" << endl;
 
     return output.str();//----fim
@@ -248,14 +246,21 @@ void Maquina::defineSimbolo(char novo_simbolo) {
     simbolo_maquina = novo_simbolo;
 }
 
+void Maquina::defineDirecao(char dir) {
+    direcao_saida = dir;
+}
 
+void Maquina::definePeriodoOperacao(int novo_periodo) {
+    periodo_operacao = novo_periodo;
+}
+
+void Maquina::adiciona1Engenheiro()         { ++num_engenheiros;            }
+void Maquina::remove1Engenheiro()           { --num_engenheiros;            }
+int Maquina::obtemNumEngenheiros() const    { return num_engenheiros;       }
 char Maquina::obtemDirecao() const          { return direcao_saida;         }
-void Maquina::defineDirecao(char dir)       { direcao_saida = dir;          }
 int Maquina::obtemCustoCompra() const       { return custo_compra;          }
 int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
 int Maquina::obtemCapacidade() const        { return capacidade;            }
 int Maquina::obtemNumItensTotal() const     { return num_itens;             }
 char Maquina::obtemSimbolo() const          { return simbolo_maquina;       }
 string Maquina::obtemDesignacao() const     { return designacao_maquina;  }
-void Maquina::adiciona1Engenheiro()         { ++num_engenheiros;            }
-void Maquina::remove1Engenheiro()           { --num_engenheiros;            }

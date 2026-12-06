@@ -14,6 +14,12 @@ Oficina::Oficina(int linha, int coluna, char direcao)
 
 string Oficina::opera(Fabrica &fabrica_ref) {
 
+    //efeito de melhoria dos engenheiros
+    int novo_periodo = Oficina::periodo - Maquina::obtemNumEngenheiros();
+    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
     ostringstream output;
     output << Maquina::opera(fabrica_ref);
     string coordABC = Maquina::obtemPosicaoABC();

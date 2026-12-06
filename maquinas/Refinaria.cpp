@@ -10,6 +10,12 @@ Refinaria::Refinaria(int linha, int coluna, char direcao)
 
 string Refinaria::opera(Fabrica &fabrica_ref) {
 
+    //efeito de melhoria dos engenheiros
+    int novo_periodo = Refinaria::periodo - Maquina::obtemNumEngenheiros();
+    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
     ostringstream output;
     output << Maquina::opera(fabrica_ref);
 
@@ -25,11 +31,12 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
         return output.str();
     }
 
-    //guardar item na lista
     Item* pitem_transformado = pitem->transforma();
-    Maquina::trocaItem(pitem_transformado);
+    if (pitem_transformado != nullptr) {
+        Maquina::trocaItem(pitem_transformado);
+        output << "Refinaria na posicao " << coordABC << ": produziu " << pitem_transformado->obtemDesignacao() << endl;
+    }
 
-    output << "Refinaria na posicao " << coordABC << ": produziu " << pitem_transformado->obtemDesignacao() << endl;
     return output.str();
 }
 

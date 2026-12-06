@@ -12,16 +12,15 @@ Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argu
     }
 
     istringstream iss_args(argumentos);
-    int instantes = 0;
+    int instantes = 1;
     string texto_a_mais;
 
     iss_args >> ws; //elimina espacos em branco no inico
 
-    if ( !iss_args.eof() && !(iss_args >> instantes) ) {
+    if ( !iss_args.eof() && (!(iss_args >> instantes) || instantes < 1) ) {
         escreveOutput(false,"[FALHOU] Numero ou formato de instantes introduzido invalido");
         return obtemOutput();
     }
-    instantes = instantes==0 ? 1: instantes; //se avanca veio sem args
 
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 

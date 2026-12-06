@@ -28,35 +28,22 @@ Comando::OutputComando CmdAtribui::executa(Fabrica*& pfab_ref, const string &arg
 
     pair<int, int> coord_out_byref;
     if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
-    auto [linha, coluna] =coord_out_byref;
+    auto [linha, coluna] = coord_out_byref;
 
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
 
     string mensagem;
-    string ofertaIA[5] = {"Claude Fable 5.2",
-                        "ChatGPT-6.2 Astra",
-                        "Gemini 4 Neon",
-                        "SpaceX Grok 4.7",
-                        "Homem da Situacao Dramatica"};
+    int res = pfab_ref->atribuiEngenheiro(id_eng, linha, coluna);
 
-    int idx = Random::getRandom(4);
-
-
-    if (linha == -2) {
-        mensagem = "[FALHOU] ID indicado nao corresponde ao de nenhum engenheiro da fabrica";
+    if (res != 0) {
+        if (res == 1) { mensagem = "[FALHOU] ID indicado nao corresponde ao de nenhum engenheiro da fabrica"; }
+        if (res == 2) { mensagem = "[FALHOU] Posicao indicada nao tem maquina instalada"; }
         escreveOutput(false, mensagem);
-    }else if (linha == -1) {
-        mensagem = "[SUCESSO] Engenheiro com ID=" + to_string(id_eng)
-                 + " estava livre e foi prontamente despedido, sendo substituido com sucesso pelo modelo de superinteligencia "
-                 + ofertaIA[idx];
-        escreveOutput(true, mensagem);
     }else {
-        string coordABC = Tradutor::traduzCood2ABC(linha,coluna);
-        mensagem = "[SUCESSO] Engenheiro com ID=" + to_string(id_eng) + " estava destacado na maquina na posicao "
-                 + coordABC + " e foi prontamente despedido, sendo substituido com sucesso pelo modelo de superinteligencia "
-                 + ofertaIA[idx];
+        mensagem = "[SUCESSO] Engenheiro com ID=" + to_string(id_eng)
+                 + " atribuido a maquina em " + Tradutor::traduzCood2ABC(linha, coluna);
         escreveOutput(true, mensagem);
     }
 

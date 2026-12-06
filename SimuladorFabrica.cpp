@@ -58,7 +58,6 @@ void SimuladorFabrica::inicia() {
 
         if (resposta.obtemFlagTerminarPrograma()) {
             cout << resposta.obterMsg() << endl;
-            delete pfabrica;
             return;
         }
 
@@ -153,7 +152,7 @@ string SimuladorFabrica::printInformacaoFabrica() {
 
     istringstream iss_mapa_fabrica(pfabrica->obtemMapaTerrenos());
     string linha_mapa_fabrica;
-    for (int nl=fabrica_div.l0; nl<fabrica_div.l1; ++nl) {
+    for (int nl=fabrica_div.l0; nl<=fabrica_div.l1; ++nl) {
         getline(iss_mapa_fabrica, linha_mapa_fabrica);
         ecra.definePosicaoCursor(nl, fabrica_div.c0);
         ecra.escreveTexto(linha_mapa_fabrica);

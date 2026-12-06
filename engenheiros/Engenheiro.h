@@ -21,7 +21,8 @@ public:
     int obtemId() const;
     string obtemNome() const;
     int obtemCustoContratacao() const;
-    int obtemCustoSalarial() const;
+
+    static int obtemCustoSalarial();
     int obtemGanhoProdutividade() const;
     string obtemInfo() const;
 

@@ -22,6 +22,10 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
 
     //tenho que extrair o tipo_maq primeiro para passar o istreamstring ao metodo da classe Comando
     iss_args >> tipo_maq;
+    if (tipo_maq.length()>1) {
+        escreveOutput(false,"[FALHOU] Tipo de maquina desconhecido");
+        return obtemOutput();
+    }
 
     pair<int, int> coord_out_byref;
     if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
@@ -49,6 +53,8 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
     // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
     //
     //usei string para contemplar input multi caracter
+
+
 
     Maquina* pmaquina = Maquina::criaMaquinaNaFabrica(tipo_maq[0], linha, coluna, dir[0]);
     if (pmaquina == nullptr){

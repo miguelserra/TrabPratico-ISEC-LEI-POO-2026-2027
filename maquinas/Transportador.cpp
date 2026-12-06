@@ -16,7 +16,7 @@ string Transportador::opera(Fabrica &fabrica_ref) {
     output << Maquina::opera(fabrica_ref);
 
     if (Maquina::obtemNumItensTotal() == 0) {
-        Maquina::defineSimbolo( simboloDirTransportador.at(Maquina::obtemSimbolo()) );
+        Maquina::defineSimbolo( simboloDirTransportador.at(Maquina::obtemDirecao()) );
     }else {
         Maquina::defineSimbolo( Maquina::obtemPtrPrimeiroItem()->obtemSimbolo() );
     }

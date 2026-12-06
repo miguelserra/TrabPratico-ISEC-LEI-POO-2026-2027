@@ -26,6 +26,7 @@ public:
 
     void adiciona1Engenheiro();
     void remove1Engenheiro();
+    int obtemNumEngenheiros() const;
     int obtemCustoCompra() const;
     int obtemCustoMelhoria() const;
     char obtemSimbolo() const;
@@ -55,6 +56,7 @@ protected:
 
     void adicionaPtrItem(Item *pitem);
     void defineSimbolo(char novo_simbolo);
+    void definePeriodoOperacao(int novo_periodo);
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;

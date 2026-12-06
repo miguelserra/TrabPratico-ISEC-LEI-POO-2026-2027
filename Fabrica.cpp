@@ -125,6 +125,12 @@ Fabrica::Fabrica(const string&  nome_ficheiro_txt)
 
 }
 
+Fabrica::~Fabrica() {
+    for (auto& [id, peng] : map_ptr_engenheiros) {
+        delete peng;
+    }
+}
+
 
 bool Fabrica::criaPosicoesFabrica(const vector<vector<char>> &mapa) {
 
@@ -158,7 +164,7 @@ string Fabrica::avancaInstante() {
             throw invalid_argument("[FALHOU] Set de posicoes com maquina devolveu ponteiro nulo para maquina");
         }
 
-        pmaquina->opera(*this);
+        output << pmaquina->opera(*this);
         auto[l, c] = pmaquina->obtemCoordPosFabrica();
         string coordABC = Tradutor::traduzCood2ABC(l,c);
 
@@ -173,6 +179,8 @@ string Fabrica::avancaInstante() {
             output << designacao_terr << " esgotado em " << coordABC << endl;
         }
     }
+
+    saldo_creditos -= Engenheiro::obtemCustoSalarial() * (int)map_ptr_engenheiros.size();
 
     return output.str();
 }
@@ -195,38 +203,8 @@ string Fabrica::obtemMapaTerrenos() const{
     return output.str();
 }
 
-/*
-string Fabrica::obtemMapaMaquinas() const{
-    ostringstream output;
-    for (int l=0; l<num_linhas; ++l) {
-        for (int c=0; c<num_colunas; ++c){
-            Maquina* pmaquina = posicoes[l][c].obtemPtrMaquina();
-            output << (pmaquina == nullptr ? '?' : pmaquina->obtemSimbolo());
-        }
-        output << endl;
-    }
-    return output.str();
-}
 
-string Fabrica::obtemMapaItens() const{
-    ostringstream output;
-    for (int l=0; l<num_linhas; ++l) {
-        for (int c=0; c<num_colunas; ++c){
-            Maquina* pmaquina = posicoes[l][c].obtemPtrMaquina();
-            if (pmaquina == nullptr) {
-                output << ' ';
-                continue;
-            }
-            Item* pitem = pmaquina->obtemPtrPrimeiroItem();
-            output << (pitem == nullptr ? '?' : pitem->obtemSimbolo());
-        }
-        output << endl;
-    }
-    return output.str();
-}
-*/
-
-string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) {
+string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) const {
 
     Terreno* pterreno = posicoes[linha][coluna].obtemPtrTerreno();
     Maquina* pmaquina = posicoes[linha][coluna].obtemPtrMaquina();
@@ -284,19 +262,38 @@ bool Fabrica::contrataEngenheiro(Engenheiro* peng) {
 
 }
 
+int Fabrica::atribuiEngenheiro(int id_engenheiro, int linha, int coluna) {
+
+    auto it = map_ptr_engenheiros.find(id_engenheiro);
+
+    if ( it == map_ptr_engenheiros.end() ) { return 1; } //engenheiro não existe
+
+    Engenheiro* peng = it->second;
+    Maquina* pmaq_atual = peng->obtemMaquinaAtribuida();
+    Maquina* pmaq_nova = posicoes[linha][coluna].obtemPtrMaquina();
+
+    if (pmaq_nova == nullptr) { return 2; } //psosicao sem maquina
+
+    if (pmaq_atual != nullptr) { pmaq_atual->remove1Engenheiro(); }
+    pmaq_nova->adiciona1Engenheiro();
+    peng->atribuiMaquina(pmaq_nova);
+
+    return 0;
+
+}
+
 pair<int,int> Fabrica::substituiPorIA(int id_do_desgracado) {
     //engenheiro vai de ferias permanentes
 
     auto it = map_ptr_engenheiros.find(id_do_desgracado);
 
-    if ( it == map_ptr_engenheiros.end() ) {
-        return {-2,-2}; //engenheiro não existe
-    }
+    if ( it == map_ptr_engenheiros.end() ) { return {-2,-2}; } //engenheiro não existe
 
+    Engenheiro* peng = it->second;
     Maquina* pmaq = it->second->obtemMaquinaAtribuida();
 
     map_ptr_engenheiros.erase(it);
-    delete it->second;
+    delete peng;
     num_engenheiros--;
 
     if (pmaq != nullptr) {
@@ -311,12 +308,19 @@ pair<int,int> Fabrica::substituiPorIA(int id_do_desgracado) {
 bool Fabrica::vendeMaquina(int linha, int coluna) {
 
     PosicaoFabrica& pos_ref = posicoes[linha][coluna];
-    Maquina* pmaquina = pos_ref.obtemPtrMaquina();
-    if (pmaquina == nullptr) { return false; }
+    Maquina* pmaq = pos_ref.obtemPtrMaquina();
+    if (pmaq == nullptr) { return false; }
 
-    int custo_de_compra = pmaquina->obtemCustoCompra();
+    int custo_de_compra = pmaq->obtemCustoCompra();
     if (custo_de_compra < 0) {
         return false;
+    }
+
+    //remove associacao de engs
+    for ( auto& [id, peng] : map_ptr_engenheiros ) {
+        if (pmaq == peng->obtemMaquinaAtribuida()) {
+            peng->atribuiMaquina(nullptr);
+        }
     }
 
     pos_ref.removeMaquina();

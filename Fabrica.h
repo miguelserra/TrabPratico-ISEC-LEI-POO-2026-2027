@@ -25,14 +25,14 @@ public:
 
     Fabrica(int numero_linhas, int numero_colunas);
     Fabrica(const string& nome_ficheiro_txt);
-
+    ~Fabrica();
 
     int obtemNumLinhas() const;
     int obtemNumColunas() const;
     string obtemMapaTerrenos() const;
 
     PosicaoFabrica& obtemPosicao(int linha, int coluna);
-    string obtemInfoCompletaPosicao(int linha, int coluna);
+    string obtemInfoCompletaPosicao(int linha, int coluna) const;
 
     bool terrenoAceitaMaquinas(int linha, int coluna);
     int compraMaquina(Maquina* pmaquina);
@@ -41,7 +41,8 @@ public:
     int obtemNumMaquinas() const;
 
     bool contrataEngenheiro(Engenheiro *peng);
-    bool atribuiEngenheiro(int id_engenheiro, int linha, int coluna);
+
+    int atribuiEngenheiro(int id_engenheiro, int linha, int coluna);
     pair<int,int> substituiPorIA(int id_engenheiro);
     int obtemNumEngenheiros() const;
 
@@ -54,6 +55,7 @@ public:
 
 private:
     bool criaPosicoesFabrica(const vector<vector<char>>& mapa);
+
 
 private:
     vector<vector<PosicaoFabrica>> posicoes;

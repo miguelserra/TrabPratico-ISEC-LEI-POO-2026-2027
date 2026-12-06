@@ -8,7 +8,7 @@
 
 Comando::OutputComando CmdFabrica::executa(Fabrica*& pfab_ref, const string& argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
 
     int num_linhas, num_colunas;
     istringstream iss_args(argumentos);
