@@ -82,6 +82,7 @@ bool Oficina::investimentoMelhoria() {
     }
     int p_op = Maquina::obtemPeriodoOperacao();
     definePeriodoOperacao(p_op-1);
+    recebeu_melhoria = true;
     return true;
 }
 

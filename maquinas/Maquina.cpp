@@ -60,30 +60,28 @@ Maquina * Maquina::criaMaquinaNaFabrica(char simbolo_maq, int pos_fab_linha, int
 
 string Maquina::perdeItem() {
 
-    ostringstream output;
-    string coordABC = obtemPosicaoABC();
-
-    if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) > prob_perder_item) {
+    if (num_itens == 0 || plista_items == nullptr ||
+        Random::getRandom(100) > prob_perder_item) {
         return "";
-    }
+        }
 
     Item* pitem = plista_items[0];
     string designacao_item = pitem->obtemDesignacao();
+
     removePtrPrimeiroItem();
     delete pitem;
 
-    string designacaoItemPerdido = perdeItem();
-    if (!designacaoItemPerdido.empty()){
-        output << designacao_maquina << " em " << coordABC << ": perdeu item " << designacaoItemPerdido << endl;
-    }
+    ostringstream output;
+    output << designacao_maquina << " em " << obtemPosicaoABC()
+           << ": perdeu item " << designacao_item << endl;
 
     return output.str();
+
 }
 
 string Maquina::transfereItem(Fabrica &fab_ref) {
 
     ostringstream output;
-    string coordABC = obtemPosicaoABC();
 
     Item* pitem = obtemPtrPrimeiroItem();
     if (pitem == nullptr || !itemNaLista(pitem, itens_que_envia)) { //tem item para entregar? É SUPOSTE ENVIAR?
@@ -111,14 +109,14 @@ string Maquina::transfereItem(Fabrica &fab_ref) {
     //ela aceita?
     if (!pvizinha->recebePtrItem( pitem ) ) {
         pitem->guardInstanteUltimaMovimentacao(instante_anterior);
-        output << designacao_maquina << " em " << coordABC << ": vizinha rejeitou receber ";
+        output << designacao_maquina << " em " << obtemPosicaoABC() << ": vizinha rejeitou receber ";
         output << pitem->obtemDesignacao() << endl;
         return output.str();
     }
 
     //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
     this->removePtrPrimeiroItem(); //remove da sua lista
-    output << designacao_maquina << " em " << coordABC << ": entregou " << designacao_item;
+    output << designacao_maquina << " em " << obtemPosicaoABC() << ": entregou " << designacao_item;
     output << " 'a sua vizinha" << endl;
     return output.str();
 }

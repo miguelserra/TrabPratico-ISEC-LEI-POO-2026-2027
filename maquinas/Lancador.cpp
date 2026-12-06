@@ -32,7 +32,12 @@ string Lancador::opera(Fabrica &fabrica_ref) {
 
     // PERDE ITEM? (NAO APAGAR!!!! DIFERENTE DOS OUTROS!!!
     // »»»» NAO CHAMA MAQUINA::OPERA DA CLASSE BASE PORQUE NAO TRANSFERE E O PERDE ITEM É SO NO LANÇAMENTO|!!!
-    output << Maquina::perdeItem();
+    string perda = Maquina::perdeItem();
+    output << perda;
+
+    if (!perda.empty()) {
+        return output.str();
+    }
 
     // PROCESSO DE LANCAMENTO -------------------------------------------------------------------------------------------
     string designacao_item = pitem->obtemDesignacao();

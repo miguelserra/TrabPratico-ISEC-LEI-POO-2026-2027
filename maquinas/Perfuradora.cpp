@@ -44,12 +44,14 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
         return output.str();
     }
 
+    //guardar item na lista
+    Maquina::adicionaPtrItem(pitem);
+
+    output << "Perfuradora na posicao " << coordABC << ": extraiu " << pitem->obtemDesignacao() << endl;
+
     //PERDFE ITEM APOS RECOLHER?
     output << Maquina::perdeItem();
 
-    //guardar item na lista
-    Maquina::adicionaPtrItem(pitem);
-    output << "Perfuradora na posicao " << coordABC << ": extraiu " << pitem->obtemDesignacao() << endl;
     return output.str();
 
 }
