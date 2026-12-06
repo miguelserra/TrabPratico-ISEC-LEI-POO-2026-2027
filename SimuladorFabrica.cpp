@@ -137,9 +137,26 @@ void SimuladorFabrica::preparaInterfaceGrafica() {
 
 string SimuladorFabrica::printInformacaoFabrica() {
 
+    //MAPA DA FABRICA-------------------------------------------
+
+    ecra.limpaBuffer(fabrica_div.l0, fabrica_div.c0,
+                     fabrica_div.l1, fabrica_div.c1);
+
+    istringstream iss_mapa_fabrica(pfabrica->obtemMapaTerrenos());
+
+    string linha_mapa_fabrica;
+
+    for (int nl = fabrica_div.l0; nl <= fabrica_div.l1; ++nl) {
+
+        getline(iss_mapa_fabrica, linha_mapa_fabrica);
+
+        ecra.definePosicaoCursor(nl, fabrica_div.c0);
+        ecra.escreveTexto(linha_mapa_fabrica);
+    }
+
     ecra.limpaBuffer( painel_div.l0, painel_div.c0, painel_div.l1, painel_div.c1 );
 
-    // QUANTIDADE  ---------------------------------------------
+    //QUANTIDADE  ---------------------------------------------
 
     if (ecra.definePosicaoCursor(painel_div.l0, painel_div.c0))
         ecra.escreveTexto("Instante: " + to_string(pfabrica->obtemInstante()));
@@ -156,7 +173,7 @@ string SimuladorFabrica::printInformacaoFabrica() {
     if (ecra.definePosicaoCursor(painel_div.l0+5, painel_div.c0))
         ecra.escreveTexto("No ultimo instante: ");
 
-    // OUTPUTS DO ULTIMO INSTANTE ---------------------------------------------
+    //OUTPUTS DO ULTIMO INSTANTE ---------------------------------------------
 
     istringstream iss(pfabrica->resumoUltimoInstante());
 

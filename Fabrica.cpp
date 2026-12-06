@@ -153,7 +153,6 @@ string Fabrica::avancaInstante() {
     ostringstream output;
 
     ++instante;
-    output << "Instante: " << instante << endl;
 
     for (PosicaoFabrica* ppos : set_ptr_posicoes_com_maquina) {
 
@@ -379,8 +378,8 @@ string Fabrica::obtemInfoCompleta() const {
 
 
     // MAQUINAS //////////////////////////////////////////////////
-    output <<  string(31, '-') << endl;
-    output  << "MAQUINAS [total = " << num_maquinas << "]" << endl;
+    output << endl << string(31, '-') << endl;
+    output << "MAQUINAS [total = " << num_maquinas << "]" << endl;
 
     for (auto* ppos : set_ptr_posicoes_com_maquina) {
 
@@ -388,11 +387,11 @@ string Fabrica::obtemInfoCompleta() const {
 
         if (pmaq == nullptr) { continue; }
 
-        output << "> Pos " << pmaq->obtemPosicaoABC() << " - " << pmaq->obtemDesignacao() << " - ";
+        output << "> Pos " << pmaq->obtemPosicaoABC() << " -> " << pmaq->obtemDesignacao() << " -> Saida: ";
         output << Tradutor::traduzCharDirecao( pmaq->obtemDirecao() ) << endl;
 
-        output << "   | Itens: " << pmaq->listaItems() << endl;
-        output << "   | Engenheiros: ";
+        output << "  | Itens: " << pmaq->listaItems() << endl;
+        output << "  | Engenheiros: ";
 
         for (const auto& [id, peng] : map_ptr_engenheiros) {
 
@@ -410,8 +409,8 @@ string Fabrica::obtemInfoCompleta() const {
 
     // ENGENHEIROS ///////////////////////////////////////////////
 
-    output <<  string(31, '-') << endl;
-    output << endl << "ENGENHEIROS [total = " << num_engenheiros << "]" << endl;
+    output << endl <<  string(31, '-') << endl;
+    output << "ENGENHEIROS [total = " << num_engenheiros << "]" << endl;
 
     for (const auto& [id, peng] : map_ptr_engenheiros) {
         output << "> " << peng->obtemInfo() << endl;
@@ -419,7 +418,7 @@ string Fabrica::obtemInfoCompleta() const {
 
     // ITENS EXPORTADOS //////////////////////////////////////////
 
-    output <<  string(31, '-') << endl;
+    output << endl <<  string(31, '-') ;
     output << endl << "EXPORTACOES" << endl;
 
     for (char simbolo : string("fsgpiak")) {
