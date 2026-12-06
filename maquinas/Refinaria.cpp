@@ -18,7 +18,8 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
+    output << Maquina::perdeItem();
+    output << Maquina::transfereItem(fabrica_ref);
 
     //PROCESSO DE TRANSFORMACAO ----------------------------------------------------------------------------------------
     //verifica se esta em condiçoes de transformar materia prima

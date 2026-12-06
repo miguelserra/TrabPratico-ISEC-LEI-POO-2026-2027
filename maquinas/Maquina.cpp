@@ -58,45 +58,55 @@ Maquina * Maquina::criaMaquinaNaFabrica(char simbolo_maq, int pos_fab_linha, int
 }
 
 
-string Maquina::opera(Fabrica& fabrica_ref) {
+string Maquina::perdeItem() {
 
-    //aqui processo todas as funcoes comuns a todas as maquinas (metodo é invocado nas classes derivadas)
     ostringstream output;
     string coordABC = obtemPosicaoABC();
 
-    //PERDE ITEM? ------------------------------------------------------------------------------------------------------
+    if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) > prob_perder_item) {
+        return "";
+    }
+
+    Item* pitem = plista_items[0];
+    string designacao_item = pitem->obtemDesignacao();
+    removePtrPrimeiroItem();
+    delete pitem;
+
     string designacaoItemPerdido = perdeItem();
     if (!designacaoItemPerdido.empty()){
         output << designacao_maquina << " em " << coordABC << ": perdeu item " << designacaoItemPerdido << endl;
     }
 
-    //TRANSFERE ITEM ---------------------------------------------------------------------------------------------------
-    //tem item para entregar?
+    return output.str();
+}
+
+string Maquina::transfereItem(Fabrica &fab_ref) {
+
+    ostringstream output;
+    string coordABC = obtemPosicaoABC();
 
     Item* pitem = obtemPtrPrimeiroItem();
-    if (pitem == nullptr || !itemNaLista(pitem, itens_que_envia)) {
-        return output.str();
+    if (pitem == nullptr || !itemNaLista(pitem, itens_que_envia)) { //tem item para entregar? É SUPOSTE ENVIAR?
+        return "";
     }
 
     //ja foi movido no instante atual? return
-    if (pitem->obtemInstanteUltimaMovimentacao() == fabrica_ref.obtemInstante()) {
-        return output.str();
+    if (pitem->obtemInstanteUltimaMovimentacao() == fab_ref.obtemInstante()) {
+        return "";
     }
 
     //se tem item para entregar
-    Maquina* pvizinha = obtemPtrMaquinaVizinha(fabrica_ref);
+    Maquina* pvizinha = obtemPtrMaquinaVizinha(fab_ref);
     //tem maq vizinha?
     if (pvizinha == nullptr) {
-        //output << "Maquina em " << coordABC << ": sem vizinha na posicao de saida para entregar item" << endl;
-        return output.str();
+        return "";
     }
-
 
     string designacao_item = pitem->obtemDesignacao();
     int instante_anterior = pitem->obtemInstanteUltimaMovimentacao();
 
     //etiqueta no item que vai ser movimentado -> TEM QUE SER AQUI PORQUE PODE SER APAGADO NA OFICINA
-    pitem->guardInstanteUltimaMovimentacao( fabrica_ref.obtemInstante() );
+    pitem->guardInstanteUltimaMovimentacao( fab_ref.obtemInstante() );
 
     //ela aceita?
     if (!pvizinha->recebePtrItem( pitem ) ) {
@@ -106,13 +116,11 @@ string Maquina::opera(Fabrica& fabrica_ref) {
         return output.str();
     }
 
-
     //se tudo ok, encontrou vizinha que aceitou item, por isso tira da sua lista o ponteiro do item
     this->removePtrPrimeiroItem(); //remove da sua lista
     output << designacao_maquina << " em " << coordABC << ": entregou " << designacao_item;
     output << " 'a sua vizinha" << endl;
-
-    return output.str();//----fim
+    return output.str();
 }
 
 
@@ -191,8 +199,8 @@ void Maquina::removePtrPrimeiroItem() {
     }
 }
 
-bool Maquina::itemNaLista(Item*& pitem, string lista_simbolos_items) {
-    for (char& simbolo_map : lista_simbolos_items ) {
+bool Maquina::itemNaLista(const Item *pitem, const string &lista_simbolos_items) {
+    for (char simbolo_map : lista_simbolos_items ) {
         if (pitem->obtemSimbolo() == simbolo_map) {
             return true;
         }
@@ -228,17 +236,6 @@ void Maquina::adicionaPtrItem(Item *pitem) {
     num_itens++;
 }
 
-
-string Maquina::perdeItem() {
-    if (num_itens == 0 || plista_items == nullptr || Random::getRandom(100) > prob_perder_item) {
-        return "";
-    }
-    Item* pitem = plista_items[0];
-    string designacao_item = pitem->obtemDesignacao();
-    removePtrPrimeiroItem();
-    delete pitem;
-    return designacao_item;
-}
 
 string Maquina::listaItems() const {
     string output_str = "";

@@ -42,14 +42,11 @@ public:
     string obtemInfo() const;
 
     Item* obtemPtrPrimeiroItem();
-    void removePtrPrimeiroItem();
 
-    void trocaItem(Item *pitem_novo, int idx_posicao_lista = 0);
-    string perdeItem();
 
     /*virtual bool aplicaMelhoria();*/
     virtual bool recebePtrItem(Item* pitem);
-    virtual string opera(Fabrica& fabrica_ref);
+    virtual string opera(Fabrica& fabrica_ref) = 0;
     virtual bool estaProntaParaTratarItem();
     virtual bool investimentoMelhoria();
 
@@ -60,10 +57,14 @@ protected:
     void adicionaPtrItem(Item *pitem);
     void defineSimbolo(char novo_simbolo);
     void definePeriodoOperacao(int novo_periodo);
+    string transfereItem(Fabrica &fab_ref);
+    string perdeItem();
+    void trocaItem(Item *pitem_novo, int idx_posicao_lista = 0);
+    void removePtrPrimeiroItem();
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
-    bool itemNaLista(Item*& item, string lista_simbolos_items);
+    bool itemNaLista(const Item *item, const string &lista_simbolos_items);
 
 private:
     char direcao_saida;

@@ -13,7 +13,8 @@ Transportador::Transportador(int linha, int coluna, char direcao)
 string Transportador::opera(Fabrica &fabrica_ref) {
 
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
+    output << Maquina::perdeItem();
+    output << Maquina::transfereItem(fabrica_ref);
 
     if (Maquina::obtemNumItensTotal() == 0) {
         Maquina::defineSimbolo( simboloDirTransportador.at(Maquina::obtemDirecao()) );

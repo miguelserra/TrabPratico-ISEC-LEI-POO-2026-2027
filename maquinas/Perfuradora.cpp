@@ -19,11 +19,14 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
+    output << Maquina::transfereItem(fabrica_ref);
+
 
     //PROCESSO DE EXTRAÇAO ---------------------------------------------------------------------------------------------
     //verifica se esta em condiçoes de extrair materia prima
-    if (!Perfuradora::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Perfuradora::estaProntaParaTratarItem()) {
+        return output.str();  //metodo reduz o tempo em 1 unidade na maquina
+    }
 
     string coordABC = Maquina::obtemPosicaoABC();
     auto [pos_linha, pos_coluna] = Maquina::obtemCoordPosFabrica();
@@ -37,7 +40,12 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 
     //procura extrair item
     Item* pitem = pterr->extracaoMatPrima();
-    if ( pitem == nullptr ) { return output.str(); }
+    if ( pitem == nullptr ) {
+        return output.str();
+    }
+
+    //PERDFE ITEM APOS RECOLHER?
+    output << Maquina::perdeItem();
 
     //guardar item na lista
     Maquina::adicionaPtrItem(pitem);

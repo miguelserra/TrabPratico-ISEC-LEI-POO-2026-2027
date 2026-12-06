@@ -22,7 +22,9 @@ string Oficina::opera(Fabrica &fabrica_ref) {
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
+    output << Maquina::perdeItem();
+    output << Maquina::transfereItem(fabrica_ref);
+
     string coordABC = Maquina::obtemPosicaoABC();
 
     //PROCESSO DE PRODUÇAO  -------------------------------------------------------------------------------------------

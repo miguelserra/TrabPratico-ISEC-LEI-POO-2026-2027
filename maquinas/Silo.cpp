@@ -13,7 +13,8 @@ Silo::Silo(int linha, int coluna, char direcao)
 string Silo::opera(Fabrica &fabrica_ref) {
 
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
+    output << Maquina::perdeItem();
+    output << Maquina::transfereItem(fabrica_ref);
 
     return output.str();
 

@@ -19,10 +19,10 @@ string Lancador::opera(Fabrica &fabrica_ref) {
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
     ostringstream output;
-    output << Maquina::opera(fabrica_ref);
     string coordABC = Maquina::obtemPosicaoABC();
 
-    //PROCESSO DE PRODUÇAO  -------------------------------------------------------------------------------------------
+
+    // PROCESSO DE PREPARACAO  ------------------------------------------------------------------------------------------
     if (!Lancador::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
 
     Item* pitem = Maquina::obtemPtrPrimeiroItem();
@@ -30,6 +30,11 @@ string Lancador::opera(Fabrica &fabrica_ref) {
         return output.str();
     }
 
+    // PERDE ITEM? (NAO APAGAR!!!! DIFERENTE DOS OUTROS!!!
+    // »»»» NAO CHAMA MAQUINA::OPERA DA CLASSE BASE PORQUE NAO TRANSFERE E O PERDE ITEM É SO NO LANÇAMENTO|!!!
+    output << Maquina::perdeItem();
+
+    // PROCESSO DE LANCAMENTO -------------------------------------------------------------------------------------------
     string designacao_item = pitem->obtemDesignacao();
     int creditos = pitem->obtemValor();
     delete pitem;

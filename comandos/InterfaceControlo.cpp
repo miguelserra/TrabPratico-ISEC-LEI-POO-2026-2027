@@ -16,7 +16,7 @@
 #include "CmdLPosicao.h"
 #include "CmdRoda.h"
 #include "CmdVende.h"
-#include "CmdFim.h"
+#include "CmdMelhora.h"
 
 Comando* InterfaceControlo::criaComando(string comando_nome) {
 
@@ -28,8 +28,9 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
     else if( comando_nome == "compra")      pcomando = new CmdCompra;
     else if( comando_nome == "vende")       pcomando = new CmdVende;
     else if( comando_nome == "roda")        pcomando = new CmdRoda;
+    else if( comando_nome == "melhora")     pcomando = new CmdMelhora;
     else if( comando_nome == "avanca")      pcomando = new CmdAvanca;
-    //else if( comando_nome == "ajuda")       pcomando = new CmdAjuda;
+    else if( comando_nome == "ajuda")       pcomando = new CmdAjuda;
     else if( comando_nome == "fim")         pcomando = new CmdFim;
     /*else if( comando_nome == "estado")      pcomando = new CmdEstado;
     */
