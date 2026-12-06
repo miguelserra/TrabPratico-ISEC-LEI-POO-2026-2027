@@ -14,7 +14,6 @@ public:
     string ajuda(bool ajuda_completa) const override;
 };
 
-};
 
 
 #endif //CMDEXECUTA_H
