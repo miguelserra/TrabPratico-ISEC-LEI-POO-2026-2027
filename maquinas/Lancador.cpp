@@ -42,6 +42,8 @@ string Lancador::opera(Fabrica &fabrica_ref) {
     // PROCESSO DE LANCAMENTO -------------------------------------------------------------------------------------------
     string designacao_item = pitem->obtemDesignacao();
     int creditos = pitem->obtemValor();
+    fabrica_ref.contabilizaItemExportado(pitem->obtemSimbolo());
+
     delete pitem;
     Maquina::removePtrPrimeiroItem();
     fabrica_ref.adicionaCreditos(creditos);

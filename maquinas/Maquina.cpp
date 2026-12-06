@@ -151,6 +151,10 @@ bool Maquina::investimentoMelhoria() {
     return true;
 }
 
+string Maquina::obtemInfoMelhoria() const {
+    return "Prob. Perda: " + to_string(prob_perder_item) + "%";
+}
+
 Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {
 
     auto [l2,c2] = coor_posicoes_vizinhas.at(direcao_saida);
@@ -163,8 +167,14 @@ Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {
 }
 
 string Maquina::obtemInfo() const {
+
     ostringstream output;
-    output << "[" << simbolo_maquina << "] " << designacao_maquina << endl;
+    output << designacao_maquina << endl;
+    output << listaItems() << endl;
+    output << tics_ate_novo_item << endl;
+    output << Tradutor::traduzCharDirecao(direcao_saida) << endl;
+    output << num_engenheiros << endl;
+    output << obtemInfoMelhoria() << endl;
     return output.str();
 }
 

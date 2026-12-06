@@ -38,6 +38,15 @@ string Oficina::opera(Fabrica &fabrica_ref) {
     return output.str();
 }
 
+string Oficina::listaItems() const {
+    ostringstream output;
+    output << Maquina::listaItems();
+    output << " p:" << num_plaquinhas_grandes_ferro;
+    output << " i:" << num_pazadas_silicio_puro;
+    output << " a:" << num_jerricans_agua;
+    return output.str();
+}
+
 
 bool Oficina::recebePtrItem(Item *pitem) {
 
@@ -87,6 +96,11 @@ bool Oficina::investimentoMelhoria() {
     Oficina::recebeu_melhoria = true;
     return true;
 }
+
+string Oficina::obtemInfoMelhoria() const {
+    return recebeu_melhoria ? "Melhorada" : "Sem melhoria";
+}
+
 
 void Oficina::produzKitHabitat() {
 

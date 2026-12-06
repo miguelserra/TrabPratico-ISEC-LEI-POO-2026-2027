@@ -14,10 +14,11 @@ public:
     Oficina(int linha, int coluna, char direcao);
 
     string opera(Fabrica &fabrica_ref) override;
+    string listaItems() const override;
     bool recebePtrItem(Item* pitem) override;
     bool estaProntaParaTratarItem() override;
-
     bool investimentoMelhoria() override;
+    string obtemInfoMelhoria() const override;
 
 private:
     void produzKitHabitat();

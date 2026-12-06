@@ -24,10 +24,18 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/CmdFabrica.h
         comandos/CmdCarrega.cpp
         comandos/CmdCarrega.h
+        comandos/CmdEstado.cpp
+        comandos/CmdEstado.h
+        comandos/CmdExecuta.cpp
+        comandos/CmdExecuta.h
         comandos/CmdAvanca.cpp
         comandos/CmdAvanca.h
         comandos/CmdCompra.cpp
         comandos/CmdCompra.h
+        comandos/CmdContrata.cpp
+        comandos/CmdContrata.h
+        comandos/CmdAtribui.cpp
+        comandos/CmdAtribui.h
         comandos/CmdVende.cpp
         comandos/CmdVende.h
         comandos/CmdRoda.cpp
@@ -90,6 +98,4 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/CmdAtribui.h
         comandos/CmdMelhora.cpp
         comandos/CmdMelhora.h
-        comandos/CmdExecuta.cpp
-        comandos/CmdExecuta.h
 )

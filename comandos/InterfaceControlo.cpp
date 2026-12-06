@@ -4,9 +4,11 @@
 
 #include "InterfaceControlo.h"
 #include "CmdAjuda.h"
+#include "CmdAtribui.h"
 #include "CmdAvanca.h"
 #include "CmdCarrega.h"
 #include "CmdCompra.h"
+#include "CmdContrata.h"
 #include "CmdEstado.h"
 #include "CmdExecuta.h"
 #include "CmdFabrica.h"
@@ -20,19 +22,23 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
 
     Comando* pcomando = nullptr;
 
-    if(      comando_nome == "fabrica")     pcomando = new CmdFabrica;
-    else if( comando_nome == "carrega")     pcomando = new CmdCarrega;
-    //else if( comando_nome == "lposicao")    pcomando = new CmdLPosicao;
-    else if( comando_nome == "compra")      pcomando = new CmdCompra;
-    else if( comando_nome == "vende")       pcomando = new CmdVende;
-    else if( comando_nome == "roda")        pcomando = new CmdRoda;
-    else if( comando_nome == "melhora")     pcomando = new CmdMelhora;
-    else if( comando_nome == "avanca")      pcomando = new CmdAvanca;
-    else if( comando_nome == "ajuda")       pcomando = new CmdAjuda;
-    else if( comando_nome == "fim")         pcomando = new CmdFim;
-    else if( comando_nome == "executa")     pcomando = new CmdExecuta;
-    /*else if( comando_nome == "estado")      pcomando = new CmdEstado;
-    */
+    if(      comando_nome == "fabrica")  { pcomando = new CmdFabrica;   }
+    else if( comando_nome == "carrega")  { pcomando = new CmdCarrega;   }
+    else if( comando_nome == "lposicao") { pcomando = new CmdLPosicao;  }
+    else if( comando_nome == "compra")   { pcomando = new CmdCompra;    }
+    else if( comando_nome == "contrata") { pcomando = new CmdContrata;  }
+    else if( comando_nome == "atribui")  { pcomando = new CmdAtribui;   }
+    else if( comando_nome == "vende")    { pcomando = new CmdVende;     }
+    else if( comando_nome == "roda")     { pcomando = new CmdRoda;      }
+    else if( comando_nome == "melhora")  { pcomando = new CmdMelhora;   }
+    else if( comando_nome == "avanca")   { pcomando = new CmdAvanca;    }
+    else if( comando_nome == "ajuda")    { pcomando = new CmdAjuda;     }
+    else if( comando_nome == "fim")      { pcomando = new CmdFim;       }
+    else if( comando_nome == "executa")  { pcomando = new CmdExecuta;   }
+    else if( comando_nome == "estado")   { pcomando = new CmdEstado;    }
+    //else if( comando_nome == "guarda")   { pcomando = new CmdGuarda; }
+    //else if( comando_nome == "recupera") { pcomando = new CmdRecupera; }
+    else{ return nullptr; }
 
     return pcomando;
 }

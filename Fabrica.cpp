@@ -182,7 +182,8 @@ string Fabrica::avancaInstante() {
 
     saldo_creditos -= Engenheiro::obtemCustoSalarial() * (int)map_ptr_engenheiros.size();
 
-    return output.str();
+    outputs_ultimo_instante = output.str();
+    return outputs_ultimo_instante;
 }
 
 
@@ -225,11 +226,7 @@ string Fabrica::obtemInfoCompletaPosicao(int linha, int coluna) const {
 
 
 string Fabrica::resumoUltimoInstante() const {
-    ostringstream output;
-    output<<"Sou texto hardcoded na Fabrica"<<endl;
-    output<<"Aconteceram acontecimentos"<<endl;
-    output<<"Ocorreu uma ocorrencia"<<endl;
-    return output.str();
+    return outputs_ultimo_instante;
 }
 
 
@@ -354,9 +351,85 @@ int Fabrica::obtemNumColunas() const        { return num_colunas; }
 int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
 int Fabrica::obtemInstante() const          { return instante; }
 int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
-
-
-
 int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
 
+void Fabrica::contabilizaItemExportado(char simbolo) {
+    map_quantidades_itens_exportados.at(simbolo)++;
+}
 
+int Fabrica::obtemNumItensExportados() const {
+    int total = 0;
+    for (auto [simbolo, quantidade] : map_quantidades_itens_exportados) {
+        total += quantidade;
+    }
+    return total;
+}
+
+string Fabrica::obtemInfoCompleta() const {
+
+    ostringstream output;
+
+    output << endl;
+    output << "+=============><==============+" << endl;
+    output << "|====> ESTADO DA FABRICA <====|" << endl;
+    output << "+=============><==============+" << endl;
+    output << endl;
+    output << "Instante: " << instante << " /  Creditos: " << saldo_creditos << endl;
+    output << endl;
+
+
+    // MAQUINAS //////////////////////////////////////////////////
+    output <<  string(31, '-') << endl;
+    output  << "MAQUINAS [total = " << num_maquinas << "]" << endl;
+
+    for (auto* ppos : set_ptr_posicoes_com_maquina) {
+
+        const Maquina* pmaq = ppos->obtemPtrMaquina();
+
+        if (pmaq == nullptr) { continue; }
+
+        output << "> Pos " << pmaq->obtemPosicaoABC() << " - " << pmaq->obtemDesignacao() << " - ";
+        output << Tradutor::traduzCharDirecao( pmaq->obtemDirecao() ) << endl;
+
+        output << "   | Itens: " << pmaq->listaItems() << endl;
+        output << "   | Engenheiros: ";
+
+        for (const auto& [id, peng] : map_ptr_engenheiros) {
+
+            if (peng->obtemMaquinaAtribuida() == pmaq) {
+                output << id << " ";
+            }
+        }
+
+        if (pmaq->obtemNumEngenheiros() == 0) {
+            output << "N/A";
+        }
+
+        output << endl;
+    }
+
+    // ENGENHEIROS ///////////////////////////////////////////////
+
+    output <<  string(31, '-') << endl;
+    output << endl << "ENGENHEIROS [total = " << num_engenheiros << "]" << endl;
+
+    for (const auto& [id, peng] : map_ptr_engenheiros) {
+        output << "> " << peng->obtemInfo() << endl;
+    }
+
+    // ITENS EXPORTADOS //////////////////////////////////////////
+
+    output <<  string(31, '-') << endl;
+    output << endl << "EXPORTACOES" << endl;
+
+    for (char simbolo : string("fsgpiak")) {
+
+        auto it = map_quantidades_itens_exportados.find(simbolo);
+
+        int quantidade = (it == map_quantidades_itens_exportados.end() ? 0 : it->second);
+
+        output << "> " << Tradutor::traduzSimboloItem(simbolo) << ": " << quantidade << endl;
+    }
+
+    return output.str();
+}

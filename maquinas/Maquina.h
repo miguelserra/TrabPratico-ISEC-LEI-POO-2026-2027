@@ -38,17 +38,17 @@ public:
     int obtemNumItensTotal() const;
     string obtemPosicaoABC() const;
     string obtemDesignacao() const;
-    string listaItems() const;
     string obtemInfo() const;
 
     Item* obtemPtrPrimeiroItem();
 
 
-    /*virtual bool aplicaMelhoria();*/
+    virtual string listaItems() const;
     virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref) = 0;
     virtual bool estaProntaParaTratarItem();
     virtual bool investimentoMelhoria();
+    virtual string obtemInfoMelhoria() const;
 
 protected:
     Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria, int efeito_melhoria,

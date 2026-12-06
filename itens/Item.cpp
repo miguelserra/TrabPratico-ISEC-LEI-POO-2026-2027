@@ -13,8 +13,7 @@ void Item::guardInstanteUltimaMovimentacao(int instante) {
     instante_ultima_movimentacao = instante;
 }
 
-char Item::obtemSimbolo() const         { return simbolo; }
-string Item::obtemDesignacao() const    { return designacao; }
-int Item::obtemValor() const            { return valor; }
-
+string Item::obtemDesignacao() const                { return designacao; }
+char Item::obtemSimbolo() const                     { return simbolo; }
+int Item::obtemValor() const                        { return valor; }
 int Item::obtemInstanteUltimaMovimentacao() const   { return instante_ultima_movimentacao; }

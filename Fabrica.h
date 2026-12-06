@@ -53,6 +53,10 @@ public:
     void adicionaCreditos(int quantia);
     int obtemNumCreditos() const;
 
+    string obtemInfoCompleta() const;
+    void contabilizaItemExportado(char simbolo_item);
+    int obtemNumItensExportados() const;
+
 private:
     bool criaPosicoesFabrica(const vector<vector<char>>& mapa);
 
@@ -64,10 +68,11 @@ private:
     int instante;
     int num_maquinas;
     int num_engenheiros;
+    string outputs_ultimo_instante;
 
     set<PosicaoFabrica*> set_ptr_posicoes_com_maquina;
     map<int, Engenheiro*> map_ptr_engenheiros;
-    vector<string> lista_itens_exportados;
+    map<char, int> map_quantidades_itens_exportados;
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro

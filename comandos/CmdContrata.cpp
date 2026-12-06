@@ -36,7 +36,7 @@ Comando::OutputComando CmdContrata::executa(Fabrica*& pfab_ref, const string &ar
         return obtemOutput();
     }
 
-    mensagem = "[SUCESSO] Engenheiro " + nome_eng
+    mensagem = "[SUCESSO] Engenheiro " + nome_eng + " com ID " + to_string(peng->obtemId())
             + " contratado com sucesso! Mas ja pensou que podia poupar adquirindo antes uma subscricao de IA?";
 
     escreveOutput(true,mensagem);

@@ -111,8 +111,8 @@ void SimuladorFabrica::preparaInterfaceGrafica() {
     //pontos extremos do painel para escrita
     painel_div.l0 = painel_div.l0Borda + PADDING;
     painel_div.c0 = painel_div.c0Borda + PADDING + 1;
-    painel_div.l1 = painel_div.num_linhas - PADDING;
-    painel_div.c1 = painel_div.num_colunas - PADDING;
+    painel_div.l1 = painel_div.l0Borda + painel_div.num_linhas - PADDING - 2;
+    painel_div.c1 = painel_div.c0Borda + painel_div.num_colunas - PADDING - 2;
 
     //prepara ecra
     ecra.resize(ecra_num_linhas, ecra_num_colunas);
@@ -137,36 +137,42 @@ void SimuladorFabrica::preparaInterfaceGrafica() {
 
 string SimuladorFabrica::printInformacaoFabrica() {
 
-    ecra.limpaBuffer(fabrica_div.l0,fabrica_div.c0,fabrica_div.l1,fabrica_div.c1);
+    ecra.limpaBuffer( painel_div.l0, painel_div.c0, painel_div.l1, painel_div.c1 );
 
-    istringstream iss_mapa_fabrica(pfabrica->obtemMapaTerrenos());
-    string linha_mapa_fabrica;
-    for (int nl=fabrica_div.l0; nl<=fabrica_div.l1; ++nl) {
-        getline(iss_mapa_fabrica, linha_mapa_fabrica);
-        ecra.definePosicaoCursor(nl, fabrica_div.c0);
-        ecra.escreveTexto(linha_mapa_fabrica);
-    }
-
-    ecra.limpaBuffer(painel_div.l0,painel_div.c0,painel_div.l1,painel_div.c1);
+    // QUANTIDADE  ---------------------------------------------
 
     if (ecra.definePosicaoCursor(painel_div.l0, painel_div.c0))
         ecra.escreveTexto("Instante: " + to_string(pfabrica->obtemInstante()));
+
     if (ecra.definePosicaoCursor(painel_div.l0+1, painel_div.c0))
         ecra.escreveTexto("Creditos: " + to_string(pfabrica->obtemNumCreditos()));
+
     if (ecra.definePosicaoCursor(painel_div.l0+2, painel_div.c0))
         ecra.escreveTexto("Maquinas: " + to_string(pfabrica->obtemNumMaquinas()));
+
     if (ecra.definePosicaoCursor(painel_div.l0+3, painel_div.c0))
         ecra.escreveTexto("Engenheiros: " + to_string(pfabrica->obtemNumEngenheiros()));
+
     if (ecra.definePosicaoCursor(painel_div.l0+5, painel_div.c0))
         ecra.escreveTexto("No ultimo instante: ");
 
-    //DUMMY
+    // OUTPUTS DO ULTIMO INSTANTE ---------------------------------------------
+
     istringstream iss(pfabrica->resumoUltimoInstante());
+
     string texto;
-    int i = 6;
-    while (getline(iss, texto)){
-        if (ecra.definePosicaoCursor(painel_div.l0+(i++), painel_div.c0+1))
-            ecra.escreveTexto("* " + texto);
+
+    int l = painel_div.l0 + 6;
+    int c = painel_div.c0 + 1;
+
+    int largura_disponivel = painel_div.c1 - c + 1;
+
+    while (getline(iss, texto) && l <= painel_div.l1) {
+        texto = "* " + texto;
+        if (ecra.definePosicaoCursor(l, c)) {
+            ecra.escreveTexto(texto.substr(0, largura_disponivel));
+        }
+        ++l;
     }
 
     return ecra.bufferParaString();
