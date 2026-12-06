@@ -51,18 +51,18 @@ Comando::OutputComando CmdExecuta::executa(Fabrica*& pfab_ref, const string &arg
 
 
 string CmdExecuta::ajuda(bool ajuda_completa) const {
-    string ajuda_base = "carrega <nome-do-ficheiro>";
+    string ajuda_base = "executa <nome-do-ficheiro>";
 
     if (!ajuda_completa) { return ajuda_base; }
 
     ostringstream output;
-    output << endl << "Ajuda - Comando 'carrega' - Cria a fábrica a partir do mapa descrito no ficheiro indicado." << endl;
+    output << endl << "Ajuda - Comando 'executa' - Executa, linha-a-linha, os comandos de fabrica no ficheiro indicado." << endl;
     output << "\tutilizacao:" <<endl;
     output << "\t\t" << ajuda_base << endl;
     output << "\tparametros: " << endl;
-    output << "\t\t<nome-do-ficheiro> - ficheiro de texto com o mapa das posicoes da fabrica"<<endl;
+    output << "\t\t<nome-do-ficheiro> - script batch de comandos de fabrica"<<endl;
     output << "\texemplo: " << endl;
-    output << "\t\tcarrega mapa1.txt"<<endl;
+    output << "\t\texecuta teste1.txt"<<endl;
 
     return output.str();
 }
