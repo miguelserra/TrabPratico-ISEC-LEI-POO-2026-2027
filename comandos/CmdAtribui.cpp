@@ -3,17 +3,16 @@
 //
 
 #include "CmdAtribui.h"
-
-
-#include "CmdDespede.h"
 #include "../auxiliares/Random.h"
 #include "../auxiliares/Tradutor.h"
 
-Comando::OutputComando CmdAtribui::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdAtribui::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
+
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();;
 
     //VALIDACA0 FAB ///////////////////////////////////////////////////////////////////////////////////////////
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     //VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
@@ -27,7 +26,7 @@ Comando::OutputComando CmdAtribui::executa(Fabrica*& pfab_ref, const string &arg
     }
 
     pair<int, int> coord_out_byref;
-    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    if (!processaInputPosicao(pfab, iss_args, coord_out_byref) ) { return obtemOutput(); }
     auto [linha, coluna] = coord_out_byref;
 
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
@@ -35,7 +34,7 @@ Comando::OutputComando CmdAtribui::executa(Fabrica*& pfab_ref, const string &arg
     // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
 
     string mensagem;
-    int res = pfab_ref->atribuiEngenheiro(id_eng, linha, coluna);
+    int res = pfab->atribuiEngenheiro(id_eng, linha, coluna);
 
     if (res != 0) {
         if (res == 1) { mensagem = "[FALHOU] ID indicado nao corresponde ao de nenhum engenheiro da fabrica"; }

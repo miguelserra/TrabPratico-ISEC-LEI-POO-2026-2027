@@ -7,11 +7,13 @@
 #include <iomanip>
 #include <iostream>
 
-Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdLPosicao::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
+
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
 
     // VALIDACA0  ////////////////////////////////////////////////////////////////////////
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     // VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
@@ -19,7 +21,7 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     int raio = 0;
 
     pair<int, int> coord_out_byref;
-    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    if (!processaInputPosicao(pfab, iss_args, coord_out_byref) ) { return obtemOutput(); }
     auto [linha, coluna] =coord_out_byref;
 
 
@@ -68,11 +70,11 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
     // PERCORRRE POSIÇOES -------------------------------
     for (int i = -raio; i <= raio; ++i) {
         //testa
-        if (linha + i < 0 || linha + i > pfab_ref->obtemNumLinhas() - 1)  {   continue;   }
+        if (linha + i < 0 || linha + i > pfab->obtemNumLinhas() - 1)  {   continue;   }
 
         for (int j = -raio; j <= raio; ++j) {
             //testa
-            if (coluna + j < 0 || coluna + j > pfab_ref->obtemNumColunas() - 1) {   continue;   }
+            if (coluna + j < 0 || coluna + j > pfab->obtemNumColunas() - 1) {   continue;   }
 
             string posicao;
             posicao += char('a' + linha + i);
@@ -82,7 +84,7 @@ Comando::OutputComando CmdLPosicao::executa(Fabrica *&pfab_ref, const string &ar
 
             output << "| " << setw(larg_cols[0]) << left << posicao << " ";
 
-            istringstream iss_info_posicao( pfab_ref->obtemInfoCompletaPosicao(linha+i, coluna+j) );
+            istringstream iss_info_posicao( pfab->obtemInfoCompletaPosicao(linha+i, coluna+j) );
 
             // OUTRAS COLS
             for (int k = 1; k < 9; ++k) {

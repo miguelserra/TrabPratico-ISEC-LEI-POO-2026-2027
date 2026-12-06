@@ -3,14 +3,16 @@
 //
 
 #include "CmdEstado.h"
-Comando::OutputComando CmdEstado::executa(Fabrica*& pfab_ref, const string& argumentos) {
+Comando::OutputComando CmdEstado::executa(SimuladorFabrica& simulador_ref, const string& argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
-    escreveOutput(false, pfab_ref->obtemInfoCompleta());
+    escreveOutput(false, pfab->obtemInfoCompleta());
     return obtemOutput();
 }
 

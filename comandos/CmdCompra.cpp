@@ -8,11 +8,13 @@
 #include "../auxiliares/Tradutor.h"
 
 
-Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdCompra::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
+
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
 
     // VALIDACA0 FAB ///////////////////////////////////////////////////////////////////////////////////////////
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     // VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
@@ -28,7 +30,7 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
     }
 
     pair<int, int> coord_out_byref;
-    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    if (!processaInputPosicao(pfab, iss_args, coord_out_byref) ) { return obtemOutput(); }
     auto [linha, coluna] = coord_out_byref;
 
     if (linha == -1) {
@@ -36,7 +38,7 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
         return obtemOutput();
     }
 
-    if (!pfab_ref->obtemPosicao(linha,coluna).obtemPtrTerreno()->aceitaMaquinas()) {
+    if (!pfab->obtemPosicao(linha,coluna).obtemPtrTerreno()->aceitaMaquinas()) {
         escreveOutput(false,"[FALHOU] Posicao escolhida tem uma Cratera");
         return obtemOutput();
     }
@@ -59,7 +61,7 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
         return obtemOutput();
     }
 
-    int res = pfab_ref->compraMaquina(pmaquina);
+    int res = pfab->compraMaquina(pmaquina);
     if (res != 0) {
         if (res == 1) { escreveOutput(false,"[FALHOU] Saldo insuficiente para adquirir maquina"); }
         if (res == 2) { escreveOutput(false,"[FALHOU] Ja existe uma Maquina na posicao indicada"); }

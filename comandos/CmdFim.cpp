@@ -4,7 +4,7 @@
 
 #include "CmdFim.h"
 
-Comando::OutputComando CmdFim::executa(Fabrica*&, const string& argumentos) {
+Comando::OutputComando CmdFim::executa(SimuladorFabrica&, const string& argumentos) {
 
     istringstream iss_args(argumentos);
 

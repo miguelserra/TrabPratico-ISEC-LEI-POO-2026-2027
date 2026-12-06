@@ -5,7 +5,7 @@
 #ifndef COMANDO_H
 #define COMANDO_H
 #include <string>
-#include "../Fabrica.h"
+#include "../SimuladorFabrica.h"
 
 using namespace std;
 
@@ -37,7 +37,7 @@ public:
     //----------------------------------------------------------------------------------------------------------------
 
     virtual string ajuda(bool ajuda_completa) const = 0;
-    virtual OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) = 0;
+    virtual OutputComando executa(SimuladorFabrica& pfabrica_ref, const string& argumentos) = 0;
 
     void escreveOutput(bool deve_imprimir_fab, string msg_output, bool terminar_programa = false);
     OutputComando obtemOutput();

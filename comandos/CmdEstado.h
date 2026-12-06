@@ -10,7 +10,7 @@
 class CmdEstado : public Comando {
 
 public:
-    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
 
     string ajuda(bool ajuda_completa) const override;
 };

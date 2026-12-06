@@ -4,16 +4,18 @@
 
 #include "CmdRoda.h"
 
-Comando::OutputComando CmdRoda::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdRoda::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
     string dir;
 
 
     pair<int, int> coord_out_byref;
-    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    if (!processaInputPosicao(pfab, iss_args, coord_out_byref) ) { return obtemOutput(); }
     auto [linha, coluna] = coord_out_byref;
 
     iss_args >> dir;
@@ -27,7 +29,7 @@ Comando::OutputComando CmdRoda::executa(Fabrica*& pfab_ref, const string &argume
 
     /////////////////////////////////////////////////////////////////////////////////////////////////7
 
-    if (!pfab_ref->rodaMaquina(dir[0], linha, coluna)) {
+    if (!pfab->rodaMaquina(dir[0], linha, coluna)) {
         escreveOutput(false,"[FALHA] Falha ao tentar rodar a maquina");
         return obtemOutput();
     }

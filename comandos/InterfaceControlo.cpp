@@ -43,7 +43,7 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
     return pcomando;
 }
 
-Comando::OutputComando InterfaceControlo::processaComando( Fabrica*& pfab_ref, const string& texto ) {
+Comando::OutputComando InterfaceControlo::processaComando(SimuladorFabrica& simulador_ref, const string& texto) {
 
     istringstream iss(texto);
     string comando_nome;
@@ -60,7 +60,7 @@ Comando::OutputComando InterfaceControlo::processaComando( Fabrica*& pfab_ref, c
         return output_comando;
     }
 
-    Comando::OutputComando resposta = comando->executa(pfab_ref, comando_args);
+    Comando::OutputComando resposta = comando->executa(simulador_ref, comando_args);
     delete comando;
 
     return resposta;

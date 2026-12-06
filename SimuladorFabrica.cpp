@@ -43,7 +43,7 @@ void SimuladorFabrica::inicia() {
         cout << endl << ">>> ";
         getline(cin, input_utilizador);
 
-        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(pfabrica, input_utilizador);
+        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(*this, input_utilizador);
 
         if (resposta_cmd.obtemFlagTerminarPrograma()) {
             cout << resposta_cmd.obterMsg() << endl;
@@ -59,6 +59,19 @@ void SimuladorFabrica::inicia() {
 
     }
 
+}
+
+void SimuladorFabrica::criaFabrica(Fabrica *pfab_nova) {
+
+    if (pfabrica == pfab_nova) { return; } //mema fabrica
+
+    //se nao é a mesma (ou nullptr), apaga da mem e aponta para a nova
+    delete pfabrica;
+    pfabrica = pfab_nova;
+}
+
+Fabrica* SimuladorFabrica::obtemPtrFabrica() {
+    return pfabrica;
 }
 
 void SimuladorFabrica::preparaInterfaceGrafica() {

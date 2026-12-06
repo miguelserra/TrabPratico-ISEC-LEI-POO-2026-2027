@@ -10,7 +10,7 @@
 class CmdAjuda : public Comando {
 public:
     CmdAjuda() = default;
-    OutputComando executa(Fabrica*& pfabrica_ref, const string& argumentos) override;
+    OutputComando executa(SimuladorFabrica& pfabrica_ref, const string& argumentos) override;
     string ajuda(bool ajuda_completa) const override;
 };
 

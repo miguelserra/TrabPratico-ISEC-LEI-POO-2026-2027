@@ -4,9 +4,11 @@
 
 #include "CmdAvanca.h"
 
-Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdAvanca::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
-    if (pfab_ref == nullptr) {
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (pfab == nullptr) {
         escreveOutput(false,msg_falha_fabrica_null);
         return obtemOutput();
     }
@@ -28,7 +30,7 @@ Comando::OutputComando CmdAvanca::executa(Fabrica *&pfab_ref, const string &argu
 
     ostringstream output;
     for (int t=0; t<instantes; ++t) {
-        output << pfab_ref->avancaInstante();
+        output << pfab->avancaInstante();
     }
 
     escreveOutput(true, output.str());

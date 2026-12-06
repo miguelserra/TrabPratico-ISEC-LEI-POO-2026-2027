@@ -8,9 +8,11 @@
 
 CmdCarrega::CmdCarrega(){}
 
-Comando::OutputComando CmdCarrega::executa(Fabrica *&pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdCarrega::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
-    if (verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
     string nome_ficheiro;
@@ -23,11 +25,9 @@ Comando::OutputComando CmdCarrega::executa(Fabrica *&pfab_ref, const string &arg
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     try {
-        pfab_ref = new Fabrica(nome_ficheiro);
+        simulador_ref.criaFabrica( new Fabrica(nome_ficheiro) );
         escreveOutput(true,msg_sucesso_fabrica_criada);
     } catch (invalid_argument& erro) {
-        delete(pfab_ref); //garantir que o destrutor é chamado
-        pfab_ref = nullptr;
         escreveOutput(false, erro.what());
     }
 

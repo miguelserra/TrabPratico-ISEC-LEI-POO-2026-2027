@@ -6,7 +6,7 @@
 #include <fstream>
 #include "InterfaceControlo.h"
 
-Comando::OutputComando CmdExecuta::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdExecuta::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
     istringstream iss_args(argumentos);
     string nome_ficheiro;
@@ -34,7 +34,7 @@ Comando::OutputComando CmdExecuta::executa(Fabrica*& pfab_ref, const string &arg
 
     while (getline(fs, linha_de_texto)) {
 
-        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(pfab_ref, linha_de_texto);
+        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(simulador_ref, linha_de_texto);
 
         buffer_output << resposta_cmd.obterMsg() << endl;
 

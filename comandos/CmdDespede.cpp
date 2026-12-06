@@ -6,9 +6,11 @@
 #include "../auxiliares/Random.h"
 #include "../auxiliares/Tradutor.h"
 
-Comando::OutputComando CmdDespede::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdDespede::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
     int id_eng;
@@ -34,7 +36,7 @@ Comando::OutputComando CmdDespede::executa(Fabrica*& pfab_ref, const string &arg
     int idx = Random::getRandom(4);
 
 
-    auto[linha, coluna] = pfab_ref->substituiPorIA(id_eng);
+    auto[linha, coluna] = pfab->substituiPorIA(id_eng);
 
     if (linha == -2) {
         mensagem = "[FALHOU] ID indicado nao corresponde ao de nenhum engenheiro da fabrica";

@@ -19,12 +19,13 @@ public:
     ~SimuladorFabrica();
 
     void inicia();
+    void criaFabrica(Fabrica* pfab_nova);
+    Fabrica* obtemPtrFabrica();
 
 private:
     void preparaInterfaceGrafica();
     string printInformacaoFabrica();
     string obtemLPosicao(string posicao, int n=0);
-
 
 private:
     const static int GRELHA_ESPACAMENTO = 1;

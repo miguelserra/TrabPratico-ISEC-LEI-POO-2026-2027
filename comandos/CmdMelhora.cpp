@@ -9,11 +9,13 @@
 #include "../auxiliares/Tradutor.h"
 
 
-Comando::OutputComando CmdMelhora::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdMelhora::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
+
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
 
     // VALIDACA0 FAB ///////////////////////////////////////////////////////////////////////////////////////////
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     // VALIDACA0 ARGS ////////////////////////////////////////////////////////////////////////////////////////
 
@@ -21,7 +23,7 @@ Comando::OutputComando CmdMelhora::executa(Fabrica*& pfab_ref, const string &arg
 
     //tenho que extrair o tipo_maq primeiro para passar o istreamstring ao metodo da classe Comando
     pair<int, int> coord_out_byref;
-    if (!processaInputPosicao(pfab_ref, iss_args, coord_out_byref) ) { return obtemOutput(); }
+    if (!processaInputPosicao(pfab, iss_args, coord_out_byref) ) { return obtemOutput(); }
     auto [linha, coluna] = coord_out_byref;
 
     if (linha == -1) {
@@ -41,14 +43,14 @@ Comando::OutputComando CmdMelhora::executa(Fabrica*& pfab_ref, const string &arg
     };
     int idx = Random::getRandom(2);
 
-    Maquina* pmaq = pfab_ref->obtemPosicao(linha, coluna).obtemPtrMaquina();
+    Maquina* pmaq = pfab->obtemPosicao(linha, coluna).obtemPtrMaquina();
     if (pmaq == nullptr){
         escreveOutput(false,"[FALHOU] Nao existe maquina na posicao indicada");
         return obtemOutput();
     }
 
     int custo = pmaq->obtemCustoMelhoria();
-    if ( custo > pfab_ref->obtemNumCreditos()) {
+    if ( custo > pfab->obtemNumCreditos()) {
          mensagem = "[FALHOU] A Fabrica nao tem dinheiro para estas coisas, portanto a Maquina "
                     + pmaq->obtemDesignacao() + " vai ter de ficar assim como esta'";
         escreveOutput(false, mensagem);
@@ -56,7 +58,7 @@ Comando::OutputComando CmdMelhora::executa(Fabrica*& pfab_ref, const string &arg
     }
 
     pmaq->investimentoMelhoria();
-    pfab_ref->adicionaCreditos(-custo);
+    pfab->adicionaCreditos(-custo);
 
     mensagem = "[SUCESSO] A Fabrica investiu " + to_string(custo) + " creditos na Maquina " + pmaq->obtemDesignacao() + ". "
                 + comentario_do_tesoureiro[idx];

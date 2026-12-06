@@ -7,9 +7,11 @@
 #include "CmdFabrica.h"
 
 
-Comando::OutputComando CmdContrata::executa(Fabrica*& pfab_ref, const string &argumentos) {
+Comando::OutputComando CmdContrata::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
-    if (!verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
+    Fabrica* pfab = simulador_ref.obtemPtrFabrica();
+
+    if (!verificaFabricaCriada(pfab)) { return obtemOutput(); }
 
     istringstream iss_args(argumentos);
     string nome_eng;
@@ -28,7 +30,7 @@ Comando::OutputComando CmdContrata::executa(Fabrica*& pfab_ref, const string &ar
     string mensagem;
     Engenheiro* peng = new Engenheiro(nome_eng);
 
-    bool sucesso = pfab_ref->contrataEngenheiro(peng);
+    bool sucesso = pfab->contrataEngenheiro(peng);
     if (!sucesso) {
         mensagem = "[FALHOU] Saldo insuficiente para contratar um engenheiro (ja pensou em adquirir antes uma subscricao de IA?)";
         escreveOutput(false, mensagem);

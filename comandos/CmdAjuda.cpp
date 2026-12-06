@@ -7,9 +7,9 @@
 #include "InterfaceControlo.h"
 
 
-Comando::OutputComando CmdAjuda::executa(Fabrica *&pfabrica_ref, const string &argumentos) {
+Comando::OutputComando CmdAjuda::executa(SimuladorFabrica& , const string &argumentos) {
 
-    pfabrica_ref = pfabrica_ref; //Lol
+
     string comandos[] = {"fabrica","carrega","lposicao","compra","vende","roda","avanca"};
 
     istringstream iss_args(argumentos);
