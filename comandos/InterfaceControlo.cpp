@@ -3,14 +3,12 @@
 //
 
 #include "InterfaceControlo.h"
-
-#include <stdexcept>
-
 #include "CmdAjuda.h"
 #include "CmdAvanca.h"
 #include "CmdCarrega.h"
 #include "CmdCompra.h"
 #include "CmdEstado.h"
+#include "CmdExecuta.h"
 #include "CmdFabrica.h"
 #include "CmdFim.h"
 #include "CmdLPosicao.h"
@@ -32,9 +30,35 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
     else if( comando_nome == "avanca")      pcomando = new CmdAvanca;
     else if( comando_nome == "ajuda")       pcomando = new CmdAjuda;
     else if( comando_nome == "fim")         pcomando = new CmdFim;
+    else if( comando_nome == "executa")     pcomando = new CmdExecuta;
     /*else if( comando_nome == "estado")      pcomando = new CmdEstado;
     */
 
-
     return pcomando;
 }
+
+Comando::OutputComando InterfaceControlo::processaComando( Fabrica*& pfab_ref, const string& texto ) {
+
+    istringstream iss(texto);
+    string comando_nome;
+    string comando_args;
+
+    iss >> comando_nome;
+    getline(iss, comando_args);
+
+    Comando* comando = criaComando(comando_nome);
+
+    if (comando == nullptr) {
+        Comando::OutputComando output_comando;
+        output_comando.escreve(false, "[FALHOU] Comando desconhecido", false);
+        return output_comando;
+    }
+
+    Comando::OutputComando resposta = comando->executa(pfab_ref, comando_args);
+    delete comando;
+
+    return resposta;
+}
+
+
+

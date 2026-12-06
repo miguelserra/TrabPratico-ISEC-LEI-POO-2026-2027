@@ -41,7 +41,9 @@ string Oficina::opera(Fabrica &fabrica_ref) {
 
 bool Oficina::recebePtrItem(Item *pitem) {
 
-    if (pitem == nullptr) { return false; }
+    if (pitem == nullptr) {
+        return false;
+    }
 
     if (pitem->obtemSimbolo() == 'p' && num_plaquinhas_grandes_ferro < capacidade_ferro) {
         num_plaquinhas_grandes_ferro++;
@@ -81,8 +83,8 @@ bool Oficina::investimentoMelhoria() {
         return false;
     }
     int p_op = Maquina::obtemPeriodoOperacao();
-    definePeriodoOperacao(p_op-1);
-    recebeu_melhoria = true;
+    Maquina::definePeriodoOperacao(p_op-1);
+    Oficina::recebeu_melhoria = true;
     return true;
 }
 

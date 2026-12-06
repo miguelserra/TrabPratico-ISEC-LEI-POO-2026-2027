@@ -42,31 +42,20 @@ void SimuladorFabrica::inicia() {
 
         cout << endl << ">>> ";
         getline(cin, input_utilizador);
-        istringstream iss_input(input_utilizador);
 
-        iss_input >> comando_nome;
-        getline(iss_input, comando_args);
-        Comando* comando = InterfaceControlo::criaComando(comando_nome);
-        if (comando == nullptr) {
-            cout << "[FALHOU] Comando desconhecido"<< endl;
-            continue;
-        }
+        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(pfabrica, input_utilizador);
 
-        Comando::OutputComando resposta = comando->executa(pfabrica, comando_args);
-
-        delete comando;
-
-        if (resposta.obtemFlagTerminarPrograma()) {
-            cout << resposta.obterMsg() << endl;
+        if (resposta_cmd.obtemFlagTerminarPrograma()) {
+            cout << resposta_cmd.obterMsg() << endl;
             return;
         }
 
-        if (resposta.deveImprimirFabrica() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
+        if (resposta_cmd.deveImprimirFabrica() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
             preparaInterfaceGrafica();
             cout << printInformacaoFabrica()<< endl;
         }
 
-        cout << resposta.obterMsg() << endl;
+        cout << resposta_cmd.obterMsg() << endl;
 
     }
 

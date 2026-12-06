@@ -14,6 +14,7 @@ class InterfaceControlo {
 public:
     InterfaceControlo() = delete;
     static Comando* criaComando(string comando_nome);
+    static Comando::OutputComando processaComando( Fabrica*& pfab_ref, const string& texto);
 };
 
 

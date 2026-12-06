@@ -12,8 +12,8 @@ Comando::OutputComando CmdCarrega::executa(Fabrica *&pfab_ref, const string &arg
 
     if (verificaFabricaCriada(pfab_ref)) { return obtemOutput(); }
 
-    string nome_ficheiro;
     istringstream iss_args(argumentos);
+    string nome_ficheiro;
     if (!(iss_args >> nome_ficheiro)) {
         escreveOutput(false,"[FALHOU] Erro ao tentar ler o nome do ficheiro do mapa de fabrica");
         return obtemOutput();

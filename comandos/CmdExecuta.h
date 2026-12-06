@@ -4,9 +4,16 @@
 
 #ifndef CMDEXECUTA_H
 #define CMDEXECUTA_H
+#include "Comando.h"
 
 
-class CmdExecuta {
+class CmdExecuta : public Comando{
+public:
+    CmdExecuta() = default;
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda(bool ajuda_completa) const override;
+};
+
 };
 
 
