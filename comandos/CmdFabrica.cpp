@@ -26,8 +26,6 @@ Comando::OutputComando CmdFabrica::executa(SimuladorFabrica& simulador_ref, cons
         simulador_ref.criaFabrica( new Fabrica(num_linhas, num_colunas) );
         escreveOutput(true,msg_sucesso_fabrica_criada);
     } catch (invalid_argument& erro) {
-        delete(pfab); //garantir que o destrutor é chamado
-        pfab = nullptr;
         escreveOutput(false, erro.what());
     }
 
