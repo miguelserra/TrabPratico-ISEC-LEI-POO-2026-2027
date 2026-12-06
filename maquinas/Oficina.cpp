@@ -8,8 +8,9 @@
 
 
 Oficina::Oficina(int linha, int coluna, char direcao)
-    : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos)
-    , num_plaquinhas_grandes_ferro(0), num_jerricans_agua(0), num_pazadas_silicio_puro(0){}
+    : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, efeito_melhoria, prob_perda,
+        periodo, capacidade, itens_que_aceita, itens_que_envia)
+    , num_plaquinhas_grandes_ferro(0), num_jerricans_agua(0), num_pazadas_silicio_puro(0), recebeu_melhoria(false){}
 
 
 string Oficina::opera(Fabrica &fabrica_ref) {
@@ -70,6 +71,15 @@ bool Oficina::estaProntaParaTratarItem() {
         return false;
     }
 
+    return true;
+}
+
+bool Oficina::investimentoMelhoria() {
+    if (recebeu_melhoria) {
+        return false;
+    }
+    int p_op = Maquina::obtemPeriodoOperacao();
+    definePeriodoOperacao(p_op-1);
     return true;
 }
 

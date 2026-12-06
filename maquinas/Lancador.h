@@ -25,7 +25,8 @@ private:
     static const int prob_perda = Settings::lancador_prob_perda;
     static const int capacidade = 1;
     static const int periodo = Settings::lancador_recarga;
-    inline static const string itens_validos = "fsgpiak";
+    inline static const string itens_que_aceita = "fsgpiak";
+    inline static const string itens_que_envia = "";
 };
 
 #endif //LANCADOR_H

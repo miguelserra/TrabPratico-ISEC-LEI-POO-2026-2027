@@ -25,7 +25,8 @@ private:
     static const int prob_perda = Settings::perfuradora_prob_perda;
     static const int capacidade = Settings::perfuradora_capacidade;
     static const int periodo = Settings::perfuradora_periodo;
-    inline static const string itens_validos = "";
+    inline static const string itens_que_aceita = "";
+    inline static const string itens_que_envia = "fsg";
 };
 
 

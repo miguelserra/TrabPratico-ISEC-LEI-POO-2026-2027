@@ -51,11 +51,8 @@ Comando::OutputComando CmdCompra::executa(Fabrica*& pfab_ref, const string &argu
     if (!verificaTextoAMais(iss_args)) { return obtemOutput(); }
 
     // PROCEDIMENTO  ////////////////////////////////////////////////////////////////////////
-    //
+
     //usei string para contemplar input multi caracter
-
-
-
     Maquina* pmaquina = Maquina::criaMaquinaNaFabrica(tipo_maq[0], linha, coluna, dir[0]);
     if (pmaquina == nullptr){
         escreveOutput(false,"[FALHOU] Tipo de maquina desconhecido");

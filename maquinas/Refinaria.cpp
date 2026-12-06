@@ -6,7 +6,8 @@
 #include "../auxiliares/Tradutor.h"
 
 Refinaria::Refinaria(int linha, int coluna, char direcao)
-    : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
+    : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, efeito_melhoria
+        , prob_perda, periodo, capacidade, itens_que_aceita, itens_que_envia) {}
 
 string Refinaria::opera(Fabrica &fabrica_ref) {
 

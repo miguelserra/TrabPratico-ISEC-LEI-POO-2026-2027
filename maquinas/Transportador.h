@@ -24,7 +24,8 @@ private:
     static const int prob_perda = 0;
     static const int capacidade = Settings::transportador_capacidade;
     static const int periodo = 1;
-    inline static const string itens_validos = "fsgpiak";
+    inline static const string itens_que_aceita = "fsgpiak";
+    inline static const string itens_que_envia = "fsgpiak";
 
     inline const static map<char,char> simboloDirTransportador {
                                                                     {'c','^'},

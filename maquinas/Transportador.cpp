@@ -6,8 +6,8 @@
 #include "../auxiliares/Tradutor.h"
 
 Transportador::Transportador(int linha, int coluna, char direcao)
-    : Maquina(linha, coluna, direcao, simboloDirTransportador.at(direcao),
-              custo, custo_melhoria, prob_perda, periodo, capacidade, itens_validos) {}
+    : Maquina(linha, coluna, direcao, simboloDirTransportador.at(direcao), custo, custo_melhoria
+        , efeito_melhoria, prob_perda, periodo, capacidade, itens_que_aceita, itens_que_envia) {}
 
 
 string Transportador::opera(Fabrica &fabrica_ref) {
@@ -24,5 +24,4 @@ string Transportador::opera(Fabrica &fabrica_ref) {
     return output.str();
 
 }
-
 

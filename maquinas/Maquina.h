@@ -33,6 +33,8 @@ public:
     void defineDirecao(char dir);
     char obtemDirecao() const;
     int obtemCapacidade() const;
+    int obtemPeriodoOperacao() const;
+
     int obtemNumItensTotal() const;
     string obtemPosicaoABC() const;
     string obtemDesignacao() const;
@@ -49,10 +51,11 @@ public:
     virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref);
     virtual bool estaProntaParaTratarItem();
+    virtual bool investimentoMelhoria();
 
 protected:
-    Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
-             int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos );
+    Maquina( int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria, int efeito_melhoria,
+             int prob_perda, int periodo_opera, int capacidade_itens, string itens_que_aceita, string itens_que_envia );
 
     void adicionaPtrItem(Item *pitem);
     void defineSimbolo(char novo_simbolo);
@@ -60,6 +63,7 @@ protected:
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
+    bool itemNaLista(Item*& item, string lista_simbolos_items);
 
 private:
     char direcao_saida;
@@ -67,6 +71,7 @@ private:
     string designacao_maquina;
     int custo_compra;
     int custo_melhoria;
+    int efeito_melhoria;
     int prob_perder_item;
     int num_itens;
     int num_engenheiros;
@@ -74,7 +79,8 @@ private:
     int tics_ate_novo_item;
     int capacidade;
 
-    string itens_validos;
+    string itens_que_aceita;
+    string itens_que_envia;
 
     Item** plista_items;
     map<char, pair<int, int>> coor_posicoes_vizinhas;

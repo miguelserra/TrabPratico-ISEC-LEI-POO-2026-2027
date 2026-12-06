@@ -90,4 +90,6 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/CmdAtribui.h
         comandos/CmdMelhora.cpp
         comandos/CmdMelhora.h
+        comandos/CmdExecuta.cpp
+        comandos/CmdExecuta.h
 )

@@ -4,10 +4,16 @@
 
 #ifndef CMDMELHORA_H
 #define CMDMELHORA_H
+#include "Comando.h"
 
 
-class CmdMelhora {
+class CmdMelhora : public Comando {
+public:
+    CmdMelhora() = default;
+    OutputComando executa(Fabrica*& pfab_ref, const string& argumentos) override;
+    string ajuda(bool ajuda_completa) const override;
 };
+
 
 
 #endif //CMDMELHORA_H

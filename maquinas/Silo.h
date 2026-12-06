@@ -24,7 +24,8 @@ private:
     static const int prob_perda = Settings::silo_prob_perda;
     static const int capacidade = -1;
     static const int periodo = 1;
-    inline static const string itens_validos = "fsgpiak";
+    inline static const string itens_que_aceita = "fsgpiak";
+    inline static const string itens_que_envia = "fsgpiak";
 };
 
 #endif //SILO_H

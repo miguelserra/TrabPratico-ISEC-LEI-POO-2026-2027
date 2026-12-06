@@ -14,12 +14,12 @@
 #include "../auxiliares/Random.h"
 #include "../auxiliares/Tradutor.h"
 
-Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria,
-                 int prob_perda, int periodo_opera, int capacidade_itens, string itens_validos)
+Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int custo_melhoria, int efeito_melhoria,
+                 int prob_perda, int periodo_opera, int capacidade_itens, string itens_q_aceita, string itens_q_envia)
         : direcao_saida(dir), simbolo_maquina(simbolo), designacao_maquina(Tradutor::traduzSimboloMaquina(simbolo))
-        , custo_compra(custo), custo_melhoria(custo_melhoria) , prob_perder_item(prob_perda), num_itens(0)
-        , num_engenheiros(0), periodo_operacao(periodo_opera), tics_ate_novo_item(periodo_opera)
-        , capacidade(capacidade_itens), itens_validos(itens_validos), plista_items(nullptr) {
+        , custo_compra(custo), custo_melhoria(custo_melhoria), efeito_melhoria(efeito_melhoria), prob_perder_item(prob_perda)
+        , num_itens(0), num_engenheiros(0), periodo_operacao(periodo_opera), tics_ate_novo_item(periodo_opera)
+        , capacidade(capacidade_itens), itens_que_aceita(itens_q_aceita), itens_que_envia(itens_q_envia), plista_items(nullptr) {
 
     coor_posicoes_vizinhas = {
                                     {'0', {linha, coluna} },
@@ -74,7 +74,7 @@ string Maquina::opera(Fabrica& fabrica_ref) {
     //tem item para entregar?
 
     Item* pitem = obtemPtrPrimeiroItem();
-    if (pitem == nullptr) {
+    if (pitem == nullptr || !itemNaLista(pitem, itens_que_envia)) {
         return output.str();
     }
 
@@ -137,6 +137,14 @@ bool Maquina::estaProntaParaTratarItem() {
     return true;
 }
 
+bool Maquina::investimentoMelhoria() {
+    if (prob_perder_item == 0) {
+        return false;
+    }
+    prob_perder_item = prob_perder_item < efeito_melhoria ? 0 : prob_perder_item - efeito_melhoria;
+    return true;
+}
+
 Maquina* Maquina::obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const {
 
     auto [l2,c2] = coor_posicoes_vizinhas.at(direcao_saida);
@@ -183,22 +191,20 @@ void Maquina::removePtrPrimeiroItem() {
     }
 }
 
-
-bool Maquina::recebePtrItem(Item *pitem) {
-
-    if (pitem == nullptr) { return false; }
-
-    if (num_itens == capacidade) { return false; }
-
-    bool valido = false;
-    for (int i=0; i<(int)itens_validos.length(); ++i) {
-        if (pitem->obtemSimbolo() == itens_validos[i]) {
-            valido = true;
-            break;
+bool Maquina::itemNaLista(Item*& pitem, string lista_simbolos_items) {
+    for (char& simbolo_map : lista_simbolos_items ) {
+        if (pitem->obtemSimbolo() == simbolo_map) {
+            return true;
         }
     }
+    return false;
+}
 
-    if (!valido) { return false; }
+bool Maquina::recebePtrItem(Item* pitem) {
+
+    if (pitem == nullptr || num_itens == capacidade || !itemNaLista(pitem, itens_que_aceita) ) {
+        return false;
+    }
 
     adicionaPtrItem(pitem);
     return true;
@@ -261,6 +267,7 @@ char Maquina::obtemDirecao() const          { return direcao_saida;         }
 int Maquina::obtemCustoCompra() const       { return custo_compra;          }
 int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
 int Maquina::obtemCapacidade() const        { return capacidade;            }
+int Maquina::obtemPeriodoOperacao() const   { return periodo_operacao;      }
 int Maquina::obtemNumItensTotal() const     { return num_itens;             }
 char Maquina::obtemSimbolo() const          { return simbolo_maquina;       }
 string Maquina::obtemDesignacao() const     { return designacao_maquina;  }

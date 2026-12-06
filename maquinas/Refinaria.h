@@ -27,7 +27,8 @@ private:
     static const int prob_perda = 0;
     static const int capacidade = 1;
     static const int periodo = Settings::refinaria_duracao;
-    inline static const string itens_validos = "fsg";
+    inline static const string itens_que_aceita = "fsg";
+    inline static const string itens_que_envia = "pia";
 };
 
 
