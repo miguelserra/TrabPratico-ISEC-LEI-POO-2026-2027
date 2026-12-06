@@ -35,28 +35,15 @@ void SimuladorFabrica::inicia() {
     while (true) {
 
         string input_utilizador;
-        string comando_nome;
-        string comando_args;
-        string comando_resposta;
-
 
         cout << endl << ">>> ";
-        getline(cin, input_utilizador);
-
-        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(*this, input_utilizador);
-
-        if (resposta_cmd.obtemFlagTerminarPrograma()) {
-            cout << resposta_cmd.obterMsg() << endl;
+        if ( !getline(cin, input_utilizador) ) {
             return;
         }
 
-        if (resposta_cmd.deveImprimirFabrica() && pfabrica != nullptr) { //nullptr necessario para impedir cmd ajuda de entrar
-            preparaInterfaceGrafica();
-            cout << printInformacaoFabrica()<< endl;
+        if ( executaComando(input_utilizador) ) {
+            return;
         }
-
-        cout << resposta_cmd.obterMsg() << endl;
-
     }
 
 }
@@ -72,6 +59,32 @@ void SimuladorFabrica::criaFabrica(Fabrica *pfab_nova) {
 
 Fabrica* SimuladorFabrica::obtemPtrFabrica() {
     return pfabrica;
+}
+
+void SimuladorFabrica::atualizaEcra() {
+    if (pfabrica == nullptr) { return; }
+    preparaInterfaceGrafica();
+    cout << printInformacaoFabrica() << endl;
+}
+
+bool SimuladorFabrica::executaComando(const string& texto) {
+
+    Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(*this, texto);
+
+    if (resposta_cmd.obtemFlagTerminarPrograma()) {
+        cout << resposta_cmd.obterMsg() << endl;
+        return true;
+    }
+
+    if (resposta_cmd.deveImprimirFabrica()) {
+        atualizaEcra();
+    }
+
+    if (!resposta_cmd.obterMsg().empty()) {
+        cout << resposta_cmd.obterMsg() << endl;
+    }
+
+    return false;
 }
 
 void SimuladorFabrica::preparaInterfaceGrafica() {

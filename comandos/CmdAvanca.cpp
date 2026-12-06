@@ -28,12 +28,14 @@ Comando::OutputComando CmdAvanca::executa(SimuladorFabrica& simulador_ref, const
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    ostringstream output;
-    for (int t=0; t<instantes; ++t) {
-        output << pfab->avancaInstante();
+    for (int t = 0; t < instantes; ++t) {
+
+        pfab->avancaInstante();
+
+        simulador_ref.atualizaEcra();
     }
 
-    escreveOutput(true, output.str());
+    escreveOutput(false, "");
     return obtemOutput();
 }
 

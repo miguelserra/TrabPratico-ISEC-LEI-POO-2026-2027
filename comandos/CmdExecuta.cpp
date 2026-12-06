@@ -19,7 +19,6 @@ Comando::OutputComando CmdExecuta::executa(SimuladorFabrica& simulador_ref, cons
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
     ifstream fs;
     fs.open(nome_ficheiro);
 
@@ -28,23 +27,18 @@ Comando::OutputComando CmdExecuta::executa(SimuladorFabrica& simulador_ref, cons
         return obtemOutput();
     }
 
-
-    ostringstream buffer_output;
     string linha_de_texto;
 
     while (getline(fs, linha_de_texto)) {
 
-        Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(simulador_ref, linha_de_texto);
+        if (simulador_ref.executaComando(linha_de_texto)) {
 
-        buffer_output << resposta_cmd.obterMsg() << endl;
-
-        if (resposta_cmd.obtemFlagTerminarPrograma()) {
-            escreveOutput(true, buffer_output.str(), true);
+            escreveOutput(false, "", true);
             return obtemOutput();
         }
     }
 
-    escreveOutput( true , buffer_output.str() , false);
+    escreveOutput(false, "");
     return obtemOutput();
 }
 

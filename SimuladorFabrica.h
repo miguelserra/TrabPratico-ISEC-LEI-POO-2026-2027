@@ -21,6 +21,8 @@ public:
     void inicia();
     void criaFabrica(Fabrica* pfab_nova);
     Fabrica* obtemPtrFabrica();
+    void atualizaEcra();
+    bool executaComando(const string& texto);
 
 private:
     void preparaInterfaceGrafica();

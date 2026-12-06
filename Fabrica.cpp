@@ -353,12 +353,12 @@ int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
 int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
 
 void Fabrica::contabilizaItemExportado(char simbolo) {
-    map_quantidades_itens_exportados.at(simbolo)++;
+    map_qtds_itens_export.at(simbolo)++;
 }
 
 int Fabrica::obtemNumItensExportados() const {
     int total = 0;
-    for (auto [simbolo, quantidade] : map_quantidades_itens_exportados) {
+    for (auto [simbolo, quantidade] : map_qtds_itens_export) {
         total += quantidade;
     }
     return total;
@@ -394,7 +394,6 @@ string Fabrica::obtemInfoCompleta() const {
         output << "  | Engenheiros: ";
 
         for (const auto& [id, peng] : map_ptr_engenheiros) {
-
             if (peng->obtemMaquinaAtribuida() == pmaq) {
                 output << id << " ";
             }
@@ -421,13 +420,9 @@ string Fabrica::obtemInfoCompleta() const {
     output << endl <<  string(31, '-') ;
     output << endl << "EXPORTACOES" << endl;
 
-    for (char simbolo : string("fsgpiak")) {
-
-        auto it = map_quantidades_itens_exportados.find(simbolo);
-
-        int quantidade = (it == map_quantidades_itens_exportados.end() ? 0 : it->second);
-
-        output << "> " << Tradutor::traduzSimboloItem(simbolo) << ": " << quantidade << endl;
+    for (auto& [simbolo, quantidade] : map_qtds_itens_export) {
+        output << Tradutor::traduzSimboloItem(simbolo)
+               << ": " << quantidade << endl;
     }
 
     return output.str();

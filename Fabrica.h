@@ -72,7 +72,9 @@ private:
 
     set<PosicaoFabrica*> set_ptr_posicoes_com_maquina;
     map<int, Engenheiro*> map_ptr_engenheiros;
-    map<char, int> map_quantidades_itens_exportados;
+    map<char, int> map_qtds_itens_export{
+        {'f', 0}, {'s', 0}, {'g', 0},{'p', 0}, {'i', 0}, {'a', 0},{'k', 0}
+    };
 
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
