@@ -7,13 +7,13 @@
 
 Refinaria::Refinaria(int linha, int coluna, char direcao)
     : Maquina(linha, coluna, direcao, simbolo, custo, custo_melhoria, efeito_melhoria
-        , prob_perda, periodo, capacidade, itens_que_aceita, itens_que_envia) {}
+        , prob_perda, periodo, capacidade, itens_que_aceita, itens_que_envia), transformou_materia_prima(false) {}
 
 string Refinaria::opera(Fabrica &fabrica_ref) {
 
     //efeito de melhoria dos engenheiros
-    int novo_periodo = Refinaria::periodo - Maquina::obtemNumEngenheiros();
-    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+    int novo_periodo = Refinaria::periodo - Maquina::obtemNumEngenheiros()*reducao_periodo_por_eng;
+    definePeriodoOperacao(novo_periodo < periodo_minimo ? periodo_minimo : novo_periodo);
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -23,7 +23,7 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
 
     //PROCESSO DE TRANSFORMACAO ----------------------------------------------------------------------------------------
     //verifica se esta em condiçoes de transformar materia prima
-    if (!Refinaria::estaProntaParaTratarItem()) { return output.str(); } //metodo reduz o tempo em 1 unidade na maquina
+    if (!Refinaria::estaProntaParaTratarItem()) { return output.str(); }
 
     string coordABC = Maquina::obtemPosicaoABC();
 
@@ -36,6 +36,7 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
     Item* pitem_transformado = pitem->transforma();
     if (pitem_transformado != nullptr) {
         Maquina::trocaItem(pitem_transformado);
+        transformou_materia_prima = true;
         output << "Refinaria na posicao " << coordABC << ": produziu " << pitem_transformado->obtemDesignacao() << endl;
     }
 
@@ -43,8 +44,20 @@ string Refinaria::opera(Fabrica &fabrica_ref) {
 }
 
 bool Refinaria::estaProntaParaTratarItem() {
-    if ( !Maquina::estaProntaParaTratarItem() )   { return false; }
-    if ( Maquina::obtemNumItensTotal() == 0)      { return false; }
+
+    if ( Maquina::obtemNumItens() == 0) {
+        transformou_materia_prima = false;
+        return false;
+    }
+
+    if (transformou_materia_prima) {
+        Maquina::decrementaTempoAteNovoItem();
+        return false;
+    }
+
+    if ( !Maquina::estaProntaParaTratarItem() ) {
+        return false;
+    }
 
     return true;
 }

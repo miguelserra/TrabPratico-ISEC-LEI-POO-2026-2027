@@ -18,8 +18,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/CmdAjuda.h
         comandos/CmdFim.cpp
         comandos/CmdFim.h
-        comandos/InterfaceControlo.cpp
-        comandos/InterfaceControlo.h
+        comandos/InterfaceComandos.cpp
+        comandos/InterfaceComandos.h
         comandos/CmdFabrica.cpp
         comandos/CmdFabrica.h
         comandos/CmdCarrega.cpp

@@ -16,7 +16,7 @@ string Transportador::opera(Fabrica &fabrica_ref) {
     output << Maquina::perdeItem();
     output << Maquina::transfereItem(fabrica_ref);
 
-    if (Maquina::obtemNumItensTotal() == 0) {
+    if (Maquina::obtemNumItens() == 0) {
         Maquina::defineSimbolo( simboloDirTransportador.at(Maquina::obtemDirecao()) );
     }else {
         Maquina::defineSimbolo( Maquina::obtemPtrPrimeiroItem()->obtemSimbolo() );
@@ -26,3 +26,13 @@ string Transportador::opera(Fabrica &fabrica_ref) {
 
 }
 
+bool Transportador::estaProntaParaTratarItem() {
+    Maquina::decrementaTempoAteNovoItem();
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
+    return true;
+}
+
+void Transportador::defineDirecao(char dir) {
+    Maquina::defineDirecao( dir );
+    Maquina::defineSimbolo( Maquina::obtemPtrPrimeiroItem()->obtemSimbolo() );
+}

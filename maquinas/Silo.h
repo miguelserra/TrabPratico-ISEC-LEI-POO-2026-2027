@@ -15,6 +15,8 @@ public:
 
     string opera(Fabrica &fabrica_ref) override;
 
+    bool estaProntaParaTratarItem() override;
+
 private:
     static const char simbolo = 'S';
     static const int custo = Settings::silo_custo;

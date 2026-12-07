@@ -2,13 +2,14 @@
 // Created by miguel on 15/11/2026.
 //
 
-#include "InterfaceControlo.h"
+#include "InterfaceComandos.h"
 #include "CmdAjuda.h"
 #include "CmdAtribui.h"
 #include "CmdAvanca.h"
 #include "CmdCarrega.h"
 #include "CmdCompra.h"
 #include "CmdContrata.h"
+#include "CmdDespede.h"
 #include "CmdEstado.h"
 #include "CmdExecuta.h"
 #include "CmdFabrica.h"
@@ -18,7 +19,7 @@
 #include "CmdVende.h"
 #include "CmdMelhora.h"
 
-Comando* InterfaceControlo::criaComando(string comando_nome) {
+Comando* InterfaceComandos::criaComando(string comando_nome) {
 
     Comando* pcomando = nullptr;
 
@@ -27,6 +28,7 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
     else if( comando_nome == "lposicao") { pcomando = new CmdLPosicao;  }
     else if( comando_nome == "compra")   { pcomando = new CmdCompra;    }
     else if( comando_nome == "contrata") { pcomando = new CmdContrata;  }
+    else if( comando_nome == "despede")  { pcomando = new CmdDespede;   }
     else if( comando_nome == "atribui")  { pcomando = new CmdAtribui;   }
     else if( comando_nome == "vende")    { pcomando = new CmdVende;     }
     else if( comando_nome == "roda")     { pcomando = new CmdRoda;      }
@@ -43,7 +45,7 @@ Comando* InterfaceControlo::criaComando(string comando_nome) {
     return pcomando;
 }
 
-Comando::OutputComando InterfaceControlo::processaComando(SimuladorFabrica& simulador_ref, const string& texto) {
+Comando::OutputComando InterfaceComandos::processaComando(SimuladorFabrica& simulador_ref, const string& texto) {
 
     istringstream iss(texto);
     string comando_nome;

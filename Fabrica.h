@@ -41,10 +41,11 @@ public:
     int obtemNumMaquinas() const;
 
     bool contrataEngenheiro(Engenheiro *peng);
-
     int atribuiEngenheiro(int id_engenheiro, int linha, int coluna);
     pair<int,int> substituiPorIA(int id_engenheiro);
     int obtemNumEngenheiros() const;
+
+    void engenheirosAbandonamFabrica();
 
     string avancaInstante();
     int obtemInstante() const;
@@ -79,6 +80,8 @@ private:
     int saldo_creditos = Settings::fabrica_creditos_iniciais;
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
                             + Settings::fabrica_num_depositos_gelo + Settings::fabrica_num_depositos_silicio;
+
+    inline static const int maquina_percentagem_venda = Settings::maquina_percentagem_venda / 100;
 
     inline static const map<char, int> terrenos_tipo2numero {
         {'#', Settings::fabrica_num_crateras},

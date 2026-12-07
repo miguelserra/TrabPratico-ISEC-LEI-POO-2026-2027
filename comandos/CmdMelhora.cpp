@@ -57,9 +57,7 @@ Comando::OutputComando CmdMelhora::executa(SimuladorFabrica& simulador_ref, cons
         return obtemOutput();
     }
 
-    pmaq->investimentoMelhoria();
-    pfab->adicionaCreditos(-custo);
-
+    if (pmaq->investimentoMelhoria()) {  pfab->adicionaCreditos(-custo); }
     mensagem = "[SUCESSO] A Fabrica investiu " + to_string(custo) + " creditos na Maquina " + pmaq->obtemDesignacao() + ". "
                 + comentario_do_tesoureiro[idx];
     escreveOutput(true, mensagem);

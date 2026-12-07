@@ -19,3 +19,9 @@ string Silo::opera(Fabrica &fabrica_ref) {
     return output.str();
 
 }
+
+bool Silo::estaProntaParaTratarItem() {
+    Maquina::decrementaTempoAteNovoItem();
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
+    return true;
+}

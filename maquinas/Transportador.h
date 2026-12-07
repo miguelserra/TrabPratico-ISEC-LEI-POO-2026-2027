@@ -15,6 +15,8 @@ public:
     Transportador(int linha, int coluna, char direcao);
 
     string opera(Fabrica &fabrica_ref) override;
+    bool estaProntaParaTratarItem() override;
+    void defineDirecao(char dir) override;
 
 private:
     static const int custo = Settings::transportador_custo;

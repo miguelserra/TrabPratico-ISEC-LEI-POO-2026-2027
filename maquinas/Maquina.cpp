@@ -18,7 +18,7 @@ Maquina::Maquina(int linha, int coluna, char dir, char simbolo, int custo, int c
                  int prob_perda, int periodo_opera, int capacidade_itens, string itens_q_aceita, string itens_q_envia)
         : direcao_saida(dir), simbolo_maquina(simbolo), designacao_maquina(Tradutor::traduzSimboloMaquina(simbolo))
         , custo_compra(custo), custo_melhoria(custo_melhoria), efeito_melhoria(efeito_melhoria), prob_perder_item(prob_perda)
-        , num_itens(0), num_engenheiros(0), periodo_operacao(periodo_opera), tics_ate_novo_item(periodo_opera)
+        , num_itens(0), num_engenheiros(0), periodo_operacao(periodo_opera), tempo_ate_novo_item(periodo_opera)
         , capacidade(capacidade_itens), itens_que_aceita(itens_q_aceita), itens_que_envia(itens_q_envia), plista_items(nullptr) {
 
     coor_posicoes_vizinhas = {
@@ -131,15 +131,15 @@ pair<int, int> Maquina::obtemCoordPosFabrica() const {
     return coor_posicoes_vizinhas.at('0');
 }
 
+void Maquina::decrementaTempoAteNovoItem() {
+    tempo_ate_novo_item--;
+}
+
 bool Maquina::estaProntaParaTratarItem() {
 
-    tics_ate_novo_item--;
+    if (tempo_ate_novo_item > 0) { return false; }
 
-    if (tics_ate_novo_item > 0) {
-        return false;
-    }
-
-    tics_ate_novo_item = periodo_operacao;
+    tempo_ate_novo_item = periodo_operacao;
     return true;
 }
 
@@ -171,7 +171,7 @@ string Maquina::obtemInfo() const {
     ostringstream output;
     output << designacao_maquina << endl;
     output << listaItems() << endl;
-    output << tics_ate_novo_item << endl;
+    output << tempo_ate_novo_item << endl;
     output << Tradutor::traduzCharDirecao(direcao_saida) << endl;
     output << num_engenheiros << endl;
     output << obtemInfoMelhoria() << endl;
@@ -273,6 +273,6 @@ int Maquina::obtemCustoCompra() const       { return custo_compra;          }
 int Maquina::obtemCustoMelhoria() const     { return custo_melhoria;        }
 int Maquina::obtemCapacidade() const        { return capacidade;            }
 int Maquina::obtemPeriodoOperacao() const   { return periodo_operacao;      }
-int Maquina::obtemNumItensTotal() const     { return num_itens;             }
+int Maquina::obtemNumItens() const          { return num_itens;             }
 char Maquina::obtemSimbolo() const          { return simbolo_maquina;       }
 string Maquina::obtemDesignacao() const     { return designacao_maquina;  }

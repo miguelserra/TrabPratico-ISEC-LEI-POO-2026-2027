@@ -57,7 +57,7 @@ Fabrica::Fabrica(int numero_linhas, int numero_colunas)
 
 
 Fabrica::Fabrica(const string&  nome_ficheiro_txt)
-    : num_linhas(0), num_colunas(0), instante(1), num_maquinas(0), num_engenheiros(0) {
+    : num_linhas(0), num_colunas(0), instante(0), num_maquinas(0), num_engenheiros(0) {
 
     ifstream fs;
 
@@ -180,6 +180,10 @@ string Fabrica::avancaInstante() {
     }
 
     saldo_creditos -= Engenheiro::obtemCustoSalarial() * (int)map_ptr_engenheiros.size();
+
+    if (saldo_creditos <= 0) {
+        engenheirosAbandonamFabrica();
+    }
 
     outputs_ultimo_instante = output.str();
     return outputs_ultimo_instante;
@@ -321,7 +325,7 @@ bool Fabrica::vendeMaquina(int linha, int coluna) {
 
     pos_ref.removeMaquina();
     set_ptr_posicoes_com_maquina.erase(&pos_ref);
-    saldo_creditos += custo_de_compra / 2;
+    saldo_creditos += (custo_de_compra * maquina_percentagem_venda) / 100; //manter como inteiro...
     num_maquinas--;
     return true;
 }
@@ -351,6 +355,17 @@ int Fabrica::obtemNumCreditos() const       { return saldo_creditos; }
 int Fabrica::obtemInstante() const          { return instante; }
 int Fabrica::obtemNumMaquinas() const       { return num_maquinas; }
 int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
+
+
+void Fabrica::engenheirosAbandonamFabrica() {
+    for (auto it=map_ptr_engenheiros.begin(); it!=map_ptr_engenheiros.end(); ++it) {
+        Engenheiro* peng = it->second;
+        peng->obtemMaquinaAtribuida()->remove1Engenheiro();
+        map_ptr_engenheiros.erase(it);
+        delete peng;
+        num_engenheiros--;
+    }
+}
 
 void Fabrica::contabilizaItemExportado(char simbolo) {
     map_qtds_itens_export.at(simbolo)++;

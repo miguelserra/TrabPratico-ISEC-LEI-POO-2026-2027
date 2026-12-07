@@ -13,8 +13,8 @@ Lancador::Lancador(int linha, int coluna, char direcao)
 string Lancador::opera(Fabrica &fabrica_ref) {
 
     //efeito de melhoria dos engenheiros
-    int novo_periodo = Lancador::periodo - Maquina::obtemNumEngenheiros();
-    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+    int novo_periodo = Lancador::periodo - Maquina::obtemNumEngenheiros()*reducao_periodo_por_eng;
+    definePeriodoOperacao(novo_periodo < periodo_minimo ? periodo_minimo : novo_periodo);
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -54,8 +54,11 @@ string Lancador::opera(Fabrica &fabrica_ref) {
 }
 
 bool Lancador::estaProntaParaTratarItem() {
-    if ( !Maquina::estaProntaParaTratarItem() )   { return false; }
-    if ( Maquina::obtemNumItensTotal() == 0)      { return false; }
+
+    Maquina::decrementaTempoAteNovoItem();
+
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
+    if ( Maquina::obtemNumItens() == 0)         { return false; }
 
     return true;
 }

@@ -8,6 +8,7 @@
 #include <string>
 #include <map>
 #include "../itens/Item.h"
+#include "../Settings.h"
 
 //Forward Declaration
 class Fabrica; //Usei o chatGPT aqui - tava a ter circularidade de declarações
@@ -30,23 +31,22 @@ public:
     int obtemCustoCompra() const;
     int obtemCustoMelhoria() const;
     char obtemSimbolo() const;
-    void defineDirecao(char dir);
     char obtemDirecao() const;
     int obtemCapacidade() const;
     int obtemPeriodoOperacao() const;
 
-    int obtemNumItensTotal() const;
+    int obtemNumItens() const;
     string obtemPosicaoABC() const;
     string obtemDesignacao() const;
     string obtemInfo() const;
 
     Item* obtemPtrPrimeiroItem();
 
-
+    virtual void defineDirecao(char dir);
     virtual string listaItems() const;
     virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref) = 0;
-    virtual bool estaProntaParaTratarItem();
+    virtual bool estaProntaParaTratarItem() = 0;
     virtual bool investimentoMelhoria();
     virtual string obtemInfoMelhoria() const;
 
@@ -61,6 +61,11 @@ protected:
     string perdeItem();
     void trocaItem(Item *pitem_novo, int idx_posicao_lista = 0);
     void removePtrPrimeiroItem();
+    void decrementaTempoAteNovoItem();
+
+    static const int periodo_minimo = Settings::maquina_duracao_minima;
+    static const int reducao_periodo_por_eng = Settings::engenheiro_reducao_duracao;
+
 
 private:
     Maquina* obtemPtrMaquinaVizinha(Fabrica &fabrica_ref) const;
@@ -77,7 +82,7 @@ private:
     int num_itens;
     int num_engenheiros;
     int periodo_operacao;
-    int tics_ate_novo_item;
+    int tempo_ate_novo_item;
     int capacidade;
 
     string itens_que_aceita;

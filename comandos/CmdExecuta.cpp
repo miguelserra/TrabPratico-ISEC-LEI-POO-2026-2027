@@ -4,7 +4,7 @@
 
 #include "CmdExecuta.h"
 #include <fstream>
-#include "InterfaceControlo.h"
+#include "InterfaceComandos.h"
 
 Comando::OutputComando CmdExecuta::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 

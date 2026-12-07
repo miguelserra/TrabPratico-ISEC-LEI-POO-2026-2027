@@ -43,6 +43,7 @@ private:
     static const int capacidade_ferro = Settings::oficina_receita_placas_ferro;
     static const int capacidade_agua = Settings::oficina_receita_agua;
     static const int capacidade_silicio = Settings::oficina_receita_silicio_puro;
+    static const int melhoria_periodo_oficina = Settings::oficina_melhoria_reducao_duracao;
 };
 
 #endif //OFICINA_H

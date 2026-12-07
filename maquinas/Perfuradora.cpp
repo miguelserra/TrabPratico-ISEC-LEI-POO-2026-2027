@@ -14,8 +14,8 @@ Perfuradora::Perfuradora(int linha, int coluna, char direcao)
 string Perfuradora::opera(Fabrica &fabrica_ref) {
 
     //efeito de melhoria dos engenheiros
-    int novo_periodo = Perfuradora::periodo - Maquina::obtemNumEngenheiros();
-    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+    int novo_periodo = Perfuradora::periodo - Maquina::obtemNumEngenheiros()*reducao_periodo_por_eng;
+    definePeriodoOperacao(novo_periodo < periodo_minimo ? periodo_minimo : novo_periodo);
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////
     ostringstream output;
@@ -57,8 +57,8 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 }
 
 bool Perfuradora::estaProntaParaTratarItem() {
-    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
-    if ( Maquina::obtemNumItensTotal() == capacidade ) { return false; }
-
+    if ( !Maquina::estaProntaParaTratarItem() )     { return false; }
+    if ( Maquina::obtemNumItens() == capacidade )   { return false; }
+    Maquina::decrementaTempoAteNovoItem();
     return true;
 }

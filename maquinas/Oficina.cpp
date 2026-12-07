@@ -15,9 +15,10 @@ Oficina::Oficina(int linha, int coluna, char direcao)
 
 string Oficina::opera(Fabrica &fabrica_ref) {
 
-    //efeito de melhoria dos engenheiros
-    int novo_periodo = Oficina::periodo - Maquina::obtemNumEngenheiros();
-    definePeriodoOperacao(novo_periodo < 1 ? 1 : novo_periodo);
+    //efeito de melhoria
+    if (recebeu_melhoria) {
+        definePeriodoOperacao(periodo - efeito_melhoria);
+    }
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -50,7 +51,7 @@ string Oficina::listaItems() const {
 
 bool Oficina::recebePtrItem(Item *pitem) {
 
-    if (pitem == nullptr) {
+    if (pitem == nullptr || obtemPtrPrimeiroItem() == nullptr ) {
         return false;
     }
 
@@ -75,8 +76,8 @@ bool Oficina::recebePtrItem(Item *pitem) {
 bool Oficina::estaProntaParaTratarItem() {
 
     //teste base: items = 0 e t = 0 ?
-    if ( !Maquina::estaProntaParaTratarItem() )         { return false; }
-    if ( Maquina::obtemNumItensTotal() == capacidade )  { return false; }
+    if ( !Maquina::estaProntaParaTratarItem() )    { return false; }
+    if ( Maquina::obtemNumItens() == capacidade )  { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
         || num_jerricans_agua < capacidade_agua
@@ -84,6 +85,7 @@ bool Oficina::estaProntaParaTratarItem() {
         return false;
     }
 
+    Maquina::decrementaTempoAteNovoItem();
     return true;
 }
 
@@ -91,8 +93,8 @@ bool Oficina::investimentoMelhoria() {
     if (recebeu_melhoria) {
         return false;
     }
-    int p_op = Maquina::obtemPeriodoOperacao();
-    Maquina::definePeriodoOperacao(p_op-1);
+    int periodo_operacao_base = Maquina::obtemPeriodoOperacao();
+    Maquina::definePeriodoOperacao( periodo_operacao_base - melhoria_periodo_oficina);
     Oficina::recebeu_melhoria = true;
     return true;
 }

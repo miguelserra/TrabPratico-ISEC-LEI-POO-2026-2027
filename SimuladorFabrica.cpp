@@ -11,7 +11,7 @@
 #include "Ecra.h"
 #include "Fabrica.h"
 #include "comandos/Comando.h"
-#include "comandos/InterfaceControlo.h"
+#include "comandos/InterfaceComandos.h"
 
 SimuladorFabrica::SimuladorFabrica(bool layout_horizontal)
         : pfabrica(nullptr), layout_horizontal(layout_horizontal), fabrica_div{}, painel_div{} {}
@@ -69,7 +69,7 @@ void SimuladorFabrica::atualizaEcra() {
 
 bool SimuladorFabrica::executaComando(const string& texto) {
 
-    Comando::OutputComando resposta_cmd = InterfaceControlo::processaComando(*this, texto);
+    Comando::OutputComando resposta_cmd = InterfaceComandos::processaComando(*this, texto);
 
     if (resposta_cmd.obtemFlagTerminarPrograma()) {
         cout << resposta_cmd.obterMsg() << endl;

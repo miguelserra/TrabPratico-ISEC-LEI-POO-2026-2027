@@ -29,6 +29,8 @@ private:
     static const int periodo = Settings::refinaria_duracao;
     inline static const string itens_que_aceita = "fsg";
     inline static const string itens_que_envia = "pia";
+
+    bool transformou_materia_prima;
 };
 
 
