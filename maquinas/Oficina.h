@@ -17,7 +17,7 @@ public:
     string listaItems() const override;
     bool recebePtrItem(Item* pitem) override;
     bool estaProntaParaTratarItem() override;
-    bool investimentoMelhoria() override;
+    bool aplicaMelhoria() override;
     string obtemInfoMelhoria() const override;
 
 private:

@@ -143,7 +143,7 @@ bool Maquina::estaProntaParaTratarItem() {
     return true;
 }
 
-bool Maquina::investimentoMelhoria() {
+bool Maquina::aplicaMelhoria() {
     if (prob_perder_item == 0) {
         return false;
     }

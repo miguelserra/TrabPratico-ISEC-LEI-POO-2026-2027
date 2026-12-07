@@ -47,7 +47,7 @@ public:
     virtual bool recebePtrItem(Item* pitem);
     virtual string opera(Fabrica& fabrica_ref) = 0;
     virtual bool estaProntaParaTratarItem() = 0;
-    virtual bool investimentoMelhoria();
+    virtual bool aplicaMelhoria();
     virtual string obtemInfoMelhoria() const;
 
 protected:

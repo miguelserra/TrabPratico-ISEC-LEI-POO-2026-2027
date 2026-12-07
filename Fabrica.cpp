@@ -358,13 +358,13 @@ int Fabrica::obtemNumEngenheiros() const    { return num_engenheiros; }
 
 
 void Fabrica::engenheirosAbandonamFabrica() {
-    for (auto it=map_ptr_engenheiros.begin(); it!=map_ptr_engenheiros.end(); ++it) {
+    for (auto it=map_ptr_engenheiros.begin(); it!=map_ptr_engenheiros.end(); ) { //nao adicionar incremento ao iterador aqui!!!!
         Engenheiro* peng = it->second;
         peng->obtemMaquinaAtribuida()->remove1Engenheiro();
-        map_ptr_engenheiros.erase(it);
+        it = map_ptr_engenheiros.erase(it); //devolve iterador para proximo elemento
         delete peng;
-        num_engenheiros--;
     }
+    num_engenheiros = 0;
 }
 
 void Fabrica::contabilizaItemExportado(char simbolo) {

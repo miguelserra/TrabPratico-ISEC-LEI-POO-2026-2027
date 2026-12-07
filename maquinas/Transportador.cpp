@@ -34,5 +34,10 @@ bool Transportador::estaProntaParaTratarItem() {
 
 void Transportador::defineDirecao(char dir) {
     Maquina::defineDirecao( dir );
-    Maquina::defineSimbolo( Maquina::obtemPtrPrimeiroItem()->obtemSimbolo() );
+
+    Item* pitem = Maquina::obtemPtrPrimeiroItem();
+    if (pitem != nullptr) {
+        Maquina::defineSimbolo( pitem->obtemSimbolo() );
+    }
+
 }

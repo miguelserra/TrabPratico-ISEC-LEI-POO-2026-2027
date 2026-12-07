@@ -51,7 +51,7 @@ string Oficina::listaItems() const {
 
 bool Oficina::recebePtrItem(Item *pitem) {
 
-    if (pitem == nullptr || obtemPtrPrimeiroItem() == nullptr ) {
+    if (pitem == nullptr || obtemPtrPrimeiroItem() != nullptr ) {
         return false;
     }
 
@@ -89,7 +89,7 @@ bool Oficina::estaProntaParaTratarItem() {
     return true;
 }
 
-bool Oficina::investimentoMelhoria() {
+bool Oficina::aplicaMelhoria() {
     if (recebeu_melhoria) {
         return false;
     }
