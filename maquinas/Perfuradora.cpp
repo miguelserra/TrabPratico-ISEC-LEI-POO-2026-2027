@@ -57,8 +57,14 @@ string Perfuradora::opera(Fabrica &fabrica_ref) {
 }
 
 bool Perfuradora::estaProntaParaTratarItem() {
-    if ( !Maquina::estaProntaParaTratarItem() )     { return false; }
-    if ( Maquina::obtemNumItens() == capacidade )   { return false; }
+    if ( Maquina::obtemNumItens() == capacidade ) {
+        return false;
+    }
+
     Maquina::decrementaTempoAteNovoItem();
+
+    if ( !Maquina::estaProntaParaTratarItem() ) {
+        return false;
+    }
     return true;
 }

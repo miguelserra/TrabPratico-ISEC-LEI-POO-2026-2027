@@ -50,14 +50,10 @@ bool Refinaria::estaProntaParaTratarItem() {
         return false;
     }
 
-    if (transformou_materia_prima) {
-        Maquina::decrementaTempoAteNovoItem();
-        return false;
-    }
+    if (transformou_materia_prima) { return false; }
 
-    if ( !Maquina::estaProntaParaTratarItem() ) {
-        return false;
-    }
+    Maquina::decrementaTempoAteNovoItem();
+    if ( !Maquina::estaProntaParaTratarItem() ) { return false; }
 
     return true;
 }

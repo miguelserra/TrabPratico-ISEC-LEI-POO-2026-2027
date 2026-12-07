@@ -33,11 +33,14 @@ bool Transportador::estaProntaParaTratarItem() {
 }
 
 void Transportador::defineDirecao(char dir) {
+
     Maquina::defineDirecao( dir );
 
     Item* pitem = Maquina::obtemPtrPrimeiroItem();
     if (pitem != nullptr) {
         Maquina::defineSimbolo( pitem->obtemSimbolo() );
+    }else {
+        Maquina::defineSimbolo(simboloDirTransportador.at(dir));
     }
 
 }

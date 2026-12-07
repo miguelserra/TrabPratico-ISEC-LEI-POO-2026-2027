@@ -81,7 +81,7 @@ private:
     int num_min_posicoes = Settings::fabrica_num_crateras + Settings::fabrica_num_depositos_ferro
                             + Settings::fabrica_num_depositos_gelo + Settings::fabrica_num_depositos_silicio;
 
-    inline static const int maquina_percentagem_venda = Settings::maquina_percentagem_venda / 100;
+    inline static const int maquina_percentagem_venda = Settings::maquina_percentagem_venda;
 
     inline static const map<char, int> terrenos_tipo2numero {
         {'#', Settings::fabrica_num_crateras},

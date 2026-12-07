@@ -15,6 +15,10 @@ Oficina::Oficina(int linha, int coluna, char direcao)
 
 string Oficina::opera(Fabrica &fabrica_ref) {
 
+    //efeito de melhoria dos engenheiros
+    int novo_periodo = Oficina::periodo - Maquina::obtemNumEngenheiros()*reducao_periodo_por_eng;
+    definePeriodoOperacao(novo_periodo < periodo_minimo ? periodo_minimo : novo_periodo);
+
     //efeito de melhoria
     if (recebeu_melhoria) {
         definePeriodoOperacao(periodo - efeito_melhoria);
@@ -76,7 +80,7 @@ bool Oficina::recebePtrItem(Item *pitem) {
 bool Oficina::estaProntaParaTratarItem() {
 
     //teste base: items = 0 e t = 0 ?
-    if ( !Maquina::estaProntaParaTratarItem() )    { return false; }
+
     if ( Maquina::obtemNumItens() == capacidade )  { return false; }
 
     if ( num_plaquinhas_grandes_ferro < capacidade_ferro
@@ -86,6 +90,9 @@ bool Oficina::estaProntaParaTratarItem() {
     }
 
     Maquina::decrementaTempoAteNovoItem();
+
+    if ( !Maquina::estaProntaParaTratarItem() )    { return false; }
+    
     return true;
 }
 
