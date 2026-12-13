@@ -18,6 +18,8 @@
 #include "CmdRoda.h"
 #include "CmdVende.h"
 #include "CmdMelhora.h"
+#include "CmdGrava.h"
+#include "CmdRecupera.h"
 
 Comando* InterfaceComandos::criaComando( string comando_nome ) {
 
@@ -38,8 +40,8 @@ Comando* InterfaceComandos::criaComando( string comando_nome ) {
     else if( comando_nome == "fim" )      { pcomando = new CmdFim;       }
     else if( comando_nome == "executa" )  { pcomando = new CmdExecuta;   }
     else if( comando_nome == "estado" )   { pcomando = new CmdEstado;    }
-    //else if( comando_nome == "guarda" )   { pcomando = new CmdGuarda; }
-    //else if( comando_nome == "recupera" ) { pcomando = new CmdRecupera; }
+    else if( comando_nome == "grava" )    { pcomando = new CmdGrava;     }
+    else if( comando_nome == "recupera" ) { pcomando = new CmdRecupera;  }
     else{ return nullptr; }
 
     return pcomando;

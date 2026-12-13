@@ -15,11 +15,19 @@ Oficina::Oficina( int linha, int coluna, char direcao )
 Oficina::Oficina( const Oficina& outro )
     : Maquina( outro ), num_plaquinhas_grandes_ferro( outro.num_plaquinhas_grandes_ferro )
     , num_jerricans_agua( outro.num_jerricans_agua ), num_pazadas_silicio_puro( outro.num_pazadas_silicio_puro )
-    , recebeu_melhoria( outro.recebeu_melhoria ) {}
+    , recebeu_melhoria( outro.recebeu_melhoria ) {
+}
 
 
 Oficina& Oficina::operator=( const Oficina& outro ) {
+
     Maquina::operator=( outro );
+
+    num_plaquinhas_grandes_ferro = outro.num_plaquinhas_grandes_ferro;
+    num_jerricans_agua = outro.num_jerricans_agua;
+    num_pazadas_silicio_puro = outro.num_pazadas_silicio_puro;
+    recebeu_melhoria = outro.recebeu_melhoria;
+
     return *this;
 }
 

@@ -11,7 +11,7 @@ Comando::OutputComando CmdAjuda::executa(SimuladorFabrica& , const string &argum
 
     string lista_comandos[] = {
         "fabrica", "carrega", "lposicao", "compra", "contrata", "despede", "atribui", "vende", "roda",
-        "melhora", "avanca", "ajuda", "fim", "executa", "estado", "guarda", "recupera"
+        "melhora", "avanca", "ajuda", "fim", "executa", "estado", "grava", "recupera"
     };
 
     istringstream iss_args(argumentos);

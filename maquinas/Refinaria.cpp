@@ -16,6 +16,7 @@ Refinaria::Refinaria( const Refinaria& outro )
 
 Refinaria& Refinaria::operator=( const Refinaria& outro ) {
     Maquina::operator=( outro );
+    transformou_materia_prima = outro.transformou_materia_prima;
     return *this;
 }
 
