@@ -12,7 +12,12 @@ class Cratera : public Terreno{
 
 public:
     Cratera();
+    Cratera( const Cratera& outro );
+    Cratera& operator=( const Cratera& outro );
     ~Cratera() override = default;
+
+    Terreno* clone() const override;
+
     Item *extracaoMatPrima() override;
 
 private:

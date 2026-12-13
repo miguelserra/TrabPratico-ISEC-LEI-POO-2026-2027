@@ -6,7 +6,7 @@
 #define PROJCLION_ECRA_H
 
 #include <string>
-#include "Settings.h"
+#include "../Settings.h"
 
 using namespace std;
 

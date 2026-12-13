@@ -7,11 +7,15 @@
 #include "Comando.h"
 
 
-class CmdDespede : public Comando {
+class CmdDespede : public Comando{
 public:
     CmdDespede() = default;
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
-    string ajuda(bool ajuda_completa) const override;
+    CmdDespede( const CmdDespede& outro ) = default;
+    CmdDespede& operator=( const CmdDespede& outro ) = default;
+
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
 };
 
 #endif //CMDDESPEDE_H

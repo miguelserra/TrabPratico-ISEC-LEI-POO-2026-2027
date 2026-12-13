@@ -5,13 +5,13 @@ project(SimuladorFabricaEmMarte)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(SimuladorFabricaEmMarte main.cpp
-        Ecra.cpp
-        Ecra.h
+        ecra/Ecra.cpp
+        ecra/Ecra.h
         Settings.h
-        Fabrica.cpp
-        Fabrica.h
-        SimuladorFabrica.cpp
-        SimuladorFabrica.h
+        fabrica/Fabrica.cpp
+        fabrica/Fabrica.h
+        simulador/SimuladorFabrica.cpp
+        simulador/SimuladorFabrica.h
         comandos/Comando.cpp
         comandos/Comando.h
         comandos/CmdAjuda.cpp
@@ -84,8 +84,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         itens/Agua.h
         itens/KitHabitat.cpp
         itens/KitHabitat.h
-        PosicaoFabrica.cpp
-        PosicaoFabrica.h
+        fabrica/PosicaoFabrica.cpp
+        fabrica/PosicaoFabrica.h
         terrenos/DepositoFerro.cpp
         terrenos/DepositoFerro.h
         terrenos/DepositoSilicio.cpp
@@ -98,4 +98,8 @@ add_executable(SimuladorFabricaEmMarte main.cpp
         comandos/CmdAtribui.h
         comandos/CmdMelhora.cpp
         comandos/CmdMelhora.h
+        comandos/CmdGrava.cpp
+        comandos/CmdGrava.h
+        comandos/CmdRecupera.cpp
+        comandos/CmdRecupera.h
 )

@@ -7,11 +7,15 @@
 #include "Comando.h"
 
 
-class CmdCompra : public Comando {
+class CmdCompra : public Comando{
 public:
     CmdCompra() = default;
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
-    string ajuda(bool ajuda_completa) const override;
+    CmdCompra( const CmdCompra& outro ) = default;
+    CmdCompra& operator=( const CmdCompra& outro ) = default;
+
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
 };
 
 

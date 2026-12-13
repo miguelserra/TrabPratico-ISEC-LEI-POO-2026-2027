@@ -5,14 +5,16 @@
 #ifndef COMANDO_H
 #define COMANDO_H
 #include <string>
-#include "../SimuladorFabrica.h"
+#include "../simulador/SimuladorFabrica.h"
 
 using namespace std;
 
 class Comando {
 
 public:
-
+    Comando() = default;
+    Comando(const Comando& outro) = default;
+    Comando& operator=(const Comando& outro) = default;
     virtual ~Comando() = default;
 
     //----------------------------------------------------------------------------------------------------------------

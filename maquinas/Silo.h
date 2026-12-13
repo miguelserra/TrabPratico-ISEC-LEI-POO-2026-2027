@@ -9,11 +9,14 @@
 #include "../Settings.h"
 
 class Silo : public Maquina{
-
 public:
-    Silo(int linha, int coluna, char direcao);
+    Silo( int linha, int coluna, char direcao );
+    Silo( const Silo& outro );
+    Silo& operator=( const Silo& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+    string opera( Fabrica& fabrica_ref ) override;
 
     bool estaProntaParaTratarItem() override;
 

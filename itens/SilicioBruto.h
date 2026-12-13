@@ -8,11 +8,15 @@
 #include "Item.h"
 #include "../Settings.h"
 
-
-class SilicioBruto : public Item {
+class SilicioBruto : public Item{
 public:
     SilicioBruto();
+    SilicioBruto( const SilicioBruto& outro );
+    SilicioBruto& operator=( const SilicioBruto& outro );
+
+    Item* clone() const override;
     Item* transforma() override;
+
 private:
     static const char simbolo_item = 's';
     static const int valor = Settings::valor_silicio_bruto;

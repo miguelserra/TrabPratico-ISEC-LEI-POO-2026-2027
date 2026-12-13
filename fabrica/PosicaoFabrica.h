@@ -10,14 +10,17 @@
 class Terreno; //Usei o chatGPT aqui - tava a ter circularidade de declarações
 class Maquina;
 
-class PosicaoFabrica {
+class PosicaoFabrica{
 public:
     PosicaoFabrica();
+    PosicaoFabrica( const PosicaoFabrica& outro );
+    PosicaoFabrica& operator=( const PosicaoFabrica& outro );
+
     ~PosicaoFabrica();
     Terreno* obtemPtrTerreno() const;
     Maquina* obtemPtrMaquina() const;
-    bool atribuiTerreno(Terreno* pterr);
-    bool atribuiMaquina(Maquina* pmaq);
+    bool atribuiTerreno( Terreno* pterr );
+    bool atribuiMaquina( Maquina* pmaq );
 
     void removeMaquina();
 

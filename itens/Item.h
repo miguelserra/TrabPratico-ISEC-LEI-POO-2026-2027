@@ -8,20 +8,23 @@
 
 using namespace std;
 
-class Item {
-
+class Item{
 public:
-    virtual Item* transforma() = 0;
+    Item( const Item& outro ) = default;
+    Item& operator=( const Item& outro ) = default;
     virtual ~Item() = default;
+    virtual Item* clone() const = 0;
+
+    virtual Item* transforma() = 0;
 
     char obtemSimbolo() const;
     string obtemDesignacao() const;
     int obtemValor() const;
     int obtemInstanteUltimaMovimentacao() const;
-    void guardInstanteUltimaMovimentacao(int instante);
+    void guardInstanteUltimaMovimentacao( int instante );
 
 protected:
-    Item(char simbolo, int valor);
+    Item( char simbolo, int valor );
 
 private:
     char simbolo;

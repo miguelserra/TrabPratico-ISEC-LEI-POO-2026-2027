@@ -9,11 +9,14 @@
 #include "../Settings.h"
 
 class Lancador : public Maquina{
-
 public:
-    Lancador(int linha, int coluna, char direcao);
+    Lancador( int linha, int coluna, char direcao );
+    Lancador( const Lancador& outro );
+    Lancador& operator=( const Lancador& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+    string opera( Fabrica& fabrica_ref ) override;
     bool estaProntaParaTratarItem() override;
 
 private:

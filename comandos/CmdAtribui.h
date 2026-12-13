@@ -10,8 +10,12 @@
 class CmdAtribui : public Comando{
 public:
     CmdAtribui() = default;
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
-    string ajuda(bool ajuda_completa) const override;
+    CmdAtribui( const CmdAtribui& outro ) = default;
+    CmdAtribui& operator=( const CmdAtribui& outro ) = default;
+
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
 };
 
 

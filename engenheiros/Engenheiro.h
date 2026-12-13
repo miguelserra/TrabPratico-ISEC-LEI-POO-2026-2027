@@ -15,6 +15,7 @@ using namespace std;
 class Engenheiro {
 public:
     Engenheiro(string nome);
+    Engenheiro(const Engenheiro& outro);
 
     static int proximo_id;
 

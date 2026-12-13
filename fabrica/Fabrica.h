@@ -10,9 +10,9 @@
 #include <map>
 #include <set>
 
-#include "terrenos/Terreno.h"
-#include "engenheiros/Engenheiro.h"
-#include "Settings.h"
+#include "../terrenos/Terreno.h"
+#include "../engenheiros/Engenheiro.h"
+#include "../Settings.h"
 #include "PosicaoFabrica.h"
 
 
@@ -25,6 +25,7 @@ public:
 
     Fabrica(int numero_linhas, int numero_colunas);
     Fabrica(const string& nome_ficheiro_txt);
+    Fabrica(const Fabrica& outro);
     ~Fabrica();
 
     int obtemNumLinhas() const;

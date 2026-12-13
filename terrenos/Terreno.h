@@ -12,7 +12,11 @@ using namespace std;
 
 class Terreno {
 public:
+    Terreno( const Terreno& outro ) = default;
+    Terreno& operator=( const Terreno& outro ) = default;
     virtual ~Terreno() = default;
+
+    virtual Terreno* clone() const = 0;
 
     static Terreno* criaTerrenoPorSimbolo(char simbolo);
 

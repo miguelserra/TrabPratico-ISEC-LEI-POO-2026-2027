@@ -10,13 +10,17 @@
 
 
 class Transportador : public Maquina{
-
 public:
-    Transportador(int linha, int coluna, char direcao);
+    Transportador( int linha, int coluna, char direcao );
+    Transportador( const Transportador& outro );
+    Transportador& operator=( const Transportador& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+
+    string opera( Fabrica& fabrica_ref ) override;
     bool estaProntaParaTratarItem() override;
-    void defineDirecao(char dir) override;
+    void defineDirecao( char dir ) override;
 
 private:
     static const int custo = Settings::transportador_custo;
@@ -29,13 +33,12 @@ private:
     inline static const string itens_que_aceita = "fsgpiak";
     inline static const string itens_que_envia = "fsgpiak";
 
-    inline const static map<char,char> simboloDirTransportador {
-                                                                    {'c','^'},
-                                                                    {'b','v'},
-                                                                    {'e','<'},
-                                                                    {'d','>'}
+    inline const static map<char, char> simboloDirTransportador{
+                                                                    {'c', '^'},
+                                                                    {'b', 'v'},
+                                                                    {'e', '<'},
+                                                                    {'d', '>'}
                                                                 };
-
 };
 
 

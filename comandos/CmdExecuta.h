@@ -10,10 +10,13 @@
 class CmdExecuta : public Comando{
 public:
     CmdExecuta() = default;
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
-    string ajuda(bool ajuda_completa) const override;
-};
+    CmdExecuta( const CmdExecuta& outro ) = default;
+    CmdExecuta& operator=( const CmdExecuta& outro ) = default;
 
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
+};
 
 
 #endif //CMDEXECUTA_H

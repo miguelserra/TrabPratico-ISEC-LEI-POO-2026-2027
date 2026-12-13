@@ -4,6 +4,17 @@
 
 #include "SilicioPuro.h"
 
-SilicioPuro::SilicioPuro() : Item(simbolo_item, valor){}
+SilicioPuro::SilicioPuro() : Item( simbolo_item, valor ) {}
 
-Item * SilicioPuro::transforma() { return nullptr; }
+SilicioPuro::SilicioPuro( const SilicioPuro& outro ) : Item( outro ) {}
+
+SilicioPuro& SilicioPuro::operator=( const SilicioPuro& outro ) {
+    Item::operator=( outro );
+    return *this;
+}
+
+Item* SilicioPuro::clone() const {
+    return new SilicioPuro( *this );
+}
+
+Item* SilicioPuro::transforma() { return nullptr; }

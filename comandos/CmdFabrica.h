@@ -10,7 +10,11 @@
 class CmdFabrica : public Comando {
 public:
     CmdFabrica() = default;
+    CmdFabrica(const CmdFabrica& outro) = default;
+    CmdFabrica& operator=(const CmdFabrica& outro) = default;
+
     OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
+
     string ajuda(bool ajuda_completa) const override;
 };
 

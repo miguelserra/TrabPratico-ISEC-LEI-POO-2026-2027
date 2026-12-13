@@ -7,12 +7,15 @@
 #include "Comando.h"
 
 
-class CmdEstado : public Comando {
-
+class CmdEstado : public Comando{
 public:
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
+    CmdEstado() = default;
+    CmdEstado( const CmdEstado& outro ) = default;
+    CmdEstado& operator=( const CmdEstado& outro ) = default;
 
-    string ajuda(bool ajuda_completa) const override;
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
 };
 
 #endif //PROJCLION_CMDESTADO_H

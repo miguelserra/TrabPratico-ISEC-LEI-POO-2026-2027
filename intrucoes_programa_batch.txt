@@ -1,0 +1,36 @@
+carrega mapa_teste.txt
+compra p aa d
+compra t ab d
+compra r ac d
+compra s ad d
+compra l ae d
+compra o ba d
+contrata carlos
+contrata miguel
+contrata silvaserra
+atribui 1 aa
+atribui 2 ac
+melhora aa
+melhora ad
+melhora ba
+estado
+avanca 15
+estado
+lposicao ac 2
+grava mama1
+avanca 10
+vende ac
+despede 1
+roda ab b
+melhora aa
+estado
+grava mama2
+recupera mama1
+estado
+lposicao ac 2
+avanca 5
+estado
+recupera mama1
+estado
+recupera mama2
+estado

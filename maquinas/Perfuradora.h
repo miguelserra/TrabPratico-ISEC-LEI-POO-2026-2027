@@ -9,11 +9,14 @@
 #include "../Settings.h"
 
 class Perfuradora : public Maquina{
-
 public:
-    Perfuradora(int linha, int coluna, char direcao);
+    Perfuradora( int linha, int coluna, char direcao );
+    Perfuradora( const Perfuradora& outro );
+    Perfuradora& operator=( const Perfuradora& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+    string opera( Fabrica& fabrica_ref ) override;
     bool estaProntaParaTratarItem() override;
 
 private:

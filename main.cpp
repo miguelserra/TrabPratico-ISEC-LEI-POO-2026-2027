@@ -1,5 +1,4 @@
-#include "SimuladorFabrica.h"
-#include "Fabrica.h"
+#include "simulador/SimuladorFabrica.h"
 
 int main() {
 

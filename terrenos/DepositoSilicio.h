@@ -10,10 +10,13 @@
 #include "../auxiliares/Random.h"
 
 class DepositoSilicio : public Terreno{
-
 public:
     DepositoSilicio();
+    DepositoSilicio( const DepositoSilicio& outro );
+    DepositoSilicio& operator=( const DepositoSilicio& outro );
     ~DepositoSilicio() override = default;
+
+    Terreno* clone() const override;
 
     Item* extracaoMatPrima() override;
     Terreno* transformar() override;
@@ -22,8 +25,8 @@ private:
     inline static const string designacao = "Deposito Si";
     static const char simbolo = '$';
     static const bool aceita_maquinas = true;
-    static const int qtd_MIN_materia_prima = Settings::deposito_quantidade_min;
-    static const int qtd_MAX_materia_prima = Settings::deposito_quantidade_max;
+    static const int qtd_MIN_mat_prima = Settings::deposito_quantidade_min;
+    static const int qtd_MAX_mat_prima = Settings::deposito_quantidade_max;
 };
 
 

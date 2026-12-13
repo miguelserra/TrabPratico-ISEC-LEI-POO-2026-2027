@@ -7,13 +7,16 @@
 #include "Comando.h"
 
 
-class CmdMelhora : public Comando {
+class CmdMelhora : public Comando{
 public:
     CmdMelhora() = default;
-    OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
-    string ajuda(bool ajuda_completa) const override;
-};
+    CmdMelhora( const CmdMelhora& outro ) = default;
+    CmdMelhora& operator=( const CmdMelhora& outro ) = default;
 
+    OutputComando executa( SimuladorFabrica& pfab_ref, const string& argumentos ) override;
+
+    string ajuda( bool ajuda_completa ) const override;
+};
 
 
 #endif //CMDMELHORA_H

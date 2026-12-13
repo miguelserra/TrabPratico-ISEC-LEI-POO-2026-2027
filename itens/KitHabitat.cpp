@@ -4,6 +4,17 @@
 
 #include "KitHabitat.h"
 
-KitHabitat::KitHabitat() : Item(simbolo_item, valor){}
+KitHabitat::KitHabitat() : Item( simbolo_item, valor ) {}
 
-Item * KitHabitat::transforma() { return nullptr; }
+KitHabitat::KitHabitat( const KitHabitat& outro ) : Item( outro ) {}
+
+KitHabitat& KitHabitat::operator=( const KitHabitat& outro ) {
+    Item::operator=( outro );
+    return *this;
+}
+
+Item* KitHabitat::clone() const {
+    return new KitHabitat( *this );
+}
+
+Item* KitHabitat::transforma() { return nullptr; }

@@ -11,11 +11,14 @@
 
 
 class Refinaria : public Maquina{
-
 public:
-    Refinaria(int linha, int coluna, char direcao);
+    Refinaria( int linha, int coluna, char direcao );
+    Refinaria( const Refinaria& outro );
+    Refinaria& operator=( const Refinaria& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+    string opera( Fabrica& fabrica_ref ) override;
     bool estaProntaParaTratarItem() override;
 
 private:

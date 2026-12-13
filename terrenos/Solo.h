@@ -9,11 +9,15 @@
 
 
 class Solo : public Terreno{
-
 public:
     Solo();
+    Solo( const Solo& outro );
+    Solo& operator=( const Solo& outro );
     ~Solo() override = default;
-    Item *extracaoMatPrima() override;
+
+    Terreno* clone() const override;
+
+    Item* extracaoMatPrima() override;
 
 private:
     static const char simbolo = ' ';

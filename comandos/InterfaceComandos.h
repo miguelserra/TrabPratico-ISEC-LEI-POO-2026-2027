@@ -10,11 +10,11 @@
 
 using namespace std;
 
-class InterfaceComandos {
+class InterfaceComandos{
 public:
     InterfaceComandos() = delete;
-    static Comando* criaComando(string comando_nome);
-    static Comando::OutputComando processaComando(SimuladorFabrica &simulador_ref, const string& texto);
+    static Comando* criaComando( string comando_nome );
+    static Comando::OutputComando processaComando( SimuladorFabrica& simulador_ref, const string& texto );
 };
 
 

@@ -9,13 +9,16 @@
 #include "../Settings.h"
 
 class Oficina : public Maquina{
-
 public:
-    Oficina(int linha, int coluna, char direcao);
+    Oficina( int linha, int coluna, char direcao );
+    Oficina( const Oficina& outro );
+    Oficina& operator=( const Oficina& outro );
 
-    string opera(Fabrica &fabrica_ref) override;
+    Maquina* clone() const override;
+
+    string opera( Fabrica& fabrica_ref ) override;
     string listaItems() const override;
-    bool recebePtrItem(Item* pitem) override;
+    bool recebePtrItem( Item* pitem ) override;
     bool estaProntaParaTratarItem() override;
     bool aplicaMelhoria() override;
     string obtemInfoMelhoria() const override;
@@ -24,7 +27,6 @@ private:
     void produzKitHabitat();
 
 private:
-
     static const char simbolo = 'O';
     static const int custo = Settings::oficina_custo;
     static const int custo_melhoria = Settings::oficina_melhoria_custo;

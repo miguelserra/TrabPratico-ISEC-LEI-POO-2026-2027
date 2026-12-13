@@ -10,7 +10,11 @@
 class CmdFim : public Comando {
 public:
     CmdFim() = default;
+    CmdFim(const CmdFim& outro) = default;
+    CmdFim& operator=(const CmdFim& outro) = default;
+
     OutputComando executa(SimuladorFabrica& pfab_ref, const string& argumentos) override;
+
     string ajuda(bool ajuda_completa) const override;
 };
 

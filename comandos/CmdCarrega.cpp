@@ -6,7 +6,6 @@
 
 #include <sstream>
 
-CmdCarrega::CmdCarrega(){}
 
 Comando::OutputComando CmdCarrega::executa(SimuladorFabrica& simulador_ref, const string &argumentos) {
 
